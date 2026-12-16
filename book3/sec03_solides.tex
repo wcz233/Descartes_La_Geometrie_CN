@@ -1,0 +1,334 @@
+\section{作图求解所有归结为三次或四次方程的立体问题的一般方法}
+\descid{G3.Solid.ParabolaCircle}
+
+现在，一旦确定所提的问题是立体问题，无论用来求解它的方程是四次还是三次，我们总能借助三种圆锥曲线中的任意一种\schootennote{AT VI 第 464 页注 S：范·斯霍滕在 1659 年增订版评注中专门证明，不仅是抛物线，任何给定的一段椭圆弧或双曲线弧，配合直尺和圆规，都可以普遍作出所有三次与四次方程的实根。}——甚至只借用其中任意一条无论多小的一段弧，再配合直线和圆——求出它的根。不过，我在这里只打算给出一种借助\textbf{抛物线}来求所有这类根的通用规则，因为抛物线在某种意义上是最简单的圆锥曲线。
+
+首先，如果方程的第二项还不为零，必须先把它消去，从而把方程化归为如下形式：未知量只有三次时，化为
+\[
+  z^3 = \ast \;\cdot\, apz \;\cdot\, a^2 q\text{；}
+\]
+\atpage{465}{390}未知量有四次时，化为
+\[
+  z^4 = \ast \;\cdot\, apz^2 \;\cdot\, a^2 qz \;\cdot\, a^3 r\text{；}
+\]
+如果再取 $a$ 作为单位 $1$，就分别化为
+\begin{align*}
+  z^3 &= \ast \;\cdot\, pz \;\cdot\, q\text{，}\\
+  \text{和}\quad z^4 &= \ast \;\cdot\, pz^2 \;\cdot\, qz \;\cdot\, r\text{。}\footnotemark
+\end{align*}
+\footnotetext{【范·斯霍滕注】AT VI 第 465 页注 T、V：此处仍用圆点“$\cdot$”占位代表可正可负的符号，星号 $\ast$ 标示已消去的次高项（$z^2$ 或 $z^3$）；注意下文规则中所谓“如果有 $+p$”“如果有 $-r$”，都是针对移项到等号右端后的符号而言的。}
+
+接下来，假定抛物线 $FAG$ 已经画好（图~\ref{fig:3-3}），它的对称轴是 $ACDKL$，通径（\textit{costé droit}，亦称正焦弦）是 $a$ 或 $1$，其一半是 $AC$；点 $C$ 位于抛物线内部，而 $A$ 是抛物线的顶点。现在取线段 $CD = \frac{1}{2}p$：如果方程里有 $+p$，就从点 $C$ 朝着与点 $C$ 相对于点 $A$ 相同的那一侧\atnote{AT VI 第 465 页注 a：1637 初版（页 391）和 AT VI 原文此处误印作“与点 $A$ 相对于点 $C$ 相同的那一侧（\textit{qu'est le point A au regard du point C}）”，AT 编者注明应当校作“与点 $C$ 相对于点 $A$ 相同的那一侧（\textit{qu'est le point C au regard du point A}）”，即沿对称轴向抛物线内部更深处取 $CD = \frac{1}{2}p$（如左图所示）；而当有 $-p$ 时则向相反一侧（朝顶点 $A$ 乃至顶点外侧）取之。后文 AT VI 页 467--469 证明中 $DK = AK - AC - CD = z^2 - \frac{1}{2}p - \frac{1}{2}$ 正好印证了这一校订。}截取；如果方程里有 $-p$，就朝相反一侧截取。然后，从点 $D$（如果 $p$ 为零，就从点 $C$）作垂线到点 $E$，使它的长度等于 $\frac{1}{2}q$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.95]
+      \coordinate (A) at (0, 0);
+      \coordinate (C) at (0, -0.5);
+      \coordinate (D) at (0, -1.75);
+      \coordinate (E) at (-0.55, -1.75);
+      \coordinate (G) at (1.5155, -2.2967);
+      \coordinate (K) at (0, -2.2967);
+      \coordinate (M) at (-0.55, -2.2967);
+      \coordinate (F) at (-1.8552, -3.4418);
+      \coordinate (L) at (0, -3.4418);
+      \coordinate (R) at (-0.3598, -1.1448);
+      \coordinate (S) at (0.2998, 0.9540);
+      \coordinate (H) at (-1.0451, 0.3284);
+
+      \draw[mainline] (0, 0.25) -- (0, -4.1);
+      \draw[curve, domain=-2.02:2.02, samples=60] plot (\x, {-\x*\x});
+      \draw[curve] (E) circle[radius=2.13659];
+      \draw[mainline, dotted, line width=0.75pt]
+        let \p1 = ($(R) - (-0.0300, -0.0954)$), \n1 = {atan2(\y1,\x1)} in
+        (R) arc[start angle=\n1, end angle={\n1-180}, radius=1.1];
+      \draw[mainline] (E) -- (D);
+      \draw[mainline] (K) -- (G);
+      \draw[mainline] (L) -- (F);
+      \draw[thinaux, dotted] (S) -- (R) -- (E);
+      \draw[thinaux, dotted] (A) -- (H) -- (E) -- (M) -- (K);
+      \draw[thinaux, dotted] (E) -- (G);
+
+      \node[lbl, above right=1pt] at (A) {$A$};
+      \node[lbl, right] at (C) {$C$};
+      \node[lbl, right] at (D) {$D$};
+      \node[lbl, left] at (E) {$E$};
+      \node[lbl, below right=0.5pt] at (K) {$K$};
+      \node[lbl, below left=0.5pt] at (M) {$M$};
+      \node[lbl, right] at (G) {$G$};
+      \node[lbl, below left] at (F) {$F$};
+      \node[lbl, above left] at (L) {$L$};
+      \node[lbl, above left] at (H) {$H$};
+      \node[lbl, right=1pt] at (R) {$R$};
+      \node[lbl, above right] at (S) {$S$};
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.95]
+      \coordinate (A) at (0, 0);
+      \coordinate (C) at (0, -0.5);
+      \coordinate (D) at (0, -2.0);
+      \coordinate (E) at (-0.3, -2.0);
+      \coordinate (F) at (-1.7554, -3.0814);
+      \coordinate (L) at (0, -3.0814);
+      \coordinate (f) at (-0.4375, -0.1914);
+      \coordinate (lf) at (0, -0.1914);
+      \coordinate (g) at (0.6951, -0.4832);
+      \coordinate (lg) at (0, -0.4832);
+      \coordinate (G) at (1.4974, -2.2422);
+      \coordinate (K) at (0, -2.2422);
+      \coordinate (I) at (-0.8520, -0.2722);
+
+      \draw[mainline] (0, 0.25) -- (0, -4.1);
+      \draw[curve, domain=-2.02:2.02, samples=60] plot (\x, {-\x*\x});
+      \draw[curve] (E) circle[radius=1.81384];
+      \draw[mainline, dotted, line width=0.75pt] (-0.15, -1.0) circle[radius=1.01119];
+      \draw[mainline] (E) -- (D);
+      \draw[mainline] (L) -- (F);
+      \draw[mainline] (K) -- (G);
+      \draw[mainline] (lf) -- (f);
+      \draw[mainline] (lg) -- (g);
+      \draw[thinaux, dotted] (A) -- (I);
+
+      \node[lbl, above right=1pt] at (A) {$A$};
+      \node[lbl, below right=1pt] at (C) {$C$};
+      \node[lbl, above right=0.5pt] at (D) {$D$};
+      \node[lbl, left=2pt] at (E) {$E$};
+      \node[lbl, above left=1.5pt] at (I) {$I$};
+      \node[lbl, above left] at (f) {$f$};
+      \node[lbl, above right] at (g) {$g$};
+      \node[lbl, left=1pt] at (lg) {$\ell$};
+      \node[lbl, right] at (G) {$G$};
+      \node[lbl, below left=1pt] at (K) {$K$};
+      \node[lbl, below left] at (F) {$F$};
+      \node[lbl, below right] at (L) {$L$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{抛物线与圆相交解三、四次方程通法（左：$+p, +r$ 情形，AT\,VI,\,465、468；右：$+p, -r$ 四实根情形，AT\,VI,\,466）}
+  \label{fig:3-3}
+\end{figure}
+
+最后，\atpage{466}{391}以点 $E$ 为圆心画圆 $FG$：如果方程只是三次方程（即 $r$ 为零），就取 $AE$ 作为圆的半径。如果方程里有 $+r$，就要在延长后的直线 $AE$ 上，于点 $A$ 的一侧截取 $AR = r$，在另一侧截取 $AS$ 等于抛物线的通径（即 $1$）；然后以 $RS$ 为直径画圆，并过点 $A$ 作 $AH$ 垂直于 $AE$，使 $AH$ 交圆 $RHS$ 于点 $H$，那么所求的圆 $FHG$ 就必须经过这个点 $H$（图~\ref{fig:3-3} 左）。如果方程里有 $-r$，则在用同样的方法求出线段 $AH$ 后，\atpage{467}{392}再在另一个以 $AE$ 为直径的圆内作一条等于 $AH$ 的弦 $AI$，这时所求的圆 $FIG$ 就必须经过点 $I$（图~\ref{fig:3-3} 右）。
+
+于是，这个圆 $FG$ 可能与抛物线相交或相切于 $1, 2, 3$ 或 $4$ 个点；从这些交点向抛物线的对称轴作垂线，就得到了方程的全部根——无论真根还是假根。具体来说：如果 $q$ 带 $+$ 号，那么落在抛物线与圆心 $E$ 同侧的垂线（如 $FL$）就是\textbf{真根}，落在另一侧的垂线（如 $GK$）就是\textbf{假根}；相反，如果 $q$ 带 $-$ 号，落在另一侧的垂线就是真根，落在圆心 $E$ 同侧的垂线就是假根（小于零的根）。最后，如果这个圆和抛物线既不相交也不相切于任何一点，这就说明方程既没有真根也没有假根，它的根全都是虚根。因此，这是所能期待的最具普遍性、也最完备的一条规则\schootennote{AT VI 第 467 页注 VV（1659 版）：范·斯霍滕在 1659 年增订版中逐一核验了 $+r$、$-r$、$+p$、$-p$、$+q$、$-q$ 及相切重根的全部组合情形。}。
+
+\marglead{证明}
+这条规则的证明非常简单。把按上述作图求出的线段 $GK$ 记作 $z$，由抛物线的性质（其中 $GK$ 必然是 $AK$ 与通径 $1$ 的比例中项），可知 $AK = z^2$。从 $AK$ 中减去 $AC$（即 $\frac{1}{2}$）和 $CD$（即 $\frac{1}{2}p$），剩下 $DK$（即 $EM$），长度为 $z^2 - \frac{1}{2}p - \frac{1}{2}$，它的平方是：
+\[
+  z^4 - pz^2 - z^2 + \frac{1}{4}p^2 + \frac{1}{2}p + \frac{1}{4}\text{；}
+\]
+\atpage{468}{393}又因为 $DE$（即 $KM$）等于 $\frac{1}{2}q$，所以整条线段 $GM$ 等于 $z + \frac{1}{2}q$，它的平方是：
+\[
+  z^2 + qz + \frac{1}{4}q^2\text{。}
+\]
+把这两个平方相加，得
+\[
+  z^4 - pz^2 + qz + \frac{1}{4}q^2 + \frac{1}{4}p^2 + \frac{1}{2}p + \frac{1}{4}\text{，}
+\]
+这就是线段 $GE$ 的平方，因为 $GE$ 是直角三角形 $EMG$ 的斜边（\textit{la baze}）。
+
+另一方面，因为同一条线段 $GE$ 也是圆 $FG$ 的半径，所以还可以用另一些量把它表示出来：已知 $ED = \frac{1}{2}q$、$AD = \frac{1}{2}p + \frac{1}{2}$，由直角 $\angle ADE$ 可知
+\[
+  EA = \sqrt{\frac{1}{4}q^2 + \frac{1}{4}p^2 + \frac{1}{2}p + \frac{1}{4}}\text{。}
+\]
+\atpage{469}{394}接着，因为 $HA$ 是 $AS$（即 $1$）和 $AR$（即 $r$）的比例中项，所以 $HA = \sqrt{r}$；再由直角 $\angle EAH$，得 $HE$（即 $EG$）的平方为：
+\[
+  \frac{1}{4}q^2 + \frac{1}{4}p^2 + \frac{1}{2}p + \frac{1}{4} + r\text{。}
+\]
+因此，这个式子与前面的式子相等，也就是
+\[
+  z^4 = \ast \; + pz^2 - qz + r\text{。}
+\]
+由此可知，求出的线段 $GK$（即 $z$）确实是这个方程的根，证毕。如果根据具体情况调整 $+$ 号和 $-$ 号，把这套完全相同的计算套用到规则的其他所有情况中，结果也同样完全吻合，不必我再多费笔墨。
+
+\begin{modernnote}[抛物线与圆统一作图法的现代解析验证]
+取单位抛物线 $y = x^2$（主通径为 $1$，以 $x$ 为水平坐标，$y$ 为沿轴向抛物线内的深度）。设消去三次项的四次方程为 $x^4 = P x^2 + Q x + R$（带符号实系数 $P, Q, R$）。取圆心 $E = \left(\frac{Q}{2},\, \frac{1 + P}{2}\right)$，半径平方 $R_{\mathrm{circ}}^2 = EA^2 + R = \frac{Q^2}{4} + \left(\frac{1 + P}{2}\right)^2 + R$（要求 $R_{\mathrm{circ}}^2 \ge 0$；当 $R = 0$ 时圆过顶点 $A(0,0)$，交点横坐标满足 $x(x^3 - Px - Q) = 0$，除顶点外其余交点正好给出三次方程的全部实根）。联立圆方程与 $y = x^2$，展开即得：
+\[
+  \left(x - \frac{Q}{2}\right)^2 + \left(x^2 - \frac{1+P}{2}\right)^2 = \frac{Q^2}{4} + \left(\frac{1+P}{2}\right)^2 + R
+  \iff x^4 - Px^2 - Qx - R = 0\text{。}
+\]
+此恒等式对任意实系数 $P, Q, R$ 无条件成立（$R > 0$ 时借直角三角形斜边 $EH^2 = EA^2 + (\sqrt{R})^2$ 作半径，$R < 0$ 时借直径 $AE$ 半圆内弦 $AI = \sqrt{|R|}$ 给出 $EI^2 = EA^2 - |R|$；若 $|R| > EA^2$ 则 $AI$ 无法内接，直接说明方程无实根）。
+\end{modernnote}
+
+\section{求两条比例中项与三等分角}
+
+\marglead{求两条比例中项}\descid{G3.Solid.TwoMeans}
+因此，如果想按照上述规则在给定线段 $a$ 和 $q$ 之间求两条比例中项，众所周知，设其中一条为 $z$，由 $a : z = z : \frac{z^2}{a} = \frac{z^2}{a} : \frac{z^3}{a^2}$ 可得 $q = \frac{z^3}{a^2}$，即
+\[
+  z^3 = \ast\;\ast\; a^2 q\text{。}
+\]
+于是画出抛物线 $FAG$（图~\ref{fig:3-4}），取其对称轴的一段 $AC = \frac{1}{2}a$（通径的一半），从点 $C$ 作垂线 $CE = \frac{1}{2}q$，再以 $E$ 为圆心、过点 $A$ 画圆 $AF$，\atpage{470}{396}就得到 $FL$ 和 $LA$，它们就是所求的两条比例中项\transnote{由抛物线方程 $a \cdot LA = FL^2$ 和圆交点条件 $FL^3 = a^2 q$，立刻得出 $a : FL = FL : LA = LA : q$；这正是古代三大几何作图难题之一——\textbf{倍立方问题}（令 $q = 2a$）——最简洁的抛物线与圆统一解法。}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \coordinate (A) at (0, 0);
+    \coordinate (C) at (0, -0.5);
+    \coordinate (E) at (-0.9, -0.5);
+    \coordinate (F) at (-1.21644, -1.47973);
+    \coordinate (L) at (0, -1.47973);
+
+    \draw[mainline] (-2.65, -0.55) -- (-2.65, -1.55);
+    \node[lbl, above] at (-2.65, -0.55) {$a$};
+    \draw[mainline] (-2.25, -0.55) -- (-2.25, -2.35);
+    \node[lbl, above] at (-2.25, -0.55) {$q$};
+
+    \draw[mainline] (0, 0.2) -- (0, -2.55);
+    \draw[curve, domain=-1.58:1.58, samples=55] plot (\x, {-\x*\x});
+    \draw[curve] (E) circle[radius=1.02956];
+    \draw[mainline] (E) -- (C);
+    \draw[mainline] (F) -- (L);
+
+    \node[lbl, above right] at (A) {$A$};
+    \node[lbl, right] at (C) {$C$};
+    \node[lbl, above left] at (E) {$E$};
+    \node[lbl, below left] at (F) {$F$};
+    \node[lbl, below right] at (L) {$L$};
+    \node[lbl, right] at (1.42, -2.02) {$G$};
+  \end{tikzpicture}
+  \caption{抛物线与圆相交求两比例中项（AT\,VI,\,469）}
+  \label{fig:3-4}
+\end{figure}
+
+\marglead{三等分角的方法}\descid{G3.Solid.Trisection}
+同样，如果想把角 $NOP$——也就是圆弧 $NQTP$——分成三等份（图~\ref{fig:3-5}），设圆的半径 $NO = 1$，给定弧所对的弦 $NP = q$，该弧三分之一所对的弦 $NQ = z$，就可以导出方程
+\[
+  z^3 = \ast \; 3z - q\text{。}
+\]
+因为连接直线 $NQ, OQ, OT$，并作 $QS$ 平行于 $TO$ 后，可以看出：$NO$ 与 $NQ$ 之比等于 $NQ$ 与 $QR$ 之比，也等于 $QR$ 与 $RS$ 之比；所以当 $NO = 1$ 且 $NQ = z$ 时，便有 $QR = z^2$、$RS = z^3$。又因为线段 $NP$（即 $q$）比 $NQ$（即 $z$）的三倍恰好只短了一段 $RS$（即 $z^3$），所以有
+\[
+  q = 3z - z^3\text{，}\quad \text{也就是} \quad z^3 = \ast \; 3z - q\text{。}
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=0.92]
+    \coordinate (A) at (0, 0);
+    \coordinate (C) at (0, -0.5);
+    \coordinate (D) at (0, -2.0);
+    \coordinate (E) at (-0.74314, -2.0);
+    \coordinate (g) at (0.55127, -0.30390);
+    \coordinate (k) at (0, -0.30390);
+    \coordinate (G) at (1.38932, -1.93021);
+    \coordinate (K) at (0, -1.93021);
+    \coordinate (F) at (-1.94059, -3.76589);
+    \coordinate (L) at (0, -3.76589);
+
+    \draw[mainline] (0, 0.25) -- (0, -4.3);
+    \draw[curve, domain=-2.08:1.82, samples=60] plot (\x, {-\x*\x});
+    \draw[curve] (E) circle[radius=2.13360];
+    \draw[mainline] (E) -- (D);
+    \draw[mainline] (k) -- (g);
+    \draw[mainline] (K) -- (G);
+    \draw[mainline] (L) -- (F);
+    \draw[thinaux, dotted] (E) -- (A);
+
+    \node[lbl, above=2pt] at (A) {$A$};
+    \node[lbl, left=1pt] at (k) {$k$};
+    \node[lbl, below=2pt] at (g) {$g$};
+    \node[lbl, below left=1pt] at (C) {$C$};
+    \node[lbl, below right] at (D) {$D$};
+    \node[lbl, above right] at (K) {$K$};
+    \node[lbl, below] at (E) {$E$};
+    \node[lbl, right] at (G) {$G$};
+    \node[lbl, below left] at (F) {$F$};
+    \node[lbl, below right] at (L) {$L$};
+
+    \begin{scope}[shift={(4.15, -1.1)}, scale=1.42]
+      \coordinate (O) at (0, 0);
+      \coordinate (N) at (138:1);
+      \coordinate (Q) at (106:1);
+      \coordinate (T) at (74:1);
+      \coordinate (P) at (42:1);
+      \coordinate (V) at (226:1);
+
+      \coordinate (R) at (-0.19187, 0.66913);
+      \coordinate (S) at (-0.35941, 0.66913);
+
+      \draw[curve] (O) circle[radius=1];
+      \draw[mainline] (N) -- (P);
+      \draw[mainline] (N) -- (Q) -- (T) -- (P);
+      \draw[mainline] (O) -- (N);
+      \draw[mainline] (O) -- (Q);
+      \draw[mainline] (O) -- (T);
+      \draw[mainline] (O) -- (P);
+      \draw[mainline] (Q) -- (S);
+      \draw[mainline] (N) -- (V);
+      \draw[mainline] (O) -- (V);
+
+      \node[lbl, below right] at (O) {$O$};
+      \node[lbl, above left] at (N) {$N$};
+      \node[lbl, above] at (Q) {$Q$};
+      \node[lbl, above] at (T) {$T$};
+      \node[lbl, above right] at (P) {$P$};
+      \node[lbl, below left] at (V) {$V$};
+      \node[lbl, below left=-1pt] at (S) {\scriptsize $S$};
+      \node[lbl, below right=-1pt] at (R) {\scriptsize $R$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{抛物线与圆相交三等分任意角（AT\,VI,\,470、473）}
+  \label{fig:3-5}
+\end{figure}
+
+接着，画出抛物线 $FAG$，使它的主通径的一半 $CA = \frac{1}{2}$；取 $CD = \frac{3}{2}$ 和垂线 $DE = \frac{1}{2}q$，再以 $E$ 为圆心、过点 $A$ 画圆 $FAgG$，这个圆除了过顶点 $A$ 外，\atpage{471}{397}还与抛物线相交于三个点 $F, g, G$。这表明该方程有三个根，即两个真根 $GK$ 和 $gk$，以及一个假根 $FL$。在这两个真根里，应当取较小的 $gk$ 作为所求的弦 $NQ$；至于另一个真根 $GK$，它等于 $NV$\schootennote{AT VI 第 471 页注 X：设 $\angle NOP = 3\phi$，则优弧 $NVP$ 所对圆心角为 $2\pi - 3\phi$，其三分之一为 $\frac{2\pi}{3} - \phi$，所对弦 $NV = 2\sin\left(\frac{\pi}{3} - \frac{\phi}{2}\right)$ 同样满足 $z^3 - 3z + q = 0$；而两真根之和 $NQ + NV = 2\sin\frac{\phi}{2} + 2\sin\left(\frac{\pi}{3} - \frac{\phi}{2}\right) = 2\sin\left(\frac{\pi}{3} + \frac{\phi}{2}\right)$（即圆周补弧 $2\pi + 3\phi$ 三分之一所对之弦），正好等于假根 $FL$ 的绝对值（由韦达定理三根之和为零）。}，也就是补成整圆的另一段弧 $NVP$ 三分之一所对的弦；而假根 $FL$ 等于 $QN$ 与 $NV$ 之和，这一点通过计算很容易看出。
+
+\section{所有立体问题都可以归结为上述两种作图}
+\descid{G3.Solid.ReductionToTwo}
+
+我在这里不必再举别的例子了；因为所有纯粹的立体问题都可以化简到这样的程度：作图求解它们时，除了利用上述规则去\textbf{求两条比例中项}或者\textbf{把一个角三等分}之外，不需要任何其他步骤。只要想一想下面这几点，就能明白这一点：所有立体问题的难点总可以放进至多是四次或三次的方程里；而所有四次方程，都可以借助另一个至多是三次的方程化归为二次方程；最后，所有三次方程都可以消去第二项。所以，没有任何一个立体问题的方程不能归结为以下三种标准形式之一：
+\begin{align*}
+  z^3 &= \ast \; - pz + q\text{，}\\
+  z^3 &= \ast \; + pz + q\text{，}\\
+  z^3 &= \ast \; + pz - q\text{。}
+\end{align*}
+
+对于 $z^3 = \ast \; - pz + q$，卡尔达诺\schootennote{AT VI 第 471 页注 Y（1659 版）：希罗尼穆斯·卡尔达诺（Girolamo Cardano）在《大术》（\textit{Ars Magna}，1545）中公开发表三次方程求根公式，并申明首创者是博洛尼亚学者希皮奥内·德尔·费罗（Scipione del Ferro，笛卡尔此处按拉丁惯例称 Scipio Ferreus）及塔尔塔利亚（Tartaglia）。}将其发明归功于希皮奥内·费罗（Scipio Ferreus）的那条规则\atpage{472}{398}告诉我们，它的根是\transnote{以下两处及 AT VI, 473 行 16 的卡尔达诺公式，1637 原版和 AT VI 使用笛卡尔独创的立方根记号 $\sqrt{\mathrm{C.}\,\cdots}$；此处依《译校凡例》规范为现代立方根记号 $\sqrt[3]{\cdots}$，并保留下文 AT VI, 475 提及 $\sqrt{\mathrm{C.}}$ 符号本身之处。}：
+\[
+  \sqrt[3]{+\frac{1}{2}q + \sqrt{\frac{1}{4}q^2 + \frac{1}{27}p^3}}
+  - \sqrt[3]{-\frac{1}{2}q + \sqrt{\frac{1}{4}q^2 + \frac{1}{27}p^3}}\text{。}
+\]
+同样，对于 $z^3 = \ast \; + pz + q$，当最后一项一半的平方大于倒数第二项已知系数三分之一的立方（即 $\frac{1}{4}q^2 > \frac{1}{27}p^3$）时，一条类似的规则告诉我们，它的根是：
+\[
+  \sqrt[3]{+\frac{1}{2}q + \sqrt{\frac{1}{4}q^2 - \frac{1}{27}p^3}}
+  + \sqrt[3]{+\frac{1}{2}q - \sqrt{\frac{1}{4}q^2 - \frac{1}{27}p^3}}\text{。}
+\]
+由此可以看出：凡是难点归结为这两种形式之一的问题，在作图求解时，除了对某些已知量开立方——也就是在这些已知量与单位之间\textbf{求两条比例中项}——之外，根本不需要为了别的目的动用圆锥曲线。
+
+其次，如果遇到 $z^3 = \ast \; + pz + q$，而最后一项一半的平方\textbf{不大于}倒数第二项已知系数三分之一的立方（即 $\frac{1}{4}q^2 \le \frac{1}{27}p^3$），就作圆 $NQPV$，令其半径 $NO = \sqrt{\frac{1}{3}p}$（即给定量 $p$ 的三分之一与单位的比例中项），并在这个圆内作弦 $NP = \frac{3q}{p}$——也就是说，它与另一个给定量 $q$ 之比等于单位与 $p$ 的三分之一之比；这时只需把圆弧 $NQP$ 和 $NVP$ 分别三等分，得到第一段弧三分之一所对的弦 $NQ$ 与第二段弧三分之一所对的弦 $NV$，\atpage{473}{399}把这两条弦加在一起，就构成所求的根\transnote{令 $z = w\sqrt{\frac{p}{3}}$ 代入 $z^3 = pz + q$，得 $w^3 = 3w + \frac{3q}{p\sqrt{p/3}}$，正好是反号后的三等分角方程 $u^3 = 3u - q'$（$u = -w$，其中 $q' = \frac{3q}{p\sqrt{p/3}} \le 2 \iff \frac{1}{4}q^2 \le \frac{1}{27}p^3$）。于是半径 $NO = \sqrt{\frac{p}{3}}$ 的圆内弦长 $NP = q' \cdot NO = \frac{3q}{p}$ 所对两弧的三分之一弦长之和 $NQ + NV$ 恰好就是原方程的唯一真根（对应不可约情形 \textit{casus irreducibilis}）。}。
+
+最后，如果遇到 $z^3 = \ast \; + pz - q$，则同样取半径 $NO = \sqrt{\frac{1}{3}p}$、内接弦 $NP = \frac{3q}{p}$ 的圆 $NQPV$（图~\ref{fig:3-5} 右），那么弧 $NQP$ 三分之一所对的弦 $NQ$ 就是所求的根之一，另一段弧三分之一所对的弦 $NV$ 就是另一个根。这至少在最后一项一半的平方不大于倒数第二项已知系数三分之一的立方时成立；因为如果前者大于后者，线段 $NP$ 就会比这个圆的直径还长，根本无法内接进圆里。这会导致方程的两个真根都只是虚根，实根只剩下那个假根；按照卡尔达诺规则，这个假根为\atnote{AT VI 第 473 页注 a：按照笛卡尔表述假根（负根）的一贯习惯，这里给出的是该假根的绝对值（即令 $z = -u$ 后 $u^3 = pu + q$ 的正根）。}：
+\[
+  \sqrt[3]{\frac{1}{2}q + \sqrt{\frac{1}{4}q^2 - \frac{1}{27}p^3}}
+  + \sqrt[3]{\frac{1}{2}q - \sqrt{\frac{1}{4}q^2 - \frac{1}{27}p^3}}\text{。}
+\]
+
+\section{如何表示三次方程以及直到四次方程所有根的值}
+\descid{G3.Cubic.Expression}
+
+\atpage{474}{400}此外还应注意：借由只知体积的立方体棱长来表示根的值，一点也不比借由只知三倍弧的圆弧所对弦来表示根的值更好理解，也并不更简单。因此，凡是不能用卡尔达诺规则表示的三次方程的根（不可约情形），都可以用这里提出的方法同样清晰——甚至更清晰地——表示出来\transnote{这是笛卡尔针对三次方程\textbf{不可约情形}（\textit{casus irreducibilis}，$\frac{1}{4}q^2 < \frac{1}{27}p^3$，此时卡尔达诺公式必然出现负数平方根，而三个根却全是实数）提出的极富洞见的数学哲学论断：从认识论上看，“用圆弧三等分弦来定义实根”（即后世的三角函数解 $2\sqrt{p/3}\cos(\theta/3)$）与“用开立方来定义实根”完全同等明晰，只需像引入 $\sqrt{\mathrm{C.}}$ 一样引入专用符号即可。}。
+
+例如，假如我们以为自己已经认识了方程
+\[
+  z^3 = \ast \; + pz + q
+\]
+的根，仅仅是因为知道它由两条线段组成：一条是某个立方体的棱长，该立方体的体积等于 $\frac{1}{2}q$ 加上某个正方形的边长（而这个正方形的面积又等于 $\frac{1}{4}q^2 - \frac{1}{27}p^3$）；另一条是另一个立方体的棱长，该立方体的体积等于 $\frac{1}{2}q$ 与上述面积为 $\frac{1}{4}q^2 - \frac{1}{27}p^3$ 的正方形边长之差——而这正是卡尔达诺规则所能告诉我们的全部内容；那么毫无疑问，对于下面这个方程
+\[
+  z^3 = \ast \; + pz - q
+\]
+的根，只要把它看作内接于半径为 $\sqrt{\frac{1}{3}p}$ 的圆中、且其三倍弧所对之弦为 $\frac{3q}{p}$ 的那段圆弧的弦，我们的认识就绝不会比前者模糊，甚至还要更加清楚。而且，后一种说法比前一种简明得多、毫不累赘；只要愿意选用某种专门的符号\atpage{475}{401}来记这类弦（就像用符号 $\desccbrt{\phantom{x}}$ 来记立方体的棱长一样），它还会显得简短得多。
+
+在此之后，也可以凭借前面讲过的规则，表示出直到四次（平方之平方）的所有方程的全部根。因此，在这个问题上，我想不出还有什么可以进一步企求的了；因为归根结底，这些根的本性绝不允许用更简单的项来表示它们，也不允许用任何既更普遍又更简便的作图法来确定它们。
+
+\section{为什么立体问题离不开圆锥曲线，更复杂的问题离不开更复杂的曲线}
+\sectionmark{立体与高次问题所需的曲线阶类}
+\descid{G3.Impossibility.Claim}
+
+诚然，我还没有说明自己依据什么理由敢于这样断定某件事能做到还是做不到。但是，只要读者留意到：用我所采用的方法，几何学家所考察的一切对象都归结为同一类问题——即求某个方程的根的值——就不难明白，列举出能够求得这些根的所有途径并不困难，而且这种列举足以证明我们已经选出了最普遍、最简单的途径。
+
+特别是对于我所断言“不用比圆更复杂的曲线就无法作图求解”的立体问题，这一点尤其容易看清，因为它们全部归结为两种作图：在第一种作图中，必须同时确定出在两条给定线段之间定出两条比例中项的\textbf{两个点}；在第二种作图中，必须确定出把一段给定圆弧三等分的\textbf{两个点}。因为圆的曲率只取决于圆周上各部分相对于圆心这一点的单一关系，\atpage{476}{402}所以圆也只能用来在两个端点之间确定\textbf{唯一一个点}——比如在两条给定直线段之间求一条比例中项，或者把一段给定圆弧二等分；相反，圆锥曲线的曲率总是取决于两个不同的要素，因而也可以用来确定两个不同的点\erratanote{在 AT VI, 475--476 处，笛卡尔对“倍立方与一般三等分角不能尺规作图、五/六次超立体问题不能仅用圆锥曲线作图”所作的直觉论证（以“圆决定一个分点、圆锥曲线决定两个分点”类比曲率要素），虽在结论上完全准确，但在逻辑上并非严格证明（例如 $2^k$ 等分圆弧仍可反复用圆完成）。真正严格的不可作图性证明须借助近代域扩张次数定理（P.~Wantzel, 1837：尺规作图点坐标所在域的次数必为 $2^m$，而不可约三次方程产生 3 次扩张；圆锥曲线交点至多给出 2 次与 3 次扩张塔，故 5 次不可约方程如 $\sqrt[5]{2}$ 或一般五等分角不能仅用圆锥曲线作图）。第三阶段 Level C 将在 Lean 4 中用 Mathlib 域扩张理论严格补证笛卡尔这里的全部结论。}。
+
+基于同样的理由，所有比立体问题高出一阶、且以求四条比例中项或把一个角五等分为前提的问题，都不可能借助任何圆锥曲线来作图。因此，如果我在这里给出一条通用规则，利用前面讲过的“由一条抛物线和一条直线相交画出的曲线”来作图求解所有这类问题，我就认为自己已经做到尽善尽美了。因为我敢断言，自然界里绝没有比它更简单却能起到同样作用的曲线；而且读者已经看到，在古人苦苦追寻的那道（帕普斯）难题中——它的解答依次揭示了所有应当纳入几何学的曲线——紧跟在圆锥曲线后面出现的正是这条曲线。

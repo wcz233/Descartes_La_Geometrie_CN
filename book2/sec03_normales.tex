@@ -1,0 +1,325 @@
+\section{探求曲线全部性质的充分途径：与直线的关系及法线作法}
+\descid{G2.Normal.Intro}
+
+只要掌握了曲线上所有点与某条直线上所有点之间的上述关系，就不难求出这些点与其他任何给定点或给定直线之间的关系，进而认出每一条曲线较之其他直线更特殊、更简单的直径、对称轴（\textit{essieux}）、中心以及其他直线\atpage{413}{341}或点，从而构想出各种描绘该曲线的方法并择其最简者；甚至仅凭这一关系，也几乎能求出关于曲线所围面积的一切可确定的量，不必我再多作提示。至于可归于曲线的全部其余性质，归根结底都取决于曲线与其他某些线条所成的角的大小。不过，只要我们能够作出在交点处与该曲线正交的直线——也就是在此我视为同一回事的、与其切线（\textit{contingentes}）正交的直线——这些角的大小就不比两条直线之间的夹角更难求得。因此，一旦我普遍给出了过曲线上任意选定一点作垂线（法线）的方法，我就可以认为已经把认识曲线所需的全部基本要素都交代清楚了。我敢说：这不仅是我所知道的，而且是我生平一直渴望知道的几何学中最有用、最普遍的问题。
+
+\section{向给定曲线或其切线作法线的一般方法}
+\descid{G2.Normal.Circle}
+
+设 $CE$ 为给定曲线（图~\ref{fig:2-6}），现在要过点 $C$ 作一条与该曲线成直角的直线。我先假设所求的直线已经作出，即直线 $CP$，并将其延长\atpage{414}{342}至与直线 $GA$ 相交于点 $P$——我假定曲线 $CE$ 上的所有点都归结到直线 $GA$ 的各点上，并记 $MA = CB = y$、$CM = BA = x$，且已经有一个方程表示 $x$ 与 $y$ 之间的关系。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.05]
+      % Ellipse CE (AT VI, 414 bottom): diameter GA along y=0, A=(0,0) on right, G=(-4.2,0) on left
+      % Semi-axes a_e = 2.1, b_e = 1.35, center = (-2.1, 0)
+      % Point C on ellipse: x_c = -0.9 (so MA = y = 0.9), y_c = 1.35 * sqrt(1 - (1.2/2.1)^2) = 1.108
+      % Normal at (-0.9, 1.108): slope of tangent = -(b^2/a^2)*(x+2.1)/y = -(1.8225/4.41)*(1.2/1.108) = -0.4474
+      % Normal slope = 1/0.4474 = 2.235 -> hits y=0 at x_P = -0.9 - 1.108/2.235 = -1.396!
+      \coordinate (A) at (0, 0);
+      \coordinate (G) at (-4.2, 0);
+      \coordinate (M) at (-0.9, 0);
+      \coordinate (P) at (-1.40, 0);
+      \coordinate (C) at (-0.9, 1.108);
+      \coordinate (B) at (0, 1.108);
+      \coordinate (E) at (-0.32, 0.72);
+      \draw[mainline] (G) -- (A);
+      \draw[curve] (A) arc[start angle=0, end angle=180, x radius=2.1, y radius=1.35];
+      \draw[mainline] (C) -- (M);
+      \draw[mainline] (C) -- (P);
+      \draw[thinaux, dotted] (C) -- (B) -- (A);
+      \node[lbl, below] at (G) {$G$};
+      \node[lbl, below] at (P) {$P$};
+      \node[lbl, below] at (M) {$M$};
+      \node[lbl, below] at (A) {$A$};
+      \node[lbl, above] at (C) {$C$};
+      \node[lbl, right] at (B) {$B$};
+      \node[lbl, left] at (E) {$E$};
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.05]
+      % Oval/curve CE with foci F, G, vertex A, normal CP, tangent/circle and perpendiculars PQ, PN (AT VI, 414 top, 416, 432)
+      \coordinate (F) at (-1.5, 0);
+      \coordinate (A) at (0, 0);
+      \coordinate (M) at (0.85, 0);
+      \coordinate (P) at (1.42, 0);
+      \coordinate (G) at (4.1, 0);
+      \coordinate (C) at (0.85, 1.08);
+      \coordinate (E) at (0.28, 0.56);
+      % Base line F-A-M-P-G
+      \draw[mainline] (F) -- (G);
+      % Curve A-E-C curving gently rightwards
+      \draw[curve] (A) .. controls (0.15, 0.55) and (0.55, 0.92) .. (C) .. controls (1.35, 1.32) and (2.1, 1.56) .. (2.95, 1.72);
+      % Osculating/tangent circle arc centered at P=(1.42,0) passing through C=(0.85,1.08): radius = sqrt(0.57^2 + 1.08^2) = 1.221
+      % Angle of C from P: atan2(1.08, -0.57) = 117.8 deg
+      \draw[thinaux] ($(P) + (142:1.221)$) arc[start angle=142, end angle=78, radius=1.221];
+      % Rays FC extended, GC, normal CP, dotted CM
+      \draw[mainline] (F) -- ($(F)!1.85!(C)$);
+      \draw[mainline] (G) -- (C);
+      \draw[mainline] (C) -- (P);
+      \draw[thinaux, dotted] (C) -- (M);
+      % Perpendiculars PQ onto FC (point Q on FC) and PN onto GC (point N on GC)
+      \coordinate (Q) at (0.91, 1.108);
+      \coordinate (N) at (1.687, 0.802);
+      \draw[thinaux, dotted] (P) -- (Q);
+      \draw[thinaux, dotted] (P) -- (N);
+
+      \node[lbl, below] at (F) {$F$};
+      \node[lbl, below] at (A) {$A$};
+      \node[lbl, below] at (M) {$M$};
+      \node[lbl, below] at (P) {$P$};
+      \node[lbl, below] at (G) {$G$};
+      \node[lbl, above left] at (C) {$C$};
+      \node[lbl, left] at (E) {$E$};
+      \node[lbl, above=2pt] at (Q) {$Q$};
+      \node[lbl, above right] at (N) {$N$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{椭圆（左）与第一类卵形线（右）的法线作图（AT\,VI,\,414、416、432）}
+  \label{fig:2-6}
+\end{figure}
+
+接着，设 $PC = s$、$PA = v$（于是 $PM = v - y$）。由直角三角形 $PMC$ 可知，斜边的平方 $s^2$ 等于两条直角边的平方和 $x^2 + v^2 - 2vy + y^2$；也就是说，有
+\[
+  x = \sqrt{s^2 - v^2 + 2vy - y^2}\text{，}\qquad\text{或者}\qquad
+  y = v + \sqrt{s^2 - x^2}\text{。}
+\]
+借助这个方程，我可以把它代入表达曲线 $CE$ 上各点与直线 $GA$ 上各点关系的方程中，消去两个不定量 $x$ 或 $y$ 中的一个：如果要消去 $x$，只需处处用 $\sqrt{s^2 - v^2 + 2vy - y^2}$ 替换 $x$，用它的平方替换 $x^2$，用它的立方替换 $x^3$，依此类推；如果要消去 $y$，则处处用 $v + \sqrt{s^2 - x^2}$ 替换 $y$，用它的平方、立方等替换 $y^2, y^3$ 等。经过这样的消元，总能得到一个只含单个不定量（$x$ 或 $y$）的方程。
+
+\marglead{例一：椭圆与第二类抛物线}
+\descid{G2.Normal.Ellipse}
+例如，如果 $CE$ 是一条椭圆（图~\ref{fig:2-6} 左），$MA$ 是其直径上的一段，$CM$ 是有序附于其上的纵线段，通径为 $r$，横径为 $q$，\atpage{415}{343}那么由阿波罗尼奥斯《圆锥曲线论》第一卷第十三定理可知
+\[
+  x^2 = ry - \frac{r}{q}y^2\text{。}
+\]
+从中消去 $x^2$，得到
+\[
+  s^2 - v^2 + 2vy - y^2 = ry - \frac{r}{q}y^2\text{，}
+\]
+也可以整理为
+\[
+  y^2 + \frac{qry - 2qvy + qv^2 - qs^2}{q - r} = 0\text{，}
+\]
+因为在这里把全部项归并为一端为零的整式，比让一部分等于另一部分更为方便。
+
+\descid{G2.Normal.CartParabola}
+同样，如果 $CE$ 是按前文所述由抛物线平移描绘出的曲线（图~\ref{fig:2-7}），设 $GA = b$、$KL = c$，抛物线关于直径 $KL$ 的通径为 $d$，那么表达 $x$ 与 $y$ 关系的方程为
+\[
+  y^3 - by^2 - cdy + bcd + dxy = 0\text{。}
+\]
+从中消去 $x$，得到
+\[
+  y^3 - by^2 - cdy + bcd + dy\sqrt{s^2 - v^2 + 2vy - y^2} = 0\text{；}
+\]
+移项平方并整理各项后，得出六次方程
+\begin{equation*}
+  y^6 - 2by^5 + (b^2 - 2cd + d^2)\,y^4 + (4bcd - 2d^2 v)\,y^3
+  + (c^2 d^2 - d^2 s^2 + d^2 v^2 - 2b^2 cd)\,y^2 - 2bc^2 d^2 y + b^2 c^2 d^2 = 0\text{，}
+\end{equation*}
+其余曲线同理。
+
+\marglead{例二：由三点定义的曲线（第一类卵形线）}
+\descid{G2.Normal.Oval}
+\atpage{416}{344}即使曲线上的点并不是按我前面说的方式归结到某条直线的点上，而是按所能想到的任何其他方式来定义，也依然总能导出这样的方程。例如，设曲线 $CE$（图~\ref{fig:2-6} 右）相对于三个点 $F, G, A$ 满足如下关系：从曲线上任意一点 $C$ 到点 $F$ 的线段超过线段 $FA$ 的量，与线段 $GA$ 超过从同一点 $C$ 到点 $G$ 的线段的量，成某个给定的比。
+
+令 $GA = b$、$AF = c$，在曲线上任取一点 $C$，设 $CF - FA$ 与 $GA - GC$ 的比为 $d : e$；这样，如果把不定量 $CF - FA$ 记作 $z$，就有
+\[
+  FC = c + z\text{，}\qquad GC = b - \frac{e}{d}z\text{。}
+\]
+再记 $MA = y$，则 $GM = b - y$，$FM = c + y$。在直角三角形 $CMG$ 中，用 $GC^2$ 减去 $GM^2$，得到 $CM^2$ 为
+\[
+  \frac{e^2}{d^2}z^2 - \frac{2be}{d}z + 2by - y^2\text{。}
+\]
+再用 $FC^2$ 减去 $FM^2$，又得到 $CM^2$ 的另一个表达式 $z^2 + 2cz - 2cy - y^2$。令这两个表达式相等，就可以解出 $y$（即 $MA$）：
+\[
+  y = \frac{d^2 z^2 + 2cd^2 z - e^2 z^2 + 2bdez}{2bd^2 + 2cd^2}\text{；}
+\]
+把这个式子代回\atpage{417}{345} $CM^2$ 的表达式中，便得到
+\[
+  CM^2 = \frac{bd^2 z^2 + ce^2 z^2 + 2bcd^2 z - 2bcdez}{bd^2 + cd^2} - y^2\text{。}
+\]
+接着假设直线 $PC$ 在点 $C$ 处与曲线正交，仍设 $PC = s$、$PA = v$，则 $PM = v - y$；由直角三角形 $PCM$ 得 $CM^2 = s^2 - v^2 + 2vy - y^2$，再次代入刚才求得的 $y$，即得到所求的关于 $z$ 的二次方程：
+\[
+  z^2 + \frac{2bcd^2 z - 2bcdez - 2cd^2 vz - 2bdevz - bd^2 s^2 + bd^2 v^2 - cd^2 s^2 + cd^2 v^2}{bd^2 + ce^2 + e^2 v - d^2 v} = 0\text{。}
+\]
+
+\marglead{重根法原理}
+\descid{G2.Normal.DoubleRoot}
+既然已经求出了这样的方程，现在由于点 $C$ 是给定的，量 $x, y$ 或 $z$ 都是已知的，我们便不再用这个方程来求 $x, y$ 或 $z$，而是用它来求决定所求点 $P$ 的量 $v$ 或 $s$。为此必须思考：如果点 $P$ 恰好就是所求的点，那么以 $P$ 为圆心、过点 $C$ 的圆就会在点 $C$ 处与曲线 $CE$ \textbf{相切}而不与之相交；反之，只要点 $P$ 离点 $A$ 比应有位置稍近或稍远一点点，这个圆就必然不仅在点 $C$ 处、而且还在另一点处与曲线相交。接下来还要思考：当这个圆切割曲线 $CE$ 时，把 $PA$ 和 $PC$ 视为已知而用来求解 $x$ 或 $y$（或同类未知量）的那个方程，必定含有两个彼此不相等的根。例如，假设这个圆\atpage{418}{346}在点 $C$ 和点 $E$ 处切割曲线，过 $E$ 作 $EQ \parallel CM$，那么不定量 $x$ 与 $y$ 既适用于线段 $CM$ 与 $MA$，也同样适用于线段 $EQ$ 与 $QA$；又因为在同一个圆上 $PE = PC$，所以以给定的 $PE, PA$ 求 $EQ, QA$ 所列出的方程，与以 $PC, PA$ 求 $CM, MA$ 所列出的方程完全相同。由此显然可以推出：$x$ 或 $y$（或所设的任何同类未知量）在这个方程中必有两个不相等的根——如果求 $x$，两根分别为 $CM$ 与 $EQ$；如果求 $y$，两根分别为 $MA$ 与 $QA$；其余情况同理。固然，如果点 $E$ 与点 $C$ 不在曲线的同一侧，那么这两个根中只有一个是真根，另一个则是反向的或小于零的根；但是点 $C$ 与点 $E$ 彼此越靠近，这两个根之间的差就越小；最后当两点合二为一时——也就是当过点 $C$ 的圆在 $C$ 处与曲线 $CE$ 相切而不相交时——这两个根便\textbf{完全相等}\transnote{这就是数学史上著名的“笛卡尔圆法 / 重根法”（\textit{méthode des normales}），是微积分诞生之前求切线与法线的巅峰方法之一。}。
+
+进一步还要思考：每当一个方程含有两个相等的根时，它必定具有如下形式——用未知量减去与之相等的已知量，把所得二项式平方；之后，如果这个乘积的次数低于原方程，\atpage{419}{347}就再乘以另一个补足所缺次数的多项式，从而让前后两个方程的每一项系数都能分别相等。
+
+\begin{modernnote}[笛卡尔重根法与微积分法线公式的代数等价性]
+设光滑平面代数曲线由多项式方程 $F(x,y)=0$ 给出，$(x_0, y_0)$ 为其上一点。以 $x$ 轴（即 $GA$）上一点 $P(v,0)$ 为圆心、$s = PC$ 为半径的圆方程为 $(y - v)^2 + x^2 = s^2$。令曲线方程与圆方程消去 $x$ 后所得关于 $y$ 的多项式为 $\Phi(y; v, s)$，笛卡尔要求存在辅助多项式 $Q(y)$ 使得
+\[
+  \Phi(y; v, s) = (y - e)^2\, Q(y) \quad (\text{取 } e = y_0)\text{，}
+\]
+这一纯代数条件等价于 $\Phi(y_0; v, s) = 0$ 且 $\Phi'(y_0; v, s) = 0$。沿曲线对圆方程隐函数求导，得 $2(y_0 - v) + 2x_0 \left.\frac{\mathrm{d}x}{\mathrm{d}y}\right|_{y=y_0} = 0$，即
+\[
+  v = y_0 + x_0\,\frac{\mathrm{d}x}{\mathrm{d}y} = y_0 - x_0\,\frac{F_y(x_0,y_0)}{F_x(x_0,y_0)}\text{。}
+\]
+笛卡尔完全不借助极限与无穷小，仅通过多项式因式分解 $(y-e)^2 Q(y)$ 与比较系数法就得到了任意代数曲线的精确法线截距公式；这正是代数几何中“代数重数 / 切触阶”的直接源头，在形式化证明中也只需纯多项式环理论即可验证。\erratanote{若在点 $C$ 处 $F_x(x_0,y_0) = 0$（法线平行于 $GA$），或圆与曲线在 $C$ 处具有三阶以上切触（如曲率圆与曲率中心重合时 $Q(y_0) = 0$），重根条件仍成立但需注意最高次项退化或重数增高的边界情形。}
+\end{modernnote}
+
+\marglead{各例的法线求解}
+例如，我认为前文求得的第一个方程（椭圆）
+\[
+  y^2 + \frac{qry - 2qvy + qv^2 - qs^2}{q - r} = 0
+\]
+必定与令 $e = y$ 后由 $(y - e)$ 平方所得的式子 $y^2 - 2ey + e^2$ 具有相同形式。把两式逐项比较：既然两式的首项都是 $y^2$，前者的第二项 $\frac{qry - 2qvy}{q - r}$ 就必须等于后者的第二项 $-2ey$，从中解出代表线段 $PA$ 的量 $v$，得到
+\[
+  v = e - \frac{r}{q}e + \frac{1}{2}r\text{；}
+\]
+又因为已经设了 $e = y$，所以有
+\[
+  v = y - \frac{r}{q}y + \frac{1}{2}r\text{。}
+\]
+同样也可以由第三项 $e^2 = \frac{qv^2 - qs^2}{q - r}$ 求出 $s$；不过既然量 $v$ 已经足以确定我们唯一要找的点 $P$，就不必再往下算了。
+
+\atpage{420}{348}完全同理，前文求得的第二个方程（第二类抛物线），即
+\[
+  y^6 - 2by^5 + (b^2 - 2cd + d^2)\,y^4 + (4bcd - 2d^2 v)\,y^3
+  + (c^2 d^2 - d^2 s^2 + d^2 v^2 - 2b^2 cd)\,y^2 - 2bc^2 d^2 y + b^2 c^2 d^2 = 0\text{，}
+\]
+必定与 $y^2 - 2ey + e^2$ 乘以 $y^4 + fy^3 + g^2 y^2 + h^3 y + k^4$ 所得的多项式具有相同形式，后者展开为
+\begin{align*}
+  &y^6 + (f - 2e)\,y^5 + (g^2 - 2ef + e^2)\,y^4 + (h^3 - 2eg^2 + e^2 f)\,y^3\\
+  &\quad + (k^4 - 2eh^3 + e^2 g^2)\,y^2 + (-2ek^4 + e^2 h^3)\,y + e^2 k^4\text{。}
+\end{align*}
+由此我从这两个方程中导出六个方程，用来确定六个未知量 $f, g, h, k, v, s$。从这一做法很容易领悟：无论给定的曲线属于哪一类，按这种方法总能得到与所引入的未知量数目恰好相等的方程。为了依次解出这些方程并最终求出我们唯一需要的量 $v$（其余各量都只是为了求 $v$ 而引入的），应当先由第二项求出辅助多项式的第一个未知量 $f$：
+\[
+  f = 2e - 2b\text{；}
+\]
+再由末项求出最后一个未知量 $k$：
+\[
+  k^4 = \frac{b^2 c^2 d^2}{e^2}\text{；}
+\]
+\atpage{421}{349}接着由第三项求出第二个未知量 $g$：
+\[
+  g^2 = 3e^2 - 4be - 2cd + b^2 + d^2\text{；}
+\]
+再由倒数第二项求出倒数第二个未知量 $h$：
+\[
+  h^3 = \frac{2b^2 c^2 d^2}{e^3} - \frac{2bc^2 d^2}{e^2}\text{。}
+\]
+如果辅助多项式中还有更多未知量，按照这样首尾交替的顺序一直推到最后一个即可，因为这一步总能用同样的方法完成。最后，由按这个顺序紧接其后的那一项——这里就是第四项——解出量 $v$：
+\[
+  v = \frac{2e^3}{d^2} - \frac{3be^2}{d^2} + \frac{b^2 e}{d^2}
+      - \frac{2ce}{d} + e + \frac{2bc}{d} + \frac{bc^2}{e^2} - \frac{b^2 c^2}{e^3}\text{；}
+\]
+把等于 $e$ 的 $y$ 代入其中，就得到线段 $AP$ 的长度：
+\[
+  v = \frac{2y^3}{d^2} - \frac{3by^2}{d^2} + \frac{b^2 y}{d^2}
+      - \frac{2cy}{d} + y + \frac{2bc}{d} + \frac{bc^2}{y^2} - \frac{b^2 c^2}{y^3}\text{。}
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.05]
+      % Normal to second-genre parabola (AT VI, 421):
+      \coordinate (A) at (0, 0);
+      \coordinate (M) at (-1.05, 0);
+      \coordinate (G) at (-2.2, 0);
+      \coordinate (P) at (-3.35, 0);
+      \coordinate (C) at (-1.05, 1.35);
+      \coordinate (B) at (0, 1.35);
+      \coordinate (L) at (0, 2.55);
+      \coordinate (K) at (0, 3.35);
+      \draw[mainline] (P) -- (A) -- (K);
+      \coordinate (L) at (0, 2.583);
+      \draw[mainline] (G) -- (L);
+      \draw[mainline] (P) -- (C);
+      \draw[thinaux, dotted] (C) -- (B);
+      \draw[thinaux, dotted] (C) -- (M);
+      \draw[curve] (K) .. controls (-0.55, 3.25) and (-0.90, 2.15) .. (C);
+      \draw[curve] ($(C)+(-0.08,0.18)$) .. controls (-0.88, 0.95) and (-0.72, 0.45) .. (-0.62, 0);
+      \node[lbl, below] at (P) {$P$};
+      \node[lbl, below] at (G) {$G$};
+      \node[lbl, below] at (M) {$M$};
+      \node[lbl, below] at (A) {$A$};
+      \node[lbl, right] at (B) {$B$};
+      \node[lbl, right] at (L) {$L$};
+      \node[lbl, right] at (K) {$K$};
+      \node[lbl, left] at (C) {$C$};
+      \node[lbl, right] at (-0.75, 0.55) {$E$};
+    \end{tikzpicture}
+    \caption{第二类抛物线的法线（AT\,VI,\,421）}
+    \label{fig:2-7}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.05]
+      % Conchoid normal construction (AT VI, 423):
+      \def\ah{1.6}
+      \def\bc{1.25}
+      \pgfmathsetmacro{\ang}{34}
+      \pgfmathsetmacro{\xE}{-\ah*tan(\ang)}
+      \pgfmathsetmacro{\AElen}{\ah/cos(\ang)}
+      \pgfmathsetmacro{\xC}{\xE - \bc*sin(\ang)}
+      \pgfmathsetmacro{\yC}{\bc*cos(\ang)}
+      \pgfmathsetmacro{\xF}{\xC + \yC*sin(\ang)}
+      \pgfmathsetmacro{\yF}{\yC - \yC*cos(\ang)}
+      \pgfmathsetmacro{\yG}{\yF - \AElen}
+
+      \coordinate (A) at (0, -\ah);
+      \coordinate (B) at (0, 0);
+      \coordinate (D) at (0, \bc);
+      \coordinate (E) at (\xE, 0);
+      \coordinate (C) at (\xC, \yC);
+      \coordinate (H) at (\xC, 0);
+      \coordinate (F) at (\xF, \yF);
+      \coordinate (G) at (\xF, \yG);
+
+      \draw[mainline] (-2.6, 0) -- (2.1, 0);
+      \draw[curve, domain=-44:46, samples=70]
+        plot ({-\ah*tan(\x) - \bc*sin(\x)}, {\bc*cos(\x)});
+      \draw[mainline] (A) -- (D);
+      \draw[thinaux, dotted] (A) -- (C);
+      \draw[thinaux, dotted] (C) -- (H);
+      \draw[thinaux, dotted] (F) -- (G);
+      \draw[mainline] (G) -- ($(G)!1.28!(C)$);
+
+      \node[lbl, below right] at (A) {$A$};
+      \node[lbl, above right] at (B) {$B$};
+      \node[lbl, above] at (D) {$D$};
+      \node[lbl, above right] at (E) {$E$};
+      \node[lbl, left] at (C) {$C$};
+      \node[lbl, below] at (H) {$H$};
+      \node[lbl, above right=0.5pt] at (F) {$F$};
+      \node[lbl, below left] at (G) {$G$};
+    \end{tikzpicture}
+    \caption{古希腊第一类蚌线的法线作图（AT\,VI,\,423）}
+    \label{fig:2-8}
+  \end{minipage}
+\end{figure}
+
+同理，前文求得的第三个方程（第一类卵形线），即
+\[
+  z^2 + \frac{2bcd^2 z - 2bcdez - 2cd^2 vz - 2bdevz - bd^2 s^2 + bd^2 v^2 - cd^2 s^2 + cd^2 v^2}{bd^2 + ce^2 + e^2 v - d^2 v} = 0\text{，}
+\]
+\atpage{422}{350}在设 $f = z$ 时必定与 $z^2 - 2fz + f^2$ 具有相同形式；从而令一次项系数相等，即有 $-2f$（即 $-2z$）等于
+\[
+  \frac{2bcd^2 - 2bcde - 2cd^2 v - 2bdev}{bd^2 + ce^2 + e^2 v - d^2 v}\text{，}
+\]
+由此解出量 $v$ 为
+\[
+  v = \frac{bcd^2 - bcde + bd^2 z + ce^2 z}{cd^2 + bde - e^2 z + d^2 z}\text{。}
+\]
+因此，只要取线段 $AP$ 等于这一全部由已知量构成的表达式 $v$，再从这样定出的点 $P$ 向点 $C$ 连直线，这条直线就会在点 $C$ 处与曲线 $CE$ 成直角——这正是所要求作的。而且，我看不出有任何障碍会妨碍将这一方法以同样的方式推广到一切能纳入几何计算的曲线。
+
+此外还应留意：当维数不足而任意选取一个辅助多项式来补足次数时——例如我们刚才取的 $y^4 + fy^3 + g^2 y^2 + h^3 y + k^4$——其中的正负号 $+$ 与 $-$ 可以随心所欲地设定，最终求得的线段 $v$（即 $AP$）绝不会因此改变，这一点读者只要亲自验算一下就能轻易发现。如果我要停下来\atpage{423}{351}逐一证明自己提到的每一条结论，就势必不得不写出一部远超我本意的巨著。不过我倒愿意顺便提醒读者：就像刚才的例子所展示的，先假定两个方程形式相同，再逐项比较它们的系数、从而由一个方程引出多个方程——这一构思可用于无穷多个其他问题，在我所用的方法里绝非无足轻重的技巧\transnote{这就是代数中应用极为广泛的“待定系数法”（\textit{méthode des coefficients indéterminés}），笛卡尔在这里首次明确把它提炼为一般方法。}。
+
+在我刚刚阐明的计算之后，我不再一一写出借以作出所求切线或法线的几何作图步骤，因为这些作图总归不难找到，只是有时需要一点巧思，才能让作图简短精炼。
+
+\section{在蚌线上应用这一法线作图的例子}
+\descid{G2.Normal.Conchoid}
+
+例如，设 $DC$ 为古人的第一类蚌线（图~\ref{fig:2-8}），其极点为 $A$，准线（直尺）为 $BH$，使得所有指向点 $A$ 且夹在曲线 $CD$ 与直线 $BH$ 之间的线段（如 $DB$ 与 $CE$）都彼此相等；现在要求在点 $C$ 处与该蚌线正交的直线 $CG$。如果按照上面讲的方法去求直线 $CG$ 与 $BH$ 的交点，可能会陷入一场\atpage{424}{352}与前面几个例子一样长甚至更长的计算；然而，由此推演出来的最终作图法却非常简洁：只需在直线 $CA$ 上截取线段 $CF$，使它等于垂直于 $HB$ 的线段 $CH$；再从点 $F$ 作 $FG$ 平行于 $BA$ 且等于 $EA$，由此便得到点 $G$，连线 $CG$ 就是所求的法线\schootennote{AT VI 第 424 页注 N：用直角坐标系可以验证这一精妙作图——设 $B$ 为原点、$BH$ 为横轴、极点 $A=(0,-a)$、常模 $CE = DB = b$、射线与垂线的夹角为 $\theta$，则蚌线参数方程为 $x = -(a\tan\theta + b\sin\theta),\, y = b\cos\theta$，切向量为 $(-(a\sec^2\theta + b\cos\theta),\, -b\sin\theta)$；而按笛卡尔作图得到的向量 $\overrightarrow{CG}$ 为 $(b\cos\theta\sin\theta,\, -b\cos^2\theta - a\sec\theta)$，二者内积恒为零，即 $CG$ 严格正交于蚌线。}。

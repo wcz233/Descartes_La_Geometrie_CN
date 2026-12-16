@@ -1,0 +1,196 @@
+\section{算术运算如何与几何作图相联系}
+\descid{G1.Arith.Link}
+
+\atpage{369}{297}所有几何问题都可以很容易地归结为这样一种形式：只需要知道若干条直线的长度，就足以把它们作图求出来\transnote{笛卡尔在 1637 年初版中并没有现代式的“节标题”，而是用页边提要（\textit{manchettes}）标出段落主旨，并在书末汇为《几何目录》（\textit{Table des Matières de la Géométrie}）。本译本把主要页边提要提升为节题或段首小标题，完全忠实于原版行文次序。}。
+
+正如全部算术只由四五种运算构成——即加法、减法、乘法、除法，以及可以看作一种除法的开方\schootennote{AT VI 第 369 页此处起以星号标示范·斯霍滕 1649/1659 年拉丁文译注本的评注条目（A、B、C、D 等）。范·斯霍滕在评注中首先阐明：所谓“单位”（\textit{unitas}），就是任意选定的一条确定线段，它与其余任意线段之比相当于数 $1$ 与相应实数之比。}——在几何学中，为了使待求线段变为可求的量，所需要做的无非也是把另一些线段加到它们上面，或从中减去。又或者先选定一条通常可以任意选取的线段——\atpage{370}{298}为了更好地与数相联系，我称之为\textbf{单位}——再给定另外两条线段，求第四条线段：若它与这两条给定线段之一之比等于另一条给定线段与单位之比，这便等同于\textbf{乘法}；若它与这两条给定线段之一之比等于单位与另一条给定线段之比，这便等同于\textbf{除法}；最后，若在单位与某一条给定线段之间求一条、两条或多条比例中项，这便等同于求平方根、立方根等。为了使表述更易理解，我不避讳把这些算术术语引入几何学。
+
+\marglead{乘法}\descid{G1.Arith.Mul}
+例如，设 $AB$ 为单位，现在要把 $BD$ 与 $BC$ 相乘（图~\ref{fig:1-1}）。只需要连接点 $A$ 和 $C$，再作 $DE$ 平行于 $CA$，那么 $BE$ 就是这次乘法的积。
+
+\marglead{除法}\descid{G1.Arith.Div}
+又如，如果要用 $BD$ 除 $BE$，就在连接点 $E$ 和 $D$ 之后，作 $AC$ 平行于 $DE$，那么 $BC$ 就是这次除法的商\transnote{法文原文此处作 \textit{le produit de cete diuision}，17 世纪法语数学文献常以 \textit{produit} 泛指运算结果（不限于乘法之积），今依现代汉语数学惯例译为“商”。由相似三角形 $\triangle BAC \sim \triangle BDE$，恒有 $BE : BD = BC : BA = BC : 1$，故 $BE = BD \cdot BC$ 且 $BC = BE / BD$。}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.05]
+      \coordinate (B) at (3.6, 0);
+      \coordinate (A) at (1.9, 0);
+      \coordinate (D) at (0.8, 0);
+      \coordinate (L) at (-0.1, 0);
+      \coordinate (C) at (2.15, 1.35);
+      \coordinate (E) at ($(B)!{2.8/1.7}!(C)$);
+      \coordinate (Eext) at ($(B)!{3.45/1.7}!(C)$);
+      \draw[mainline] (L) -- (B) -- (Eext);
+      \draw[mainline] (A) -- (C);
+      \draw[mainline] (D) -- (E);
+      \node[lbl, below] at (D) {$D$};
+      \node[lbl, below] at (A) {$A$};
+      \node[lbl, below right] at (B) {$B$};
+      \node[lbl, above right] at (C) {$C$};
+      \node[lbl, above right] at (E) {$E$};
+    \end{tikzpicture}
+    \caption{线段的乘法与除法（AT\,VI,\,370）}
+    \label{fig:1-1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.05]
+      \coordinate (F) at (0, 0);
+      \coordinate (G) at (0.75, 0);
+      \coordinate (K) at (1.8, 0);
+      \coordinate (H) at (3.6, 0);
+      \coordinate (I) at (0.75, 1.462);
+      \draw[mainline] (F) -- (H);
+      \draw[curve] (H) arc[start angle=0, end angle=180, radius=1.8];
+      \draw[mainline] (G) -- (I);
+      \node[lbl, below] at (F) {$F$};
+      \node[lbl, below] at (G) {$G$};
+      \node[lbl, below] at (K) {$K$};
+      \node[lbl, below] at (H) {$H$};
+      \node[lbl, above left] at (I) {$I$};
+    \end{tikzpicture}
+    \caption{线段的开平方（AT\,VI,\,370）}
+    \label{fig:1-2}
+  \end{minipage}
+\end{figure}
+
+\marglead{开平方}\descid{G1.Arith.Sqrt}
+再如，如果要开 $GH$ 的平方根（图~\ref{fig:1-2}），就在同一条直线上给它接上代表单位的线段 $FG$，在点 $K$ 处把 $FH$ 二等分，以 $K$ 为圆心画半圆 $FIH$，再从点 $G$ 作直线垂直于 $FH$ 交圆周于点 $I$，\atpage{371}{299}那么 $GI$ 就是所求的平方根\transnote{由半圆上的直角三角形性质（欧几里得《几何原本》卷 VI 命题 13），$GI$ 是 $FG$ 与 $GH$ 的比例中项，即 $GI^2 = FG \cdot GH = 1 \cdot GH$，所以 $GI = \sqrt{GH}$。}。这里我暂且不谈立方根和其他高次方根，因为后面会在更合适的地方讨论它们。
+
+\section{如何在几何中使用算术记号}
+\descid{G1.Notation.Algebra}
+
+不过，通常并不需要把这些线段真的画在纸上，只需要用若干字母来表示它们，每条线段用一个字母就行\transnote{本节边注原文作 \textit{Comment on peut vser de chiffres en Geometrie}，17 世纪法语 \textit{chiffre} 兼有“数字、符号、记号”的意思。笛卡尔在这里系统奠定了现代代数符号体系（指数记法、以字母表前段字母表已知量、后段字母表未知量）。}。例如，要把线段 $BD$ 和 $GH$ 相加，我把其中一条记作 $a$、另一条记作 $b$，写作 $a + b$；写作 $a - b$ 表示从 $a$ 中减去 $b$；写作 $ab$ 表示两者相乘；写作 $\frac{a}{b}$ 表示用 $b$ 除 $a$；写作 $aa$ 或 $a^2$ 表示 $a$ 自乘一次；写作 $a^3$ 表示再乘一次 $a$，如此以至无穷；写作 $\sqrt{a^2 + b^2}$ 表示求 $a^2 + b^2$ 的平方根；写作 $\desccbrt{a^3 - b^3 + abb}$ 表示求 $a^3 - b^3 + ab^2$ 的立方根\transnote{笛卡尔在 1637 年初版（p.~299）与 AT VI（p.~371）中把立方根写作 $\desccbrt{a^3 - b^3 + abb}$（其中 $\mathrm{C.}$ 是法语 \textit{cubique} 的缩写），并常把 $a^2$ 与 $aa$、$b^2$ 与 $bb$ 混用。本译本在此处保留原版记法以存史实，下文推导则统一采用现代规范记号 $\sqrt[3]{\cdots}$ 与 $a^2, b^2$。}，其余依此类推。
+
+这里需要注意的是：对于 $a^2$ 或 $b^3$ 以及类似表达式，我通常只把它们想象成纯粹的一维直线段，尽管为了沿用代数学中的通行名称，我仍然称它们为平方、立方等等\transnote{这是笛卡尔划时代的观念突破。在古希腊几何和韦达（Viète）的齐次代数体系里，$a^2$ 必须表示二维面积、$a^3$ 必须表示三维体积，$a^4$ 以上则无几何意义。笛卡尔借引入单位线段 $1$，把一切幂次 $a^2, a^3, a^4, \dots$ 统一化归为线段长度，彻底打通了代数运算与几何作图的壁垒。}。
+
+同样需要注意的是：当问题里还没有选定单位线段时，同一条线段的各个组成项通常必须用相同的维数来表示——就像前面我记作 $\desccbrt{a^3 - b^3 + abb}$ 的那条线段，其中 $a^3$ 的维数和 $ab^2$ 或 $b^3$ 相同；但一旦选定了单位，情况就不同了，因为凡是维数过多或过少的地方，都可以把单位隐含在里面：例如，如果要开 $a^2 b^2 - b$ 的立方根，就应当理解为量 $a^2 b^2$ 除以了一次单位，\atpage{372}{300}而另一个量 $b$ 乘以了两次同一个单位\atnote{AT VI 第 372 页注 a：法文原文此处“同一个（\textit{la mesme}）”后省去了“单位（\textit{vnité}）”一词，即 $(a^2 b^2)/1 - b \cdot 1^2$，各项由此齐次为三维，开立方后仍得一维线段。}。
+
+另外，为了不忘记这些线段的名称，每当设定或更改它们时，总应该另列一张清单登记下来，例如写作：
+\begin{align*}
+  AB &\descequal 1\text{，即}\,AB\,\text{等于}\,1\text{，}\\
+  GH &\descequal a\text{，}\\
+  BD &\descequal b\text{，等等。}\footnotemark
+\end{align*}
+\footnotetext{【译者注】1637 年初版与 AT VI 中，笛卡尔使用的等号形似向左开口的无穷大号（实为拉丁词 \textit{aequalis} 首字母 \textit{ae} 的连写变形）$\descequal$，而不是此前雷科德（Robert Recorde，1557）创用、后世通行的双横线等号 $=$。此处忠实保留原版示例，下文公式一律规范为现代等号 $=$。}
+
+\section{如何导出用于求解问题的方程}
+\descid{G1.Equations.Setup}
+
+因此，每当要求解某个问题时，首先要假定所求的结果已经完成，并给所有看起来对作图必需的线段命名——无论它们是未知的还是已知的。接着，不必区分已知线段和未知线段，顺着最自然地揭示它们彼此依存关系的顺序，逐步剖析问题的难点，直到找到办法把同一个量用两种不同的方式表示出来：这就叫作一个\textbf{方程}（\textit{Équation}），因为这两种表达方式的各项彼此相等。而且，前面假定了多少条未知线段，就应当找出同样多个这样的方程。
+
+相反，如果找不出这么多方程，而问题所要求的条件又没有任何遗漏，这就说明这个问题还没有完全确定。这时，对于所有没有方程与之对应的未知线段，可以任意选取已知线段作为它们的值。在这之后，如果还剩下多条未知线段，就必须依次利用余下的每一个方程——或者单独考察，或者与其他方程联立比较——逐一表示出每一条未知线段；\atpage{373}{301}如此抽丝剥茧，直到最后只剩下一条未知线段：它要么等于某个已知量，要么它的平方、立方、四次方（平方之平方）、五次方（超立体）、六次方（立方之平方）等等\transnote{17 世纪法文幂次术语对照：\textit{quarré}（平方，$z^2$）、\textit{cube}（立方，$z^3$）、\textit{quarré de quarré}（四次方，$z^4$）、\textit{sursolide}（五次方，$z^5$）、\textit{quarré de cube}（六次方，$z^6$）。}，等于另外两个或多个量经加减所得的结果，其中之一是已知量，其余各项则由单位与该平方、立方、四次方等之间的若干比例中项乘以其他已知量构成。我把它们记作如下形式：
+\begin{align*}
+  z &= b\text{，}\\
+  \text{或}\quad z^2 &= -az + b^2\text{，}\\
+  \text{或}\quad z^3 &= +az^2 + b^2 z - c^3\text{，}\\
+  \text{或}\quad z^4 &= az^3 - c^3 z + d^4\text{，等等。}\footnotemark
+\end{align*}
+\footnotetext{【AT 校勘注】AT VI 第 373 页注 a：范·斯霍滕在拉丁译本中把此四次方程补全缺项写作 $z^4 = +az^3 + b^2 z^2 - c^3 z + d^4$。}
+也就是说：用来表示未知量的 $z$ 等于 $b$；或者 $z$ 的平方等于 $b$ 的平方减去 $a$ 乘以 $z$；或者 $z$ 的立方等于 $a$ 乘以 $z$ 的平方，加上 $b$ 的平方乘以 $z$，减去 $c$ 的立方；其余依此类推。
+
+只要问题能够只用圆和直线、或者用圆锥曲线、甚至用比圆锥曲线高出一两阶的某种其他曲线来作图求解，\atpage{374}{302}就总能像这样把所有未知量归结为唯一一个未知量。但我在这里不打算更详细地讲解这一过程，因为那样做就会剥夺读者自行领悟的乐趣，也会减损读者通过亲身演练来砥砺心智的益处——在我看来，这正是从这门科学中所能获得的最主要收益\transnote{此句是《几何》最著名的宣言之一。笛卡尔故意省去大量中间代数消元和几何推导步骤，以致后世学者（如范·斯霍滕和德博纳）不得不撰写大部头注疏来补全细节。}。况且我也看不出其中有什么难到让略通普通几何与代数、且细心研读本书全部内容的人无法自行找出的地方。
+
+因此，我在这里只提醒读者一点：在整理化简这些方程的过程中，只要不遗漏任何可行的约分和除法，就一定能把问题化归为所能达到的最简形式。
+
+\section{平面问题及其解法}
+\descid{G1.Quad.Plane}
+
+\marglead{什么是平面问题}
+而且，如果一个问题能够用普通几何来解决——也就是只借助画在平面上的直线和圆——那么当最终方程彻底化简整理完毕后，其中至多只剩下一个未知量的平方，它等于该未知量（即其平方根）乘以某个已知量，再与另一个同样已知的量相加或相减所得的结果。
+
+\marglead{平面问题的解法}\descid{G1.Quad.Type1}
+这时，这条作为根的未知线段就可以轻而易举地求出来。例如，如果我有方程
+\[
+  z^2 = az + b^2\text{，}
+\]
+\atpage{375}{303}我就作直角三角形 $NLM$（图~\ref{fig:1-3}），使它的一条直角边 $LM$ 等于 $b$（已知量 $b^2$ 的平方根），另一条直角边 $LN$ 等于 $\frac{1}{2}a$（与未知线段 $z$ 相乘的另一已知量的一半）；然后延长这个三角形的斜边\transnote{法文原文作 \textit{la baze de ce triangle}（“此三角形的底边”），依图~\ref{fig:1-3} 实指直角三角形 $NLM$ 的斜边 $MN$。} $MN$ 到点 $O$，使 $NO$ 等于 $NL$，那么整条线段 $OM$ 就是所求的线段 $z$\atnote{AT VI 第 375 页注 a：由此可见，在这一整段论述中，笛卡尔完全没有承认方程的负根（下文第三卷中他把负根称为“假根”）。}\erratanote{此处笛卡尔仅给出 $z^2 = az + b^2$ 与 $y^2 = -ay + b^2$ 各自唯一的正实根，忽略了对应的负根；在 $z^2 = az - b^2$ 中判别式条件 $\frac{1}{4}a^2 \ge b^2$ 对应圆与直线相交或相切，相切时两正根重合。第三阶段 Level A 将显式形式化全部判别式与正性边界。}。它表示为：
+\[
+  z = \frac{1}{2}a + \sqrt{\frac{1}{4}a^2 + b^2}\text{。}
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.1]
+      \coordinate (L) at (0, 0);
+      \coordinate (N) at (0, 1.15);
+      \coordinate (M) at (2.6, 0);
+      \coordinate (P) at ($(N) + (1.15*0.9145, -1.15*0.4045)$);
+      \coordinate (O) at ($(N) + (-1.15*0.9145, 1.15*0.4045)$);
+      \draw[mainline] (L) -- (M) -- (O);
+      \draw[mainline] (L) -- (N);
+      \draw[mainline, dotted, line width=0.85pt] (N) circle[radius=1.15];
+      \node[lbl, below] at (L) {$L$};
+      \node[lbl, below] at (M) {$M$};
+      \node[lbl, above right] at (N) {$N$};
+      \node[lbl, above right] at (P) {$P$};
+      \node[lbl, above left] at (O) {$O$};
+    \end{tikzpicture}
+    \caption{$z^2 = az + b^2$ 与 $y^2 = -ay + b^2$ 的作图（AT\,VI,\,375）}
+    \label{fig:1-3}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=1.1]
+      \coordinate (L) at (0, 0);
+      \coordinate (N) at (0, 1.5);
+      \coordinate (M) at (1.1, 0);
+      \coordinate (Q) at (1.1, 0.48);
+      \coordinate (R) at (1.1, 2.52);
+      \coordinate (Rtop) at (1.1, 3.05);
+      \draw[mainline] (N) -- (L) -- (M) -- (Rtop);
+      \draw[curve] (L) arc[start angle=-90, end angle=58, radius=1.5];
+      \node[lbl, below left] at (L) {$L$};
+      \node[lbl, left] at (N) {$N$};
+      \node[lbl, below right] at (M) {$M$};
+      \node[lbl, right] at (Q) {$Q$};
+      \node[lbl, right] at (R) {$R$};
+    \end{tikzpicture}
+    \caption{$z^2 = az - b^2$ 的作图（AT\,VI,\,376）}
+    \label{fig:1-4}
+  \end{minipage}
+\end{figure}
+
+如果我有方程
+\[
+  y^2 = -ay + b^2\text{，}
+\]
+其中 $y$ 是所求的量，我就作同一个直角三角形 $NLM$，并从斜边 $MN$ 上截去等于 $NL$ 的线段 $NP$，剩下的线段 $PM$ 就是所求的根 $y$。于是得到
+\[
+  y = -\frac{1}{2}a + \sqrt{\frac{1}{4}a^2 + b^2}\text{。}
+\]
+
+完全一样，如果我有方程
+\[
+  x^4 = -ax^2 + b^2\text{，}
+\]
+那么 $PM$ 就是 $x^2$，从而得到
+\[
+  x = \sqrt{-\frac{1}{2}a + \sqrt{\frac{1}{4}a^2 + b^2}}\text{；}
+\]
+其余情形依此类推。
+
+\atpage{376}{304}最后，如果我有方程
+\[
+  z^2 = az - b^2\text{，}
+\]
+我仍按前面那样作 $NL$ 等于 $\frac{1}{2}a$、$LM$ 等于 $b$（图~\ref{fig:1-4}）；接着不再连接点 $M$ 和 $N$，而是作直线 $MQR$ 平行于 $LN$，并以 $N$ 为圆心、过点 $L$ 画圆交直线 $MQR$ 于点 $Q$ 和 $R$，那么所求的线段 $z$ 就是 $MQ$，或者是 $MR$；因为在这种情况下它有两种表达式：
+\[
+  z = \frac{1}{2}a + \sqrt{\frac{1}{4}a^2 - b^2}
+  \qquad\text{与}\qquad
+  z = \frac{1}{2}a - \sqrt{\frac{1}{4}a^2 - b^2}\text{。}
+\]
+但如果以点 $N$ 为圆心、过点 $L$ 所画的圆与直线 $MQR$ 既不相交也不相切\transnote{即 $LM > NL$，也就是 $b > \frac{1}{2}a$，等价于判别式 $\frac{1}{4}a^2 - b^2 < 0$，此时方程没有实根。}，那么这个方程就没有任何根，因而可以断定所提出的问题无法作图求解。
+
+此外，求这些根的方法还有无穷多种，我只举出这几种极为简便的做法，是为了说明：普通几何中的所有问题，不必借助任何别的操作，单靠我刚才讲的这四幅图形所包含的寥寥几种方法，就全部可以作图求解。我想古人并没有察觉到这一点；否则他们绝不会费心写出那么多鸿篇巨著——单从那些著作里命题的编排顺序就可以看出，他们并不掌握用来求得所有命题的真正方法，只是把偶然碰到的命题搜集了起来而已。
+
+\begin{modernnote}[线段算术与二次方程尺规作图的 Lean 4 规格蓝本]
+本节（AT VI, 369--376）构成了第三阶段 Level A 的公理化起点：引入单位线段 $1$ 后，正线段集合在加、减（大减小）、乘、除与开平方运算下构成封闭的欧氏尺规可作图正量体系（嵌入有序域 $\mathbb{R}_{>0}$ 中对平方根封闭的最小子域）。对于 $a, b > 0$，三种带正根的二次方程 $z^2 = az + b^2$、$y^2 = -ay + b^2$ 与 $z^2 = az - b^2$（需判别式 $a^2 \ge 4b^2$）的正实根分别由图~\ref{fig:1-3} 和图~\ref{fig:1-4} 的圆—直线交点精确给出。
+\end{modernnote}

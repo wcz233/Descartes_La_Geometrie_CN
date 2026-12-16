@@ -1,0 +1,151 @@
+\section{哪些曲线可以纳入几何学}
+\descid{G2.Curves.Admissible}
+
+\atpage{388}{315}古人非常精辟地指出：几何问题分为三类——\textbf{平面问题}（\textit{plans}）、\textbf{立体问题}（\textit{solides}）和\textbf{线性问题}（\textit{linéaires}）。也就是说，第一类问题只需画直线和圆就能作图求解；第二类问题至少要用到某一种圆锥曲线才能作图求解；至于第三类问题，则必须用到更复杂的其他曲线才能作图求解。然而令我惊讶的是，除此之外，古人竟然没有在这些更复杂的曲线里进一步划分出不同的阶次；我更无法理解，他们为什么把这类曲线称为\textbf{机械的}（\textit{mécaniques}）而不是\textbf{几何的}（\textit{géométriques}）。如果说这是因为画它们必须借助某种机械装置，那么按同样的理由，圆和直线也应当排除在外，因为我们在纸上也只能借助圆规和直尺来画它们，而圆规和直尺同样可以称作机械。这也不是因为\atpage{389}{316}画这些曲线所用的仪器比直尺和圆规更复杂、无法达到同样的精准度——果真如此，那就应当把它们从追求手工制品精确度的机械技艺里排除出去，而不是从几何学里排除出去；因为在几何学中，所追求的只是推理的精确性，而关于这些曲线的推理精确性无疑完全可以和其他线条一样完满。我也不会说这是因为古人不愿增加公设的数目，只满足于获准“用直线连接任意两个给定点”以及“以给定点为圆心画过另一给定点的圆”；因为他们在研究圆锥曲线时，便毫无顾忌地额外假定了“任意给定的圆锥都可以用任意给定的平面去截”。而为了画出我在这里想要引入的所有曲线，所需要假定的无非是：两条或多条线条可以相互推动而运动，并且它们的交点画出新的曲线——这在我看来丝毫不比前者更难接受。
+
+诚然，古人甚至没有把圆锥曲线完全纳入他们的几何学，我也无意擅改已经约定俗成的术语；但在我看来非常清楚的是：既然学界习惯把精确而严密的对象视为\textbf{几何的}，把不具备这种性质的对象视为\textbf{机械的}，又把几何学看作一门普遍教人认识一切物体度量的科学，那么把最复杂的曲线\atpage{390}{317}排除在几何学之外，并不比排除最简单的线条更有理由——只要能够设想出它们是由一种连续运动，或者由若干彼此衔接、且后者完全受前者制约的连续运动画出来的就行；因为通过这种方式，总能对它们的度量获得精确的认识。
+
+不过，当初阻碍古代几何学家接纳比圆锥曲线更复杂曲线的原因，或许在于：他们最先偶然考察的是螺线（\textit{spirale}）、割圆曲线（\textit{quadratrice}）及同类曲线——这些曲线确实只属于机械类，并不在我认为这里应当纳入几何学的曲线之列，因为它们被设想为由两个彼此分离的运动画出来的，而这两个运动之间不存在任何能够精确度量的比\transnote{阿基米德螺线由匀速直线运动与匀速圆周运动复合而成，希庇亚斯割圆曲线由等速平移直线与等速旋转射线相交而成；两者都涉及圆周长与直线段之比（现代数学中称为\textbf{超越曲线}），无法用代数方程表示。笛卡尔由此以机构可度量性为桥梁，实际上划定了“几何曲线＝代数曲线”与“机械曲线＝超越曲线”的根本界线。}。尽管古人后来也曾研究过蚌线（\textit{conchoïde}）、蔓叶线（\textit{cissoïde}）以及少数几条确实属于几何曲线的曲线，但由于他们或许尚未充分察觉这些曲线的性质，所以没有给予它们比前者更高的地位；又或者是因为，他们觉得自己对圆锥曲线了解得还不够透彻，甚至连单用直尺和圆规所能完成的工作也还有许多未知之处，因此认为还不宜涉足更困难的领域。但我期望，今后凡是能熟练运用本书所提出的几何计算的学者，面对平面问题或立体问题将不再有多少值得停步的地方，所以我认为很有必要引导他们迈向其他研究——在那里他们永远不会缺少砥砺心智的课题。
+
+\atpage{391}{318}请看曲线 $AB, AD, AF$ 及类似曲线（图~\ref{fig:2-1}），我假定它们都由仪器 $YZ$\atnote{AT VI 第 391 页注 a、b：范·斯霍滕在拉丁译本中把仪器 $YZ$ 改作 $XYZ$，并在下文列举点列 $B, C, D, \langle E\rangle, F, G, H$ 时补入了 1637 原版漏印的字母 $E$。} 画出。这套仪器由若干把直尺相互连接而成：标作 $YZ$ 的直尺固定在直线 $AN$ 上，而角 $XYZ$ 可以张开或合拢；当这个角完全合拢时，点 $B, C, D, \langle E\rangle, F, G, H$ 全部聚拢在点 $A$；随着角 $XYZ$ 逐渐张开，在点 $B$ 处与 $XY$ 固连成直角的直尺 $BC$ 就朝 $Z$ 的方向推动直尺 $CD$，后者始终与 $YZ$ 成直角并在 $YZ$ 上滑动；接着 $CD$ 推动直尺 $DE$，后者同样在 $YX$ 上滑动并始终与 $BC$ 保持平行；$DE$ 推动 $EF$，$EF$ 推动 $FG$，$FG$ 推动 $GH$；如此可以设想无穷多把直尺依次按同样方式相互推动，其中一组始终与 $YX$ 成同一给定角，另一组始终与 $YZ$ 成同一给定角。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.25]
+    \def\rzero{1.65}
+    \def\ang{28}
+    \pgfmathsetmacro{\ca}{cos(\ang)}
+    \pgfmathsetmacro{\sa}{sin(\ang)}
+    \pgfmathsetmacro{\ta}{tan(\ang)}
+
+    \pgfmathsetmacro{\xB}{\rzero*\ca}
+    \pgfmathsetmacro{\yB}{\rzero*\sa}
+    \pgfmathsetmacro{\xC}{\rzero/\ca}
+    \pgfmathsetmacro{\yD}{\xC*\ta}
+    \pgfmathsetmacro{\xE}{\rzero/(\ca*\ca*\ca)}
+    \pgfmathsetmacro{\yF}{\xE*\ta}
+    \pgfmathsetmacro{\xG}{\rzero/(\ca*\ca*\ca*\ca*\ca)}
+    \pgfmathsetmacro{\yH}{\xG*\ta}
+
+    \coordinate (Y) at (0, 0);
+    \coordinate (A) at (\rzero, 0);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (C) at (\xC, 0);
+    \coordinate (D) at (\xC, \yD);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (F) at (\xE, \yF);
+    \coordinate (G) at (\xG, 0);
+    \coordinate (H) at (\xG, \yH);
+    \coordinate (Z) at (5.3, 0);
+    \coordinate (X) at ({4.4*\ca}, {4.4*\sa});
+
+    \draw[mainline] (Y) -- (Z);
+    \draw[mainline] (Y) -- (X);
+
+    \draw[mainline] (B) -- (C);
+    \draw[mainline] (C) -- (D);
+    \draw[mainline] (D) -- (E);
+    \draw[mainline] (E) -- (F);
+    \draw[mainline] (F) -- (G);
+    \draw[mainline] (G) -- (H);
+    \draw[thinaux] (D) -- ($ (D) + (0, 0.35) $);
+    \draw[thinaux] (F) -- ($ (F) + (0, 0.35) $);
+    \draw[thinaux] (H) -- ($ (H) + (0, 0.35) $);
+
+    \draw[curve] (\rzero, 0) arc[start angle=0, end angle=36, radius=\rzero];
+    \draw[curve, domain=0:37, samples=40] plot ({\rzero/cos(\x)}, {\rzero*sin(\x)/(cos(\x)*cos(\x))});
+    \draw[curve, domain=0:32, samples=40] plot ({\rzero/(cos(\x)^3)}, {\rzero*sin(\x)/(cos(\x)^4)});
+    \draw[curve, domain=0:29.5, samples=40] plot ({\rzero/(cos(\x)^5)}, {\rzero*sin(\x)/(cos(\x)^6)});
+
+    \draw[thinaux, domain=0:180, samples=50] plot ({0.5*\xE + 0.5*\xE*cos(\x)}, {0.5*\xE*sin(\x)});
+    \draw[thinaux, domain=0:180, samples=50] plot ({0.5*\xG + 0.5*\xG*cos(\x)}, {0.5*\xG*sin(\x)});
+
+    \node[lbl, left] at (Y) {$Y$};
+    \node[lbl, below] at (A) {$A$};
+    \node[lbl, above left] at (B) {$B$};
+    \node[lbl, below] at (C) {$C$};
+    \node[lbl, above left] at (D) {$D$};
+    \node[lbl, below] at (E) {$E$};
+    \node[lbl, above left] at (F) {$F$};
+    \node[lbl, below] at (G) {$G$};
+    \node[lbl, above left] at (H) {$H$};
+    \node[lbl, above right] at (X) {$X$};
+    \node[lbl, above] at (Z) {$Z$};
+    \node[lbl, below] at (4.95, 0) {$N$};
+  \end{tikzpicture}
+  \caption{笛卡尔联动直尺仪与高阶曲线族（AT\,VI,\,391）}
+  \label{fig:2-1}
+\end{figure}
+
+\descid{G2.Mesolabium}
+于是，在这样张开角 $XYZ$ 的过程中，\atpage{392}{319}点 $B$ 画出圆弧 $AB$；而其余各把直尺相交的点 $D, F, H$ 则依次画出另一些曲线 $AD, AF, AH$\transnote{设 $YA = YB = a$、$\angle XYZ = \theta$，由直角三角形连比例可得 $YB : YC = YC : YD = YD : YE = YE : YF = \cdots = \cos\theta$，因此在极坐标中点 $B, D, F, H$ 的轨迹依次为 $r = a$（圆）、$r = a\sec^2\theta$（四次曲线）、$r = a\sec^4\theta$（八次曲线）、$r = a\sec^6\theta$（十二次曲线），并且这套仪器也可以直接用于在 $YA$ 与 $YH$ 之间作任意多条比例中项（即推广的中项仪）。}，其中后面的曲线依次比前一条更复杂，第一条又比圆更复杂。但是，我看不出有什么理由会妨碍把这第一条曲线的画法理解得像圆一样清晰分明——至少像圆锥曲线一样清晰分明；也看不出有什么理由会妨碍把第二条、第三条乃至所有按此法画出的曲线理解得像第一条一样清楚；因而更看不出有什么理由不把它们一视同仁地全部纳入几何学的理论研究。
+
+\section{如何划分所有曲线的类别并掌握曲线上各点与直线上各点的关系}
+\sectionmark{曲线的分类及其坐标关系}
+\descid{G2.Class.Gen}
+
+我本来可以在这里再列举几种画出并构想逐级趋于复杂、以至无穷的曲线的方法；然而，如果要把自然界中所有这类曲线全部囊括进来并按顺序划分为若干\textbf{类}（\textit{genres}），我认为再没有比下面这一论断更恰当的了：凡是可以称为\textbf{几何曲线}——也就是处于某种精确而严密的度量之下——的曲线，它上面所有的点必然与某一条直线上的所有点具有某种确定的关系，而且这种关系对曲线上所有点都能用同一个方程来表达；当这个方程至多只升到两个不定量的乘积（矩形）或同一个不定量的平方时，这条曲线属于\textbf{第一类}也是最简单的一类，其中只包含圆、抛物线、双曲线和椭圆；当方程升到\atpage{393}{320}两个不定量（或其中之一）的三次或四次维数时——因为这里需要用两个不定量来表达一点相对于另一点的关系——这条曲线属于\textbf{第二类}；当方程升到五次或六次维数时，它属于\textbf{第三类}；其余依此类推，以至无穷\transnote{笛卡尔在这里把代数曲线按方程总次数两两归类：第一类（1--2 次）、第二类（3--4 次）、第三类（5--6 次）、第 $k$ 类（$2k-1$ 次与 $2k$ 次）。他在后文（AT VI 页 395--396）说明了这样配对的理由：四次方程可以化归为三次方程，六次方程可以化归为五次方程。后世（自牛顿与欧拉起）则改按方程的精确次数（二次、三次、四次……）分类。}。
+
+例如，假设我想知道曲线 $EC$ 属于哪一类（图~\ref{fig:2-2}）。我设想这条曲线是由直尺 $GL$ 与直线形平面 $CNKL$ 相交画出来的：平面 $CNKL$ 的边 $KN$ 朝 $C$ 方向无限延长，该平面在底平面上沿直线平移——使它的直径 $KL$ 始终贴合在向两端延长的直线 $BA$ 上——同时带动直尺 $GL$ 绕定点 $G$ 作圆周转动，因为直尺 $GL$ 与平面这样连接着，使它始终经过点 $L$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \def\aa{3.2}
+    \def\bb{1.0}
+    \def\cc{0.65}
+    \pgfmathsetmacro{\yC}{0.95}
+    \pgfmathsetmacro{\xC}{(\bb/\cc)*(\cc + \aa - \yC - \aa*\cc/\yC)}
+    \pgfmathsetmacro{\xK}{\xC + (\bb/\cc)*\yC}
+    \pgfmathsetmacro{\xL}{\xK - \bb}
+
+    \coordinate (A) at (0, 0);
+    \coordinate (G) at (-\aa, 0);
+    \coordinate (B) at (0, \xC);
+    \coordinate (C) at (-\yC, \xC);
+    \coordinate (K) at (0, \xK);
+    \coordinate (L) at (0, \xL);
+    \coordinate (N) at (-\cc, \xL);
+
+    \draw[mainline] (G) -- (A);
+    \draw[mainline] (A) -- (0, {\xK + 0.75});
+
+    \draw[curve, dotted, line width=0.95pt, domain=0.58:3.25, samples=80]
+      plot ({-\x}, {(\bb/\cc)*(\cc + \aa - \x - \aa*\cc/\x)});
+
+    \coordinate (Cext) at ($(K)!1.95!(N)$);
+    \draw[mainline] (K) -- (Cext);
+    \draw[thinaux, dotted] (N) -- (L);
+    \draw[thinaux, dotted] (C) -- (B);
+
+    \coordinate (Gext) at ($(L)!1.14!(G)$);
+    \coordinate (Lext) at ($(G)!1.24!(L)$);
+    \draw[mainline] (Gext) -- (Lext);
+    \draw[thinaux] ($(Gext) + (0.04, -0.06)$) -- ($(Lext) + (0.04, -0.06)$);
+
+    \node[lbl, below] at (G) {$G$};
+    \node[lbl, below] at (A) {$A$};
+    \node[lbl, right] at (K) {$K$};
+    \node[lbl, below right=1.5pt] at (L) {$L$};
+    \node[lbl, below right] at (B) {$B$};
+    \node[lbl, above left] at (N) {$N$};
+    \node[lbl, above left] at (C) {$C$};
+    \node[lbl, left] at (-0.65, 0.50) {$E$};
+  \end{tikzpicture}
+  \caption{滑动直尺与平面所绘的双曲线 $EC$（AT\,VI,\,393、395）}
+  \label{fig:2-2}
+\end{figure}
+
+为此，我选取一条直线——比如 $AB$——把曲线 $EC$ 上所有的点都归结到这条直线的各个点上；并在直线 $AB$ 上选取一点——比如 $A$——作为计算的起点。我之所以强调直线和起点都是“我选取的”，是因为完全可以按自己的意愿自由选定它们；尽管选得是否得当对方程能否更简短易算影响很大，但无论怎么选取，总能看出这条\atpage{394}{321}曲线属于同一类，这一点很容易证明。
+
+接着，在曲线上任取一点 $C$，假定画这条曲线的仪器此刻正位于此点；从点 $C$ 作直线 $CB$ 平行于 $GA$。因为 $CB$ 和 $BA$ 是两个不定的未知量，我把它们分别记作 $y$ 和 $x$；为了求两者之间的关系，我还必须考察决定曲线画法的各个已知量，比如记 $GA = a$、$KL = b$，以及平行于 $GA$ 的线段 $NL = c$。于是有比例：$NL$ 与 $LK$ 之比（即 $c : b$）等于 $CB$（即 $y$）与 $BK$ 之比，因此 $BK = \frac{b}{c}y$，从而 $BL = \frac{b}{c}y - b$，且 $AL = x + \frac{b}{c}y - b$。再者，$CB$ 与 $LB$ 之比（即 $y : (\frac{b}{c}y - b)$）等于 $a$（即 $GA$）与 $LA$（即 $x + \frac{b}{c}y - b$）之比；把第二项和第三项相乘得 $\frac{ab}{c}y - ab$，它等于第一项和末项相乘所得的 $xy + \frac{b}{c}y^2 - by$；由此便得出所求的方程：
+\[
+  y^2 = cy - \frac{c}{b}xy + ay - ac\text{。}
+\]
+由这个方程就可以看出曲线 $EC$ 属于第一类，事实上它正是一条双曲线\schootennote{AT VI 第 394 页标有范·斯霍滕评注索引 A。范·斯霍滕验证了把直线 $GA$ 及与 $KN$ 平行的直线作坐标变换后，该方程即化为双曲线以渐近线为轴的标准方程：由上式整理得 $(y - c)(y + \frac{c}{b}x - a) = -ac$，其两条渐近线为 $y = c$（平行于 $AB$）与 $y + \frac{c}{b}x = a$（平行于 $KN$）。}。
+
+如果在画这条曲线的仪器中，不再以直线 $CNK$，而是以这条双曲线或第一类的任何其他曲线作为平面 $CNKL$ 的边界，那么这条边界曲线与直尺 $GL$ 的交点所画出的，就不再是双曲线 $EC$，\atpage{395}{322}而是另一条属于\textbf{第二类}的曲线。例如，如果 $CNK$ 是以 $L$ 为圆心的圆，画出的就是古人的第一类\textbf{蚌线}（\textit{conchoïde}）；如果它是一条以 $KB$ 为直径的抛物线，画出的就是我前面提到的那条曲线——在仅给定五条位置确定直线的帕普斯问题中，它是最基本、最简单的一条。相反，如果边界不再是第一类曲线，而是第二类曲线，那么借此就可以画出一条第三类曲线；如果是第三类，就可以画出一条第四类曲线，如此以至无穷——这一点通过计算很容易辨明。而且，无论设想用什么其他方式来画一条曲线，只要它属于我所说的几何曲线，就总能照这样求出一个方程来确定它上面的所有点。
+
+此外，我把使方程升到四次（平方之平方）的曲线和只使方程升到三次（立方）的曲线归入同一类；把使方程升到六次（立方之平方）的曲线和只使方程升到五次（超立体）的曲线归入同一类，其余依此类推。原因在于，存在一般法则可以把所有升到四次的难题化归为三次\atpage{396}{323}，把所有升到六次的难题化归为五次，因此不应把前者看得比后者更复杂\transnote{四次方程可以通过解它的三次预解式化归为三次方程（参见本书第三卷 AT VI 页 457--461）；但笛卡尔以为六次方程同样可以一般地化归为五次方程，这一类推并不成立（现代伽罗瓦理论表明，一般六次方程不能化归为一般五次方程）。}\erratanote{此处笛卡尔提出“任意几何曲线皆有代数方程，反之亦然（含机构生成）”，对应现代代数几何与 Kempe 万能连杆定理；同时将 $2k$ 次方程可普遍约化为 $2k-1$ 次作为曲线两两配对的依据，仅在 $k=2$（四次降三次）成立，对 $k \ge 3$ 不成立。}。
+
+但需要注意：在每一类曲线里面，尽管大多数曲线复杂程度相同——因而可以用来确定同样的点、作图求解同样的问题——却也总有少数几条更简单，它们的作图能力不及同类中的其余曲线。例如，在第一类曲线里，除了复杂程度相等的椭圆、双曲线和抛物线之外，还包含明显更简单的圆；在第二类曲线里，有源于圆的普通蚌线；还有其他若干曲线，虽然它们的能力不及同类中的大多数曲线，却又不能归入第一类。

@@ -1,0 +1,537 @@
+\section{用于光学的四类新卵形线的说明}
+\descid{G2.Oval.Construction}
+
+此外，为了使读者明白上面提出的曲线研究绝非空谈，而且这些曲线拥有毫不逊色于圆锥曲线的诸多性质，我愿意在这里补充介绍几种在反射光学（\textit{catoptrique}）和折射光学（\textit{dioptrique}）理论中大有用处的\textbf{卵形线}（\textit{ovales}）\transnote{后世数学史与光学史统称为“笛卡尔卵形线”（\textit{ovales de Descartes}），它们是满足两焦距线性组合为常数的平面四次曲线：$e \cdot r_1 \pm d \cdot r_2 = \text{常数}$。下文四类卵形线实质上对应同一代数族中符号与焦点相对位置的不同分支组合。}。下面是我描绘它们的方法。
+
+首先，画两条相交于点 $A$ 的直线 $FA$ 与 $AR$（图~\ref{fig:2-9} 左），它们的夹角大小无关紧要；在直线 $FA$ 上任取一点 $F$——根据希望画出的卵形线是大还是小，可以让 $F$ 离 $A$ 远一些或近一些——\atpage{425}{353}并以点 $F$ 为圆心画一个圆，使它略微越过点 $A$，例如过点 $5$。接着从点 $5$ 作直线 $56$ 交另一条直线于点 $6$，使 $A6$ 按任意给定的比小于 $A5$——如果要用于折射光学，就取度量折射的比\transnote{根据斯涅耳—笛卡尔折射定律（笛卡尔在《屈光学》第二讲中给出），折射率之比 $n = \sin i / \sin r = A5 : A6 = d : e > 1$（光从空气射入玻璃）。}。之后，在直线 $FA$ 上点 $5$ 所在的那一侧任取点 $G$，也就是让线段 $AF$ 与 $GA$ 之间成任意给定的比；再在直线 $A6$ 上截取 $RA = GA$，并以 $G$ 为圆心、$R6$ 为半径画圆，这个圆在两侧与前一个圆相交于点 $1$，这便是所求第一类卵形线必经的点之一。然后再以 $F$ 为圆心画另一个圆，使它略微在点 $5$ 的近侧或远侧（例如过点 $7$），作直线 $78$ 平行于 $56$，再以 $G$ 为圆心、$R8$ 为半径画圆，它与过点 $7$ 的圆相交于另一点 $1$，这也是该卵形线上的点；照这样不断作平行于 $78$ 的直线以及以 $F, G$ 为圆心的圆，就可以随意求出无数个这样的点。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.92]
+      % First Cartesian Oval A1V (AT VI, 424):
+      \def\cval{2.0}
+      \def\bval{1.7}
+      \def\kval{0.66667} % e/d = 2/3
+      \def\Dval{3.7}
+      \def\angR{36} % angle of line AR
+
+      % Horizontal axis FA-G-V and inclined line AR
+      \draw[mainline] (-2.4, 0) -- (2.7, 0);
+      \draw[mainline] ({-1.3*cos(\angR)}, {-1.3*sin(\angR)}) -- ({2.2*cos(\angR)}, {2.2*sin(\angR)});
+
+      % Exact dotted Oval 1 (upper & lower halves)
+      \draw[curve, dotted, line width=0.95pt, domain=0.001:2.039, samples=70]
+        plot ({-\cval + (\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval)},
+              {sqrt(max(0, (\cval+\x)^2 - ((\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval))^2))});
+      \draw[curve, dotted, line width=0.95pt, domain=0.001:2.039, samples=70]
+        plot ({-\cval + (\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval)},
+              {-sqrt(max(0, (\cval+\x)^2 - ((\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval))^2))});
+
+      \def\za{0.65}
+      \def\zb{1.45}
+      \coordinate (F) at (-\cval, 0);
+      \coordinate (A) at (0, 0);
+      \coordinate (G) at (\bval, 0);
+      \coordinate (V) at (2.04, 0);
+      \coordinate (R) at ({\bval*cos(\angR)}, {\bval*sin(\angR)});
+      \coordinate (p5) at (\za, 0);
+      \coordinate (p6) at ({\kval*\za*cos(\angR)}, {\kval*\za*sin(\angR)});
+      \coordinate (p7) at (\zb, 0);
+      \coordinate (p8) at ({\kval*\zb*cos(\angR)}, {\kval*\zb*sin(\angR)});
+
+      \draw[thinaux] (p5) -- (p6);
+      \draw[thinaux] (p7) -- (p8);
+
+      \pgfmathsetmacro{\ra}{\cval+\za}
+      \pgfmathsetmacro{\rb}{\cval+\zb}
+      \pgfmathsetmacro{\rGa}{\bval-\kval*\za}
+      \pgfmathsetmacro{\rGb}{\bval-\kval*\zb}
+      \draw[thinaux] ($(F) + (24:\ra)$) arc[start angle=24, end angle=-24, radius=\ra];
+      \draw[thinaux] ($(F) + (20:\rb)$) arc[start angle=20, end angle=-20, radius=\rb];
+      \draw[thinaux] ($(G) + (118:\rGa)$) arc[start angle=118, end angle=242, radius=\rGa];
+      \draw[thinaux] ($(G) + (100:\rGb)$) arc[start angle=100, end angle=260, radius=\rGb];
+
+      \pgfmathsetmacro{\xonea}{-\cval + (\Dval*\Dval + \ra*\ra - \rGa*\rGa)/(2*\Dval)}
+      \pgfmathsetmacro{\yonea}{sqrt(\ra*\ra - (\xonea+\cval)^2)}
+      \pgfmathsetmacro{\xoneb}{-\cval + (\Dval*\Dval + \rb*\rb - \rGb*\rGb)/(2*\Dval)}
+      \pgfmathsetmacro{\yoneb}{sqrt(\rb*\rb - (\xoneb+\cval)^2)}
+
+      \node[lbl, above] at (F) {$F$};
+      \node[lbl, above left] at (A) {$A$};
+      \node[lbl, below right=-1pt] at (G) {$G$};
+      \node[lbl, below right] at (V) {$V$};
+      \node[lbl, above left] at (R) {$R$};
+      \node[lbl, below right=-1pt] at (p5) {$5$};
+      \node[lbl, above left=-1pt] at (p6) {$6$};
+      \node[lbl, below left=-1pt] at (p7) {$7$};
+      \node[lbl, above left=-1pt] at (p8) {$8$};
+      \node[lbl, above] at (\xonea, \yonea) {$1$};
+      \node[lbl, above] at (\xoneb, \yoneb) {$1$};
+      \node[lbl, below] at (\xonea, -\yonea) {$1$};
+      \node[lbl, below] at (\xoneb, -\yoneb) {$1$};
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.88]
+      % Second Cartesian Oval A2X (AT VI, 426):
+      \def\cval{0.5}
+      \def\bval{0.45}
+      \def\kval{0.66667}
+      \def\Dval{0.95}
+      \def\angR{36}
+
+      \draw[mainline] (-1.2, 0) -- (3.25, 0);
+      \draw[mainline] ({-1.1*cos(\angR)}, {-1.1*sin(\angR)}) -- ({3.1*cos(\angR)}, {3.1*sin(\angR)});
+
+      \draw[curve, dotted, line width=0.95pt, domain=0.001:2.699, samples=80]
+        plot ({-\cval + (\Dval*\Dval + (\cval+\x)^2 - (\bval+\kval*\x)^2)/(2*\Dval)},
+              {sqrt(max(0, (\cval+\x)^2 - ((\Dval*\Dval + (\cval+\x)^2 - (\bval+\kval*\x)^2)/(2*\Dval))^2))});
+      \draw[curve, dotted, line width=0.95pt, domain=0.001:2.699, samples=80]
+        plot ({-\cval + (\Dval*\Dval + (\cval+\x)^2 - (\bval+\kval*\x)^2)/(2*\Dval)},
+              {-sqrt(max(0, (\cval+\x)^2 - ((\Dval*\Dval + (\cval+\x)^2 - (\bval+\kval*\x)^2)/(2*\Dval))^2))});
+
+      \def\za{1.05}
+      \def\zb{2.15}
+      \coordinate (F) at (-\cval, 0);
+      \coordinate (A) at (0, 0);
+      \coordinate (G) at (\bval, 0);
+      \coordinate (X) at (2.70, 0);
+      \coordinate (S) at ({-\bval*cos(\angR)}, {-\bval*sin(\angR)});
+      \coordinate (p5) at (\za, 0);
+      \coordinate (p6) at ({\kval*\za*cos(\angR)}, {\kval*\za*sin(\angR)});
+      \coordinate (p7) at (\zb, 0);
+      \coordinate (p8) at ({\kval*\zb*cos(\angR)}, {\kval*\zb*sin(\angR)});
+
+      \draw[thinaux] (p5) -- (p6);
+      \draw[thinaux] (p7) -- (p8);
+
+      \pgfmathsetmacro{\ra}{\cval+\za}
+      \pgfmathsetmacro{\rb}{\cval+\zb}
+      \pgfmathsetmacro{\rGa}{\bval+\kval*\za}
+      \pgfmathsetmacro{\rGb}{\bval+\kval*\zb}
+      \draw[thinaux] ($(F) + (68:\ra)$) arc[start angle=68, end angle=-68, radius=\ra];
+      \draw[thinaux] ($(F) + (42:\rb)$) arc[start angle=42, end angle=-42, radius=\rb];
+      \draw[thinaux] ($(G) + (112:\rGa)$) arc[start angle=112, end angle=-112, radius=\rGa];
+      \draw[thinaux] ($(G) + (65:\rGb)$) arc[start angle=65, end angle=-65, radius=\rGb];
+
+      \pgfmathsetmacro{\xtwoa}{-\cval + (\Dval*\Dval + \ra*\ra - \rGa*\rGa)/(2*\Dval)}
+      \pgfmathsetmacro{\ytwoa}{sqrt(\ra*\ra - (\xtwoa+\cval)^2)}
+      \pgfmathsetmacro{\xtwob}{-\cval + (\Dval*\Dval + \rb*\rb - \rGb*\rGb)/(2*\Dval)}
+      \pgfmathsetmacro{\ytwob}{sqrt(\rb*\rb - (\xtwob+\cval)^2)}
+
+      \node[lbl, above] at (F) {$F$};
+      \node[lbl, above left] at (A) {$A$};
+      \node[lbl, above] at (G) {$G$};
+      \node[lbl, above right] at (X) {$X$};
+      \node[lbl, below right] at (S) {$S$};
+      \node[lbl, below right=-1pt] at (p5) {$5$};
+      \node[lbl, above left=-1pt] at (p6) {$6$};
+      \node[lbl, below left=-1pt] at (p7) {$7$};
+      \node[lbl, above left=-1pt] at (p8) {$8$};
+      \node[lbl, above] at (\xtwoa, \ytwoa) {$2$};
+      \node[lbl, above] at (\xtwob, \ytwob) {$2$};
+      \node[lbl, below] at (\xtwoa, -\ytwoa) {$2$};
+      \node[lbl, below] at (\xtwob, -\ytwob) {$2$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{第一类卵形线 $A1V$（左，AT\,VI,\,424）与第二类卵形线 $A2X$（右，AT\,VI,\,426）}
+  \label{fig:2-9}
+\end{figure}
+
+至于\textbf{第二类卵形线}\atnote{AT VI 第 425 页注 a：从纯几何上看，第二类卵形线与第三类卵形线属于同一几何图形（仅光路角色互换），正如第一类卵形线与第四类卵形线几何等同。}，作法与第一类完全相同，只是不取 $AR$，而在点 $A$ 的另一侧截取 $AS = AG$，并使以 $G$ 为圆心去截以 $F$ 为圆心且过点 $5$ 的圆的那个圆半径\atpage{426}{354}等于线段 $S6$（图~\ref{fig:2-9} 右），去截过点 $7$ 的圆的那个圆半径等于线段 $S8$，其余依此类推；于是这些圆相交于标作 $2, 2$ 的各点，也就是这条第二类卵形线 $A2X$ 上的点。
+
+至于\textbf{第三类与第四类卵形线}，则不取线段 $AG$，而在点 $A$ 的另一侧——也就是点 $F$ 所在的一侧——取线段 $AH$；同时还要注意：线段 $AH$ 必须大于 $AF$（至于 $AF$ 本身，在描绘全部这四类卵形线时，甚至可以取为零，让点 $F$ 与点 $A$ 重合）。此后，令 $AR = AS = AH$。为了描绘\textbf{第三类卵形线} $A3Y$（图~\ref{fig:2-10} 左），我以 $H$ 为圆心画一个半径等于 $S6$ 的圆，与以 $F$ 为圆心且过点 $5$ 的圆相交于点 $3$；再画一个半径等于 $S8$ 的圆，与\atpage{427}{355}过点 $7$ 的圆相交于另一同样标作 $3$ 的点，其余依此类推。最后，为了描绘\textbf{第四类卵形线} $A4Z$（图~\ref{fig:2-10} 右），我以 $H$ 为圆心画半径分别为 $R6, R8$ 等的圆，它们与以 $F$ 为圆心的圆相交于标作 $4$ 的各点。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.88]
+      % Third Cartesian Oval A3Y (AT VI, 427 top):
+      \def\cval{0.35}
+      \def\hval{0.75}
+      \def\kval{0.55}
+      \def\Dval{0.40}
+      \def\zmax{1.77778}
+      \def\angR{34}
+
+      \draw[mainline] (-2.9, 0) -- (2.1, 0);
+      \draw[mainline] ({-1.5*cos(\angR)}, {-1.5*sin(\angR)}) -- ({2.2*cos(\angR)}, {2.2*sin(\angR)});
+
+      \draw[curve, dotted, line width=0.95pt, domain=0.002:1.776, samples=80]
+        plot ({-\hval + (\Dval*\Dval + (\hval+\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval)},
+              {sqrt(max(0, (\hval+\kval*\x)^2 - ((\Dval*\Dval + (\hval+\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval))^2))});
+      \draw[curve, dotted, line width=0.95pt, domain=0.002:1.776, samples=80]
+        plot ({-\hval + (\Dval*\Dval + (\hval+\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval)},
+              {-sqrt(max(0, (\hval+\kval*\x)^2 - ((\Dval*\Dval + (\hval+\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval))^2))});
+
+      \def\za{0.62}
+      \def\zb{1.28}
+      \coordinate (A) at (0, 0);
+      \coordinate (F) at (-\cval, 0);
+      \coordinate (H) at (-\hval, 0);
+      \coordinate (Y) at ({-2*\cval-\zmax}, 0);
+      \coordinate (S) at ({-\hval*cos(\angR)}, {-\hval*sin(\angR)});
+      \coordinate (p5) at (\za, 0);
+      \coordinate (p6) at ({\kval*\za*cos(\angR)}, {\kval*\za*sin(\angR)});
+      \coordinate (p7) at (\zb, 0);
+      \coordinate (p8) at ({\kval*\zb*cos(\angR)}, {\kval*\zb*sin(\angR)});
+
+      \draw[thinaux] (p5) -- (p6);
+      \draw[thinaux] (p7) -- (p8);
+
+      \pgfmathsetmacro{\ra}{\cval+\za}
+      \pgfmathsetmacro{\rb}{\cval+\zb}
+      \pgfmathsetmacro{\rHa}{\hval+\kval*\za}
+      \pgfmathsetmacro{\rHb}{\hval+\kval*\zb}
+      \draw[thinaux] (F) circle[radius=\ra];
+      \draw[thinaux] (F) circle[radius=\rb];
+      \draw[thinaux] ($(H) + (115:\rHa)$) arc[start angle=115, end angle=-115, radius=\rHa];
+      \draw[thinaux] ($(H) + (155:\rHb)$) arc[start angle=155, end angle=-155, radius=\rHb];
+
+      \pgfmathsetmacro{\xthreea}{-\hval + (\Dval*\Dval + \rHa*\rHa - \ra*\ra)/(2*\Dval)}
+      \pgfmathsetmacro{\ythreea}{sqrt(\rHa*\rHa - (\xthreea+\hval)^2)}
+      \pgfmathsetmacro{\xthreeb}{-\hval + (\Dval*\Dval + \rHb*\rHb - \rb*\rb)/(2*\Dval)}
+      \pgfmathsetmacro{\ythreeb}{sqrt(\rHb*\rHb - (\xthreeb+\hval)^2)}
+
+      \node[lbl, below] at (H) {$H$};
+      \node[lbl, below] at (F) {$F$};
+      \node[lbl, below right=-1pt] at (A) {$A$};
+      \node[lbl, below left] at (Y) {$Y$};
+      \node[lbl, below right] at (S) {$S$};
+      \node[lbl, below] at (p5) {$5$};
+      \node[lbl, above left=-1pt] at (p6) {$6$};
+      \node[lbl, below right=-1pt] at (p7) {$7$};
+      \node[lbl, above left=-1pt] at (p8) {$8$};
+      \node[lbl, above] at (\xthreea, \ythreea) {$3$};
+      \node[lbl, above left] at (\xthreeb, \ythreeb) {$3$};
+      \node[lbl, below] at (\xthreea, -\ythreea) {$3$};
+      \node[lbl, below left] at (\xthreeb, -\ythreeb) {$3$};
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.88]
+      % Fourth Cartesian Oval A4Z (AT VI, 427 bottom):
+      \def\cval{0.35}
+      \def\hval{1.85}
+      \def\kval{0.65}
+      \def\Dval{1.50}
+      \def\zmax{1.81818}
+      \def\angR{34}
+
+      \draw[mainline] (-2.9, 0) -- (2.1, 0);
+      \draw[mainline] ({-1.6*cos(\angR)}, {-1.6*sin(\angR)}) -- ({2.6*cos(\angR)}, {2.6*sin(\angR)});
+
+      \draw[curve, dotted, line width=0.95pt, domain=0.002:1.816, samples=80]
+        plot ({-\hval + (\Dval*\Dval + (\hval-\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval)},
+              {sqrt(max(0, (\hval-\kval*\x)^2 - ((\Dval*\Dval + (\hval-\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval))^2))});
+      \draw[curve, dotted, line width=0.95pt, domain=0.002:1.816, samples=80]
+        plot ({-\hval + (\Dval*\Dval + (\hval-\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval)},
+              {-sqrt(max(0, (\hval-\kval*\x)^2 - ((\Dval*\Dval + (\hval-\kval*\x)^2 - (\cval+\x)^2)/(2*\Dval))^2))});
+
+      \def\za{0.58}
+      \def\zb{1.42}
+      \coordinate (A) at (0, 0);
+      \coordinate (F) at (-\cval, 0);
+      \coordinate (H) at (-\hval, 0);
+      \coordinate (Z) at ({-\hval - (\hval-\kval*\zmax)}, 0);
+      \coordinate (R) at ({\hval*cos(\angR)}, {\hval*sin(\angR)});
+      \coordinate (p5) at (\za, 0);
+      \coordinate (p6) at ({\kval*\za*cos(\angR)}, {\kval*\za*sin(\angR)});
+      \coordinate (p7) at (\zb, 0);
+      \coordinate (p8) at ({\kval*\zb*cos(\angR)}, {\kval*\zb*sin(\angR)});
+
+      \draw[thinaux] (p5) -- (p6);
+      \draw[thinaux] (p7) -- (p8);
+
+      \pgfmathsetmacro{\ra}{\cval+\za}
+      \pgfmathsetmacro{\rb}{\cval+\zb}
+      \pgfmathsetmacro{\rHa}{\hval-\kval*\za}
+      \pgfmathsetmacro{\rHb}{\hval-\kval*\zb}
+      \draw[thinaux] (F) circle[radius=\ra];
+      \draw[thinaux] (F) circle[radius=\rb];
+      \draw[thinaux] ($(H) + (60:\rHa)$) arc[start angle=60, end angle=-60, radius=\rHa];
+      \draw[thinaux] ($(H) + (115:\rHb)$) arc[start angle=115, end angle=-115, radius=\rHb];
+
+      \pgfmathsetmacro{\xfoura}{-\hval + (\Dval*\Dval + \rHa*\rHa - \ra*\ra)/(2*\Dval)}
+      \pgfmathsetmacro{\yfoura}{sqrt(\rHa*\rHa - (\xfoura+\hval)^2)}
+      \pgfmathsetmacro{\xfourb}{-\hval + (\Dval*\Dval + \rHb*\rHb - \rb*\rb)/(2*\Dval)}
+      \pgfmathsetmacro{\yfourb}{sqrt(\rHb*\rHb - (\xfourb+\hval)^2)}
+
+      \node[lbl, below] at (H) {$H$};
+      \node[lbl, below left=-1pt] at (F) {$F$};
+      \node[lbl, below right=-1pt] at (A) {$A$};
+      \node[lbl, below left] at (Z) {$Z$};
+      \node[lbl, above left] at (R) {$R$};
+      \node[lbl, below] at (p5) {$5$};
+      \node[lbl, above left=-1pt] at (p6) {$6$};
+      \node[lbl, below right=-1pt] at (p7) {$7$};
+      \node[lbl, above left=-1pt] at (p8) {$8$};
+      \node[lbl, above] at (\xfoura, \yfoura) {$4$};
+      \node[lbl, above] at (\xfourb, \yfourb) {$4$};
+      \node[lbl, below] at (\xfoura, -\yfoura) {$4$};
+      \node[lbl, below] at (\xfourb, -\yfourb) {$4$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{第三类卵形线 $A3Y$（左）与第四类卵形线 $A4Z$（右）（AT\,VI,\,427）}
+  \label{fig:2-10}
+\end{figure}
+
+\descid{G2.Oval.StringMechanism}
+还可以找出无穷多种其他方法来描绘这些相同的卵形线。例如，当假定线段 $FA$ 与 $AG$ 相等时，可以用如下方式连续绘出第一类卵形线 $AV$（图~\ref{fig:2-11}）：\atpage{428}{356}在点 $L$ 处分割整段 $FG$，使 $FL : LG = A5 : A6$（即等于度量折射的比）；再在点 $K$ 处平分 $AL$；让一根直尺 $FE$ 绕点 $F$ 转动，同时用手指在点 $C$ 处按住一根细绳 $EC$——这根细绳一端系在直尺端点 $E$，从 $C$ 折绕到钉子 $K$，再从 $K$ 折回到 $C$，又从 $C$ 延伸到另一端系牢的点 $G$，且细绳总长等于 $GA + AL + FE - AF$；于是点 $C$ 的运动就会描绘出这条卵形线，正如我在《屈光学》中关于椭圆与双曲线所说明的那样\transnote{笛卡尔这一直尺折绳仪在几何上是\textbf{严格精确}的。设 $FA = AG = a$、$d : e = A5 : A6$，则 $AL = a\frac{d-e}{d+e}$，$K$ 是该第一类卵形线的\textbf{第三共线焦点}（$FK = a\frac{3d+e}{2(d+e)}$，$KG = a\frac{d+3e}{2(d+e)}$）。细绳恒长条件 $(FE - FC) + 2CK + CG = GA + AL + FE - AF$ 化简为 $2CK + CG - FC = AL$。对 $\triangle FCG$ 应用斯图尔特定理消去 $CK^2$，可得到对平面上任意点 $C$ 恒成立的代数恒等式：$4CK^2 - (FC - CG + AL)^2 = \frac{2}{d+e}\bigl(e\cdot FC + d\cdot CG - (d+e)a\bigr)(FC + CG + 2a)$。由于 $FC + CG + 2a > 0$ 且卵形线上恒有 $FC - CG + AL \ge 0$，折绳条件与第一类卵形线方程 $e\cdot FC + d\cdot CG = (d+e)a$ 严格等价！}。不过我不打算在这个题目上停留太久。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.05]
+    % String-and-ruler mechanism for Oval AV (AT VI, 428):
+    \def\cval{2.1}
+    \def\bval{2.1}
+    \def\kval{0.66667}
+    \def\Dval{4.2}
+
+    \coordinate (F) at (-\cval, 0);
+    \coordinate (A) at (0, 0);
+    \coordinate (K) at (0.21, 0);
+    \coordinate (L) at (0.42, 0);
+    \coordinate (G) at (\bval, 0);
+    \coordinate (V) at (2.52, 0);
+
+    \draw[mainline] (-2.6, 0) -- (3.15, 0);
+
+    \draw[curve, dotted, line width=0.95pt, domain=0.002:2.518, samples=75]
+      plot ({-\cval + (\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval)},
+            {sqrt(max(0, (\cval+\x)^2 - ((\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval))^2))});
+    \draw[curve, dotted, line width=0.95pt, domain=0.002:2.518, samples=75]
+      plot ({-\cval + (\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval)},
+            {-sqrt(max(0, (\cval+\x)^2 - ((\Dval*\Dval + (\cval+\x)^2 - (\bval-\kval*\x)^2)/(2*\Dval))^2))});
+
+    \pgfmathsetmacro{\zc}{0.85}
+    \pgfmathsetmacro{\rF}{\cval+\zc}
+    \pgfmathsetmacro{\rG}{\bval-\kval*\zc}
+    \pgfmathsetmacro{\xC}{-\cval + (\Dval*\Dval + \rF*\rF - \rG*\rG)/(2*\Dval)}
+    \pgfmathsetmacro{\yC}{sqrt(\rF*\rF - (\xC+\cval)^2)}
+    \coordinate (C) at (\xC, \yC);
+    \coordinate (E) at ($(F)!1.78!(C)$);
+
+    \draw[mainline] (F) -- (E);
+    \draw[thinaux] ($(F)+(0,-0.07)$) -- ($(E)+(0.03,-0.07)$);
+    \node[pt] at (F) {};
+    \node[pt] at (K) {};
+    \node[pt] at (G) {};
+    \node[pt] at (C) {};
+
+    \draw[mainline, dashed] (E) -- (C);
+    \draw[mainline] ($(C)+(-0.025,0)$) -- ($(K)+(-0.025,0)$);
+    \draw[mainline] ($(C)+(0.025,0)$) -- ($(K)+(0.025,0)$);
+    \draw[mainline] (C) -- (G);
+
+    \node[lbl, below] at (F) {$F$};
+    \node[lbl, below left] at (A) {$A$};
+    \node[lbl, below] at (K) {$K$};
+    \node[lbl, below right] at (L) {$L$};
+    \node[lbl, below] at (G) {$G$};
+    \node[lbl, below right] at (V) {$V$};
+    \node[lbl, above left] at (C) {$C$};
+    \node[lbl, below right] at (E) {$E$};
+  \end{tikzpicture}
+  \caption{用直尺与折绕细绳描绘第一类卵形线 $AV$（AT\,VI,\,428）}
+  \label{fig:2-11}
+\end{figure}
+
+尽管所有这些卵形线看似几乎出于同一性质，但它们实际上分为四个不同的\textbf{大类}，每一大类之下又包含无穷多个\textbf{次类}，而每一次类又像椭圆类或双曲线类一样包含同样多不同的\textbf{种属}：因为随着线段 $A5$ 与 $A6$ 等之间的比\atpage{429}{357}改变，卵形线的次类随之改变；随着线段 $AF$ 与 $AG$（或 $AH$）之比改变，每一次类中的卵形线便改变其种属；而随着 $AG$ 或 $AH$ 变大或变小，它们的大小也随之改变。特别地，如果线段 $A5$ 与 $A6$ 相等，那么原本属于第一类或第三类的卵形线退化为仅仅描绘直线，而第二类卵形线给出一切可能的双曲线，第四类卵形线给出一切可能的椭圆\transnote{当 $A5 = A6$（即 $d = e$）时：第一类（$FC + GC = FA + GA = FG$）与第三类（$HC - FC = HA - FA = FH$）分别退化为线段 $FG$ 与直线 $FH$ 上的射线；第二类（$FC - GC = FA - GA$）给出一切双曲线；第四类（$FC + HC = FA + HA > FH$）给出一切椭圆。}。
+
+\section{这些卵形线关于反射与折射的性质}
+\descid{G2.Oval.Optics}
+
+除此之外，在每一条卵形线上都必须区分出性质不同的两部分。
+
+在\textbf{第一类卵形线}中，朝向点 $A$ 的那一部分 $1A1$ 具有如下性质：当玻璃具有凸面形状 $1A1$、且其中发生的折射按《屈光学》所述可由描绘此卵形线的线段 $A5$ 与 $A6$ 等之比来度量时，所有在空气中从点 $F$ 发出的光线遇到这一凸面后，都会发生折射并全部汇聚向点 $G$。\atpage{430}{358}而朝向点 $V$ 的另一部分 $1V1$ 则具有如下性质：如果有一面形状为 $1V1$ 的凹面镜，其材质恰好按 $A5$ 与 $A6$ 的比减弱光线的力量（传播速率），那么所有从点 $G$ 发出的光线遇到这个凹面后，都会全部反射回点 $F$——因为由《屈光学》中证明的原理显然可知，在这一假定下，反射角也会像折射角那样不相等，并且可以用同样的方式来度量\transnote{在笛卡尔的光学力学模型中，他设想了一种能按固定比例改变光粒运动力量（速率）的假想反射面，从而把折射与“不等角反射”统一纳入同一套卵形线几何理论。}。
+
+在\textbf{第二类卵形线}中，部分 $2A2$ 同样适用于上述反射角不等的反射：如果由上述材质制成的镜面具有形状 $2A2$，那么所有从点 $G$ 发出的光线经它反射后，看起来都宛如从点 $F$ 发出一样。而且值得留意的是：当取线段 $AG$ 远大于 $AF$ 时，这面镜子在中部朝向 $A$ 处是凸的，而在两端却是凹的——因为这条曲线的形状正是如此，就这点而言它更像一颗心形而不是卵形。至于它的另一部分 $X2$，则适用于折射：它使所有在空气中射向点 $F$ 的光线在穿过具此形状的玻璃表面后，全都偏折而汇聚于点 $G$。
+
+\textbf{第三类卵形线}整体都适用于折射：它使所有在空气中趋向点 $F$ 的光线，在穿过具此形状 $A3Y3$ 的玻璃表面后，全都在玻璃内部汇聚于点 $H$；\atpage{431}{359}其表面各处都是凸的，唯独在点 $A$ 附近略微内凹，因此它也与前一条一样呈心形。该卵形线两部分之间的差别在于：对于其中一部分，点 $F$ 比点 $H$ 更近；而对于另一部分，点 $F$ 比点 $H$ 更远。
+
+同理，\textbf{第四类卵形线}整体都适用于反射：如果有一面由前述材质制成的凹面镜，形状为 $A4Z4$，那么所有从点 $H$ 发出的光线遇到它后，都将全部反射并汇聚于点 $F$。
+
+因此，仿照《屈光学》中对椭圆和双曲线的称呼，我们可以把这些卵形线的点 $F$ 与点 $G$（或 $H$）称为它们的\textbf{焦点}（\textit{points brûlants}，直译“聚热点”）。
+
+\section{对这些卵形线反射与折射性质的证明}
+\descid{G2.Oval.Refract}
+
+我略去受这些同一卵形线支配的大量其他折射与反射情形，因为它们无非是上述情形的逆过程或反过程，很容易由此推得。但我不能略去对前面所述性质的证明。为此，让我们在第一类卵形线的第一部分上任取一点 $C$（图~\ref{fig:2-6} 右），并作直线 $CP$ 在点 $C$ 处与曲线正交——按前文求法线的方法，这很容易办到。设 $AG = b$、\atpage{432}{360} $AF = c$、$FC = c + z$，并假定这里始终用来度量所给玻璃折射率的比 $d : e$，也就表示用来描绘这条卵形线的线段 $A5 : A6$ 等之比，从而 $GC = b - \frac{e}{d}z$；于是按前文已经证得的结果\atnote{参见前文 AT VI 第 422 页。}，线段 $AP$ 为
+\[
+  AP = \frac{bcd^2 - bcde + bd^2 z + ce^2 z}{bde + cd^2 + d^2 z - e^2 z}\text{。}
+\]
+
+接着，从点 $P$ 向直线 $FC$ 作垂线 $PQ$，向直线 $GC$ 作垂线 $PN$。我们来思考：如果 $PQ : PN = d : e$（即等于度量凸面玻璃 $AC$ 折射的线段之比），那么从点 $F$ 射到点 $C$ 的光线在进入这块玻璃时，就必然恰好偏折而射向点 $G$——由《屈光学》所述原理可知，这一点非常明显\transnote{设法线 $CP$ 与入射光线 $FC$ 的夹角为入射角 $i$、与折射光线 $CG$ 的夹角为折射角 $r$，则在直角三角形 $PQC$ 与 $PNC$ 中有 $\sin i = PQ / PC$、$\sin r = PN / PC$，故 $\frac{\sin i}{\sin r} = \frac{PQ}{PN} = \frac{d}{e}$，严格满足斯涅耳—笛卡尔折射定律。}。现在我们通过计算来检验 $PQ : PN = d : e$ 是否确实成立。
+
+直角三角形 $PQF$ 与 $CMF$ 相似，故 $CF : CM = FP : PQ$，从而 $PQ = \frac{FP \cdot CM}{CF}$。同理，直角三角形 $PNG$ 与 $CMG$ 相似，故 $PN = \frac{GP \cdot CM}{CG}$。又因为把两个量同时乘以或除以同一个量并不改变它们\atpage{433}{361}之间的比，所以要验证 $\frac{FP \cdot CM}{CF} : \frac{GP \cdot CM}{CG} = d : e$，只需把两者同除以 $CM$、再同乘以 $CF$ 与 $CG$，问题便归结为验证
+\[
+  (FP \cdot CG) : (GP \cdot CF) = d : e\text{。}
+\]
+由作图可知
+\[
+  FP = c + \frac{bcd^2 - bcde + bd^2 z + ce^2 z}{bde + cd^2 + d^2 z - e^2 z}
+     = \frac{bcd^2 + c^2 d^2 + bd^2 z + cd^2 z}{bde + cd^2 + d^2 z - e^2 z}\text{，}
+\]
+而 $CG = b - \frac{e}{d}z$；把 $FP$ 与 $CG$ 相乘，得
+\[
+  FP \cdot CG = \frac{b^2 cd^2 + bc^2 d^2 + b^2 d^2 z + bcd^2 z - bcdez - c^2 dez - bdez^2 - cdez^2}{bde + cd^2 + d^2 z - e^2 z}\text{。}
+\]
+又
+\[
+  GP = b - \frac{bcd^2 - bcde + bd^2 z + ce^2 z}{bde + cd^2 + d^2 z - e^2 z}
+     = \frac{b^2 de + bcde - be^2 z - ce^2 z}{bde + cd^2 + d^2 z - e^2 z}\text{，}
+\]
+而 $CF = c + z$；把 $GP$ 与 $CF$ 相乘，得
+\[
+  GP \cdot CF = \frac{b^2 cde + bc^2 de - bce^2 z - c^2 e^2 z + b^2 dez + bcdez - be^2 z^2 - ce^2 z^2}{bde + cd^2 + d^2 z - e^2 z}\text{。}
+\]
+由于前一个表达式除以 $d$ 后与后一个表达式除以 $e$ 后完全相等，所以显然有 $(FP \cdot CG) : (GP \cdot CF) = d : e$，也就是 $PQ : PN = d : e$。证毕。
+
+而且要知道，这一证明完全不必改动（只需相应变换计算中的正负号 $+$ 与 $-$），就能推广到前面所述卵形线的其余全部折射与反射情形；\atpage{434}{362}因此人人都可以自己轻松验证，用不着我再多费笔墨。
+
+\section{如何制作一面凹凸度任意指定、且将一给定点发出的光线全部汇聚于另一给定点的透镜}
+\sectionmark{一面凹凸度任意指定的汇聚透镜}
+\descid{G2.Lens.OneGiven}
+
+现在，我必须补全我在《屈光学》中略去的内容：在那里我曾指出，可以有多种不同形状的透镜，它们都能同样有效地使来自物体同一点的光线在穿过透镜后全部汇聚于另一点；而且在这些透镜中，一面强凸、另一面内凹的透镜比两面同等凸起的透镜聚热力更强，但反过来，后一种透镜最适合用于望远镜。当时考虑到工匠磨制透镜的工艺难度，我只满足于解说我认为在实用上最优的那几种形状。因此，为了使这门学科的理论不留任何缺憾，我在这里还要阐明这样两类透镜的形状：第一类透镜，它的一面可以随人所愿任意指定凸度或凹度，而仍能使来自同一点（或平行）的所有光线穿过后汇聚于同一点；第二类透镜，具有同样功效，且两面同等凸起，或两面的凸度（或凹凸度）成任意给定的比。
+
+先看第一种情形：设给定点 $G, Y, C, F$（图~\ref{fig:2-12} 左），要求来自点 $G$（或平行于 $GA$）的光线在穿过一个给定凹度的透镜后全部汇聚于\atpage{435}{363}点 $F$——其中 $Y$ 是该透镜内表面的中点，$C$ 是其边缘端点，也就是弧 $CYC$ 的弦 $CMC$ 与矢高 $YM$ 都已给定。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.95]
+      % Lens with one given surface CYC (AT VI, 435 & 436):
+      \coordinate (G) at (-2.7, 0);
+      \coordinate (A) at (-0.42, 0);
+      \coordinate (Y) at (-0.12, 0);
+      \coordinate (M) at (0.12, 0);
+      \coordinate (H) at (2.1, 0);
+      \coordinate (F) at (3.3, 0);
+      \coordinate (Ct) at (0.12, 0.78);
+      \coordinate (Cb) at (0.12, -0.78);
+
+      \draw[mainline] (G) -- (F);
+      \draw[curve] (Ct) .. controls (-0.28, 0.52) and (-0.42, 0.25) .. (A) .. controls (-0.42, -0.25) and (-0.28, -0.52) .. (Cb);
+      \draw[curve] (Ct) .. controls (-0.06, 0.45) and (-0.12, 0.22) .. (Y) .. controls (-0.12, -0.22) and (-0.06, -0.45) .. (Cb);
+      \draw[mainline] (Ct) -- (Cb);
+
+      \draw[mainline] (G) -- (Ct) -- (F);
+      \draw[thinaux] (Ct) -- (H);
+      \draw[thinaux] (G) -- (-0.26, 0.48) -- (-0.04, 0.45) -- (F);
+      \draw[thinaux, dotted] (-0.04, 0.45) -- (H);
+
+      \node[lbl, below] at (G) {$G$};
+      \node[lbl, below left=-1pt] at (A) {$A$};
+      \node[lbl, below] at (Y) {$Y$};
+      \node[lbl, below right=-1pt] at (M) {$M$};
+      \node[lbl, below] at (H) {$H$};
+      \node[lbl, below] at (F) {$F$};
+      \node[lbl, above] at (Ct) {$C$};
+      \node[lbl, below] at (Cb) {$C$};
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[geom, scale=0.95]
+      % Lens with given ratio AM : YM (AT VI, 438):
+      \coordinate (G) at (-2.4, 0);
+      \coordinate (A) at (-0.60, 0);
+      \coordinate (M) at (0, 0);
+      \coordinate (Y) at (0.30, 0);
+      \coordinate (F) at (1.55, 0);
+      \coordinate (H) at (3.65, 0);
+      \coordinate (Ct) at (0, 0.85);
+      \coordinate (Cb) at (0, -0.85);
+
+      \draw[mainline] (G) -- (H);
+      \draw[curve] (Ct) .. controls (-0.38, 0.55) and (-0.60, 0.25) .. (A) .. controls (-0.60, -0.25) and (-0.38, -0.55) .. (Cb);
+      \draw[curve] (Ct) .. controls (0.20, 0.55) and (0.30, 0.25) .. (Y) .. controls (0.30, -0.25) and (0.20, -0.55) .. (Cb);
+      \draw[mainline] (Ct) -- (Cb);
+
+      \draw[mainline] (G) -- (Ct) -- (F);
+      \draw[thinaux] (Ct) -- (H);
+      \draw[thinaux] (G) -- (-0.42, 0.48) -- (0.20, 0.45) -- (F);
+      \draw[thinaux, dotted] (0.20, 0.45) -- (H);
+
+      \node[lbl, below] at (G) {$G$};
+      \node[lbl, below left=-1pt] at (A) {$A$};
+      \node[lbl, below left=-1pt] at (M) {$M$};
+      \node[lbl, below right=-1pt] at (Y) {$Y$};
+      \node[lbl, below] at (F) {$F$};
+      \node[lbl, below] at (H) {$H$};
+      \node[lbl, above] at (Ct) {$C$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{指定一面凹凸度的聚焦透镜（左，AT\,VI,\,435--436）与两面凹凸度成给定比的聚焦透镜（右，AT\,VI,\,438）}
+  \label{fig:2-12}
+\end{figure}
+
+问题的关键在于：首先必须考察，透镜表面 $YC$ 应当取前述哪一类卵形线的形状，才能使所有在玻璃内部趋向同一个尚未可知之点 $H$ 的光线，在射出玻璃之后都汇聚向点 $F$。因为凡是涉及光线经反射或折射而从一点导向另一点的光学效应，无一不能由上述四类卵形线之一来实现；这里很容易看出，这一效应可由第三类卵形线的第一部分（前文记作 $3A3$）、其第二部分 $3Y3$，或第二类卵形线的第二部分 $2X2$ 来实现。既然这三种情形在这里归结为同一计算，无论属于哪一种，都应取 $Y$ 为其顶点、$C$ 为其周线上一点、$F$ 为其焦点之一，此后便只剩下求另一焦点 $H$。
+
+为了求点 $H$，要注意：由这些卵形线的描绘法显然可见，$FY$ 与 $FC$ 之差同 $HY$ \atpage{436}{364}与 $HC$ 之差的比必须等于 $d : e$（即度量所给玻璃折射的较大线段与较小线段之比）。既然 $FY$ 与 $FC$ 都已给定，它们的差也是已知的；进而因两差之比给定，$HY$ 与 $HC$ 之差也就已知；又因 $YM$ 给定，$MH$ 与 $HC$ 之差同样已知；最后因为 $CM$ 给定，问题便只剩下求直角三角形 $CMH$ 的直角边 $MH$——已知它的另一直角边 $CM$ 以及斜边 $CH$ 与所求边 $MH$ 之差。这很容易求出：若设 $k = CH - MH$、$n = CM$，则由 $(MH + k)^2 = MH^2 + n^2$ 立刻得到
+\[
+  MH = \frac{n^2}{2k} - \frac{1}{2}k\text{。}
+\]
+按此求得点 $H$ 之后：如果点 $H$ 离点 $Y$ 比点 $F$ 更远，那么曲线 $CY$ 应为第三类卵形线的第一部分 $3A3$；如果 $HY < FY$，则分两种情形——要么 $HY$ 超出 $HF$ 足够多，以致它们的差与整段 $FY$ 之比大于折射较小线段 $e$ 与较大线段 $d$ 之比（即设 $HF = c$、$HY = c + h$ 时，$dh > 2ce + eh$），此时 $CY$ 应为第三类卵形线的第二部分 $3Y3$；要么 $dh \le 2ce + eh$，此时 $CY$ 应为\atpage{437}{365}第二类卵形线的第二部分 $2X2$。最后，如果点 $H$ 与点 $F$ 重合（这只在 $FY = FC$ 时发生），曲线 $YC$ 就是一个圆。
+
+在这之后，再求透镜的另一表面 $CAC$。如果假定入射光线彼此平行，那么 $CAC$ 应是一条以 $H$ 为焦点的椭圆，此时极易作出。如果假定光线从点 $G$ 发出，那么 $CAC$ 应是以 $G$ 与 $H$ 为两焦点且过点 $C$ 的第一类卵形线的第一部分；由此求该卵形线的顶点 $A$ 时，只需注意 $GC - GA$ 与 $HA - HC$ 之比应为 $d : e$：既然已设 $k = CH - HM$，再设 $x = AM$，则 $AH - CH = x - k$；又设 $g = GC - GM$（已知），则 $GC - GA = g + x$；既然 $(g + x) : (x - k) = d : e$，便有
+\[
+  ge + ex = dx - dk\text{，}
+\]
+从而解得线段 $AM$ 为
+\[
+  x = \frac{ge + dk}{d - e}\text{，}
+\]
+由此便确定了所求的点 $A$。
+
+\section{如何制作同样功效且两面凹凸度成给定比的透镜}
+\descid{G2.Lens.Ratio}
+
+现在来看第二种情形：假定只给定点 $G, C, F$ 以及\atpage{438}{366}线段 $AM$ 与 $YM$ 之间的比（图~\ref{fig:2-12} 右），要求确定透镜 $ACY$ 的形状，使来自点 $G$ 的所有光线都汇聚于点 $F$。
+
+这里我们同样可以采用两条卵形线，其中 $AC$ 以 $G$ 与 $H$ 为焦点，另一条 $CY$ 以 $F$ 与 $H$ 为焦点。为了求出它们，先假定二者共有的焦点 $H$ 是已知的，按刚才阐明的方法由三点 $G, C, H$ 求出 $AM$——设 $k = CH - HM$、$g = GC - GM$，令 $AC$ 为第一类卵形线的第一部分，即得 $AM = \frac{ge + dk}{d - e}$。接着再由三点 $F, C, H$ 求出 $MY$，使 $CY$ 为第三类卵形线的第一部分：设 $y = MY$、$f = CF - FM$，则 $CF - FY = f + y$；又因为前面已设 $k = CH - HM$，故 $CH - HY = k + y$；由第三类卵形线的性质可知 $(k + y) : (f + y) = e : d$，从而解得
+\[
+  y = MY = \frac{fe - dk}{d - e}\text{。}
+\]
+把求得的 $AM$ 与 $MY$ 相加，便得到透镜的中心厚度 $AY$ 为
+\[
+  AY = AM + MY = \frac{ge + fe}{d - e}\text{。}
+\]
+由此推知：无论公共焦点 $H$ 假定在何处，整段厚度 $AY$ \atpage{439}{367}永远等于这样一个量——它与 $(GC + CF) - GF$ 之比，等于度量所给玻璃折射的两条线段中较小者 $e$ 与两线段之差 $d - e$ 之比\transnote{因为 $g = GC - GM$，$f = CF - FM$，而 $GM + FM = GF$，故 $g + f = GC + CF - GF$，从而 $AY = \frac{e}{d - e}(GC + CF - GF)$，与中间焦点 $H$ 的选取完全无关。这正是光学史上一条极为优美的透镜厚度不变量定理，其物理实质源自光程相等原理（费马原理）。}，这真是一条相当优美的定理！
+
+既然已经求得了整段 $AY$，只需按 $AM$ 与 $MY$ 应有的比将它分割；由于点 $M$ 已给定，由此便立刻定出点 $A$ 与点 $Y$，进而按前一个问题求出点 $H$。但在此之前，要先检验这样分得的线段 $AM$ 是大于、小于还是等于 $\frac{ge}{d - e}$：如果 $AM > \frac{ge}{d - e}$，那么曲线 $AC$ 应为第一类卵形线的第一部分，而 $CY$ 为第三类卵形线的第一部分，正与刚才的假定一致；如果 $AM < \frac{ge}{d - e}$，则反过来应使 $CY$ 为第一类卵形线的第一部分，而 $AC$ 为第三类卵形线的第一部分；最后，如果 $AM = \frac{ge}{d - e}$，那么曲线 $AC$ 与 $CY$ 都应为双曲线\transnote{此时 $k = 0$，即中间焦点 $H$ 趋于无穷远，透镜内部的光线彼此平行，于是两面都退化为将点光源转为平行光或将平行光汇聚于焦点的双曲面（正如笛卡尔在《屈光学》第八讲中详述的双曲透镜）。}。
+
+\begin{modernnote}[笛卡尔卵形线方程族与透镜厚度不变量]
+记折射率 $n = d/e > 1$，轴上焦距与顶点距离分别为 $c = AF$、$b = AG$（或 $h = AH > c$），则四类笛卡尔卵形线的双极方程分别为：
+\begin{itemize}
+  \item 第一类（$F,G$ 居 $A$ 两侧）：$e\cdot FC + d\cdot GC = e c + d b$；
+  \item 第二类（$F,G$ 居 $A$ 两侧）：$e\cdot FC - d\cdot GC = e c - d b$；
+  \item 第三类（$F,H$ 居 $A$ 同侧）：$d\cdot HC - e\cdot FC = d h - e c$；
+  \item 第四类（$F,H$ 居 $A$ 同侧）：$d\cdot HC + e\cdot FC = d h + e c$。
+\end{itemize}
+在双面卵形透镜中，沿边缘光线 $G \to C \to F$ 的光程（空气折射率为 $1$）为 $GC + CF$；沿轴线光线 $G \to A \to Y \to F$ 的光程（玻璃折射率为 $n = d/e$）为 $GA + n\cdot AY + YF = GF + (n - 1)AY$。令两路光程相等即立得笛卡尔的透镜厚度不变量：
+\[
+  AY = \frac{1}{n - 1}(GC + CF - GF) = \frac{e}{d - e}(GC + CF - GF)\text{，}
+\]
+这从现代光学视角一眼揭示了为何 $AY$ 与中间虚焦点 $H$ 的位置完全无关。
+\end{modernnote}
+
+这两个问题原本可以推广到无穷多种其他情形，但因为它们在折射光学中并没有实用价值，我就不逐一推演了。还可以更进一步，研究当透镜的一面已给定（只要该面纯粹是平面，或由圆锥曲线及圆构成）时，应当如何确定另一面，使它能将来自一个给定点的光线全部汇聚于另一给定点。因为这丝毫不比我刚才阐明的更难——\atpage{440}{368}倒不如说因为道路已经开辟，反而容易得多。但我宁可留给别人去自行探求，好让他们在探索中略尝几分辛劳之后，能够更加珍视这里已经证明的这些发现。
+
+\section{如何将平面曲线的理论推广到三维空间或曲面上的曲线}
+\descid{G2.SpaceCurve.Normal}
+
+此外，在前面全部论述中，我谈论的都只是能够画在平面上的曲线；不过，要把上述平面曲线理论推广到三维空间中由物体各点作规则运动所形成的一切曲线，其实轻而易举：只需从所考察的空间曲线上的每一个点，向两个彼此正交的平面分别作两条垂线——一条垂直于第一平面，另一条垂直于第二平面。于是，这些垂线的垂足就会在那两个平面上各自描绘出一条平面曲线；按照前文所述的方法，可以确定这两条平面曲线上的所有点，并将它们都归结到这两个平面公共交线的各个点上，由此便完全确定了三维空间曲线上的所有点\transnote{这是人类数学史上首次系统提出用两个正交投影平面来以代数方程组表示三维空间曲线的思想，开启了空间解析几何与画法几何（后经蒙日发展）的先河。}。
+
+甚至要在给定点处作一条与这条空间曲线正交的直线时，也只需在两个平面内各作一条直线，分别在该给定点所落垂足处与那两条投影曲线正交；然后在这两条法线上各自竖立一个垂直于所在平面的平面，这两个平面的交线\atpage{441}{369}就是所求的直线\atnote{AT VI 第 441 页塔纳里编者注：前一段是笛卡尔在《几何》中唯一真正触及三维空间问题的论述，然而他给出的作法却是错误的，令人惊奇的是同时代学者竟无一人察觉。事实上，不仅空间曲线在给定点处有落在同一法平面内的无穷多条法线，而且笛卡尔所构造的直线只在极为特殊的情形下才与空间曲线正交（只要把空间曲线退化为一条空间直线并考察它在两个正交平面上的投影，就一目了然）。}\transnote{用现代向量微积分可以立见此疏忽（克莱罗等后世数学家亦曾指出）：设空间曲线为 $\gamma(t)=(x(t),y(t),z(t))$，切向量 $\mathbf{T}=(x',y',z')$，两正交投影面 $xy$、$xz$ 上的法线所竖立的正交平面分别为 $x'(X-x_0)+y'(Y-y_0)=0$ 与 $x'(X-x_0)+z'(Z-z_0)=0$，它们的交线方向向量为 $\mathbf{v}=(-y'z',\,x'z',\,x'y')$，与切向量的点积为 $\mathbf{v}\cdot\mathbf{T}=x'y'z'$；除切线平行于坐标面的特殊情形外（$x'y'z'=0$），该交线一般并不与空间曲线正交。笛卡尔显系误把“两投影切线所竖正交平面的交线即为空间切线”类推到了法线上。}\erratanote{待 Lean 4 形式化反例核验：取空间螺旋线 $\gamma(t)=(t,\cos t,\sin t)$ 在 $t=\pi/4$ 处，$\mathbf{T}=(1,-\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2})$，$\mathbf{v}=(\frac{1}{2},\frac{\sqrt{2}}{2},-\frac{\sqrt{2}}{2})$，$\mathbf{v}\cdot\mathbf{T}=-\frac{1}{2}\ne 0$，证明笛卡尔 AT\,VI 第 440--441 页关于空间曲线法线作法的断言一般不成立。}。至此，我想我已经没有遗漏认识曲线所必需的任何基本要素。

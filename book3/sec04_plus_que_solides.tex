@@ -1,0 +1,249 @@
+\section{作图求解所有归结为不超过六次方程的问题的一般方法}
+\descid{G3.Deg6.CartParabola}
+
+读者已经知道：在寻找作图求解这类问题所需的量时，总能把它们归结为某个至多是六次（立方之平方）或五次（超立体）的方程。读者也已经知道：通过增大这个方程根的值，总能让它的所有根都变成真根，\atpage{477}{403}并且除此之外，还能使第三项的已知系数大于第二项已知系数一半的平方；最后，如果方程只有五次，还可以把它升到六次，并使所有项位都被填满、不留缺项。现在，为了让这里讨论的所有难点都能用同一条规则统一解决，我要求先把上述步骤全部做完，从而将问题一律化归为如下形式的方程：
+\[
+  y^6 - py^5 + qy^4 - ry^3 + sy^2 - ty + v = 0\text{，}
+\]
+其中名为 $q$ 的量大于名为 $p$ 的量一半的平方（即 $q > \frac{1}{4}p^2$）。
+
+接着，画一条向两端无限延长的直线 $BK$（图~\ref{fig:3-6}），从点 $B$ 作垂线 $AB$，长度为 $\frac{1}{2}p$；再在另一张独立的平面上画一条抛物线 $CDF$，它的主通径为
+\[
+  \sqrt{\frac{t}{\sqrt{v}} + q - \frac{1}{4}p^2}\text{，}
+\]
+为简明起见，我把它记作 $n$\transnote{因为前面已经保证 $q > \frac{1}{4}p^2$ 且 $t, v > 0$，所以根号内恒为严格正值，主通径 $n > 0$ 必然是实线段。}。然后，把画着这条抛物线的平面叠放在画有直线 $AB$ 和 $BK$ 的平面上，\atpage{478}{404}使抛物线的对称轴 $DE$ 恰好落在直线 $BK$ 的正上方。在这个对称轴上截取 $E$ 与 $D$ 之间的一段使之等于 $\frac{2\sqrt{v}}{pn}$，再把一把长直尺贴靠在点 $E$ 上，同时也贴靠在下方平面的定点 $A$ 上，使这把直尺在抛物线沿直线 $BK$（其对称轴所落之处）上下平移的过程中，始终紧贴点 $A$ 和点 $E$。通过这种运动，抛物线与直尺的交点 $C$ 就会画出曲线 $ACN$——这正是我们在作图求解所提问题时要用的曲线\transnote{即前文第一、二卷所说的“笛卡尔抛物线”（第二类三次曲线，现代也称三叉戟曲线）。}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \coordinate (B) at (0, 0);
+    \coordinate (A) at (-1.8, 0);
+    \coordinate (L) at (0, 0.30);
+    \coordinate (H) at (0, -0.35);
+    \coordinate (K) at (0, -0.50);
+    \coordinate (I) at (-2.35, -0.35);
+    \coordinate (C) at (-0.95, 1.3466);
+    \coordinate (G) at (0, 1.3466);
+    \coordinate (M) at (-0.95, -0.35);
+    \coordinate (E) at (0, 2.8516);
+    \coordinate (D) at (0, 3.1516);
+    \coordinate (N) at (-0.256, -1.019);
+    \coordinate (R) at (0, -1.019);
+    \coordinate (Q) at (-2.356, -2.548);
+    \coordinate (O) at (0, -2.548);
+    \coordinate (P) at (-0.184, -0.735);
+
+    \draw[mainline] (0, 3.45) -- (0, -3.05);
+    \draw[mainline, domain=-1.20:0.95, samples=55] plot (\x, {3.1516 - 2*\x*\x});
+    \draw[curve, domain=0.165:2.46, samples=95] plot ({-\x}, {-2*\x*\x + 3.6*\x - 0.54/\x + 0.30});
+    \draw[mainline] (A) -- (0.35, 3.406);
+    \draw[curve] ($(I) + (-102:2.19965)$) arc[start angle=-102, end angle=96, radius=2.19965];
+    \draw[mainline] (I) arc[start angle=-164.54, end angle=15.46, radius=1.21912];
+
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (I) -- (H);
+    \draw[mainline] (I) -- (L);
+    \draw[thinaux, dotted] (C) -- (G);
+    \draw[thinaux, dotted] (C) -- (M);
+    \draw[thinaux, dotted] (N) -- (R);
+    \draw[thinaux, dotted] (Q) -- (O);
+    \draw[thinaux] (L) -- (P);
+
+    \node[lbl, above left] at (D) {$D$};
+    \node[lbl, above right] at (0.28, 3.00) {$F$};
+    \node[lbl, right] at (E) {$E$};
+    \node[lbl, above left=2pt] at (C) {$C$};
+    \node[lbl, right] at (G) {$G$};
+    \node[lbl, above right=0.5pt] at (L) {$L$};
+    \node[lbl, right=2pt] at (B) {$B$};
+    \node[lbl, right=2pt] at (H) {$H$};
+    \node[lbl, below right=0.5pt] at (K) {$K$};
+    \node[lbl, above left] at (A) {$A$};
+    \node[lbl, left] at (I) {$I$};
+    \node[lbl, below] at (M) {$M$};
+    \node[lbl, left=2pt] at (P) {$P$};
+    \node[lbl, left=2pt] at (N) {$N$};
+    \node[lbl, right] at (R) {$R$};
+    \node[lbl, above left] at (Q) {$Q$};
+    \node[lbl, right] at (O) {$O$};
+  \end{tikzpicture}
+  \caption{“笛卡尔抛物线”$ACN$ 与圆 $PCN$ 相交求解五、六次方程通法（AT\,VI,\,477、481）}
+  \label{fig:3-6}
+\end{figure}
+
+画好曲线 $ACN$ 后，在直线 $BK$ 上朝抛物线顶点指向的那一侧取点 $L$，使 $BL = DE = \frac{2\sqrt{v}}{pn}$；接着，在同一条直线 $BK$ 上从点 $L$ 朝点 $B$ 的方向截取 $LH = \frac{t}{2n\sqrt{v}}$；再从这样定出的点 $H$ 向曲线 $ACN$ 所在一侧作垂线 $HI$，长度为
+\[
+  \frac{r}{2n^2} + \frac{\sqrt{v}}{n^2} + \frac{pt}{4n^2\sqrt{v}}\text{，}
+\]
+为简明起见，记作 $\frac{m}{n^2}$。然后连接点 $L$ 和点 $I$，以 $IL$ 为直径画圆 $LPI$，并在圆内作弦 $LP$ 使它的长度为
+\[
+  \sqrt{\frac{s + p\sqrt{v}}{n^2}}\text{。}
+\]
+最后，以 $I$ 为圆心、过这样求出的点 $P$ 画圆 $PCN$。这个圆与曲线 $ACN$ 相交或相切的点数，正好等于方程中实根的个数；从这些交点向直线 $BK$ 作垂线（如 $CG, NR, QO$ 等），\atpage{479}{405}就是所求的全部根，这条规则没有任何例外，也没有任何缺陷。
+
+因为如果量 $s$ 相对于其他各量 $p, q, r, t, v$ 太大，以至于线段 $LP$ 比圆 $IL$ 的直径还长、无法内接进圆里，那么原方程中就没有一个不是虚根的根（即全为虚根）；如果圆 $IP$ 太小，以至于和曲线 $ACN$ 一个交点也没有，情况也是如此\schootennote{AT VI 第 479 页注 Z（1659 版）：由圆 $LPI$ 有 $IP^2 = IL^2 - LP^2$，若 $LP > IL$ 则 $IP^2 < 0$，所求实圆不存在，进而下文恒等式表明原方程不可能有任何实根。}。这个圆最多可以与曲线相交于六个不同的点，正如方程最多可以有六个不同的根；如果交点少于六个，就说明其中有若干个根彼此相等（重根），或者只是虚根。
+
+\marglead{曲线 $ACN$ 的逐点尺规描绘法}\descid{G3.Deg6.PointwiseCurve}
+如果觉得用抛物线平移来画曲线 $ACN$ 不太方便，也很容易找到许多别的方法来画它。例如（图~\ref{fig:3-7}），保持 $AB$ 和 $BL$ 仍取前面所设的长度，并取 $BK$ 等于前面所设的抛物线主通径 $n$；在直线 $BK$ 上任选圆心画半圆 $KST$\atpage{480}{407}，使它交直线 $AB$ 于某一点 $S$；从这个半圆在直线 $BK$ 上的另一端点 $T$ 朝 $K$ 的方向截取 $TV = BL$；接着连接 $SV$，过点 $A$ 作直线 $AC$ 平行于 $SV$，再过点 $S$ 作直线 $SC$ 平行于 $BK$；这两条平行线的交点 $C$ 就是所求曲线上的一个点。用同样的方法，想要多少点就能作出多少点。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \coordinate (B) at (0, 0);
+    \coordinate (A) at (-1.8, 0);
+    \coordinate (K) at (0, -0.50);
+
+    \coordinate (S1) at (-0.35, 0);
+    \coordinate (T1) at (0, 0.245);
+    \coordinate (V1) at (0, -0.055);
+    \coordinate (C1) at (-0.35, -0.2279);
+
+    \coordinate (S2) at (-0.90, 0);
+    \coordinate (T2) at (0, 1.62);
+    \coordinate (V2) at (0, 1.32);
+    \coordinate (C2) at (-0.90, 1.32);
+
+    \coordinate (S3) at (-1.25, 0);
+    \coordinate (T3) at (0, 3.125);
+    \coordinate (V3) at (0, 2.825);
+    \coordinate (C3) at (-1.25, 1.243);
+
+    \draw[mainline] (0, 3.55) -- (0, -1.75);
+    \draw[mainline] (-2.25, 0) -- (0.15, 0);
+    \draw[curve, domain=0.205:2.04, samples=90] plot ({-\x}, {-2*\x*\x + 3.6*\x - 0.54/\x + 0.30});
+
+    \draw[thinaux] (T1) arc[start angle=90, end angle=270, radius=0.3725];
+    \draw[thinaux] (T2) arc[start angle=90, end angle=270, radius=1.06];
+    \draw[thinaux] (T3) arc[start angle=90, end angle=270, radius=1.8125];
+
+    \draw[thinaux] (S1) -- (V1);
+    \draw[mainline] (A) -- (C1);
+    \draw[thinaux] (S1) -- (C1);
+
+    \draw[thinaux] (S2) -- (V2);
+    \draw[mainline] (A) -- (C2);
+    \draw[thinaux] (S2) -- (C2);
+
+    \draw[thinaux] (S3) -- (V3);
+    \draw[mainline] (A) -- (C3);
+    \draw[thinaux] (S3) -- (C3);
+
+    \node[lbl, above left] at (A) {$A$};
+    \node[lbl, right=3pt] at (B) {$B$};
+    \node[lbl, below right] at (K) {$K$};
+
+    \node[lbl, above right=0pt] at (S1) {\scriptsize $S$};
+    \node[lbl, above right=0pt] at (T1) {\scriptsize $T$};
+    \node[lbl, below right=1pt] at (V1) {\scriptsize $V$};
+    \node[lbl, below right] at (C1) {$C$};
+
+    \node[lbl, above left=0pt] at (S2) {\scriptsize $2S$};
+    \node[lbl, right] at (T2) {\scriptsize $2T$};
+    \node[lbl, right] at (V2) {\scriptsize $2V$};
+    \node[lbl, above right] at (C2) {\scriptsize $2C$};
+
+    \node[lbl, below left=0pt] at (S3) {\scriptsize $3S$};
+    \node[lbl, right] at (T3) {\scriptsize $3T$};
+    \node[lbl, right] at (V3) {\scriptsize $3V$};
+    \node[lbl, above left] at (C3) {\scriptsize $3C$};
+  \end{tikzpicture}
+  \caption{借半圆族与平行线逐点描绘“笛卡尔抛物线”$ACN$（AT\,VI,\,479--480）}
+  \label{fig:3-7}
+\end{figure}
+
+\marglead{证明}
+以上所有作图的证明都相当简单。先把直尺 $AE$ 和抛物线 $FD$ 同时贴合在点 $C$ 上（既然点 $C$ 落在它们相交画出的曲线 $ACN$ 上，这当然总能做到）：设 $CG = y$，因为抛物线主通径 $n$ 与 $CG$ 之比等于 $CG$ 与 $GD$ 之比，所以 $GD = \frac{y^2}{n}$。从 $GD$ 中减去 $DE = \frac{2\sqrt{v}}{pn}$，就得 $GE = \frac{y^2}{n} - \frac{2\sqrt{v}}{pn}$。再由相似三角形 $AB : BE = CG : GE$，因 $AB = \frac{1}{2}p$，便得
+\[
+  BE = \frac{py}{2n} - \frac{\sqrt{v}}{ny}\text{。}
+\]
+
+同样，假定曲线上一点 $C$ 是由平行于 $BK$ 的直线 $SC$ 与平行于 $SV$ 的直线 $AC$ 相交求出的：因为 $SB = CG = y$，且 $BK$ 等于抛物线主通径 $n$，所以 $BT = \frac{y^2}{n}$（由半圆性质，$KB : BS = BS : BT$）。又因为 $TV$ 等于 $BL$，即 $\frac{2\sqrt{v}}{pn}$，所以 $BV = \frac{y^2}{n} - \frac{2\sqrt{v}}{pn}$。最后，由 $SB : BV = AB : BE$，同样得出 $BE = \frac{py}{2n} - \frac{\sqrt{v}}{ny}$，和前面完全一样。\atpage{481}{409}可见，这两种方法画出的确实是同一条曲线。
+
+接下来，因为 $BL$ 与 $DE$ 相等，所以 $DL$ 与 $BE$ 也相等；于是把 $LH = \frac{t}{2n\sqrt{v}}$ 加到 $DL = \frac{py}{2n} - \frac{\sqrt{v}}{ny}$ 上，就得到整条线段 $DH$ 为
+\[
+  \frac{py}{2n} - \frac{\sqrt{v}}{ny} + \frac{t}{2n\sqrt{v}}\text{；}
+\]
+再减去 $GD = \frac{y^2}{n}$，就得到 $GH$ 为
+\[
+  \frac{py}{2n} - \frac{\sqrt{v}}{ny} + \frac{t}{2n\sqrt{v}} - \frac{y^2}{n}\text{，}
+\]
+按降幂顺序整理写作：
+\[
+  GH = \frac{-y^3 + \frac{1}{2}py^2 + \frac{ty}{2\sqrt{v}} - \sqrt{v}}{ny}\text{。}
+\]
+\atpage{482}{409}于是 $GH$ 的平方是：
+\[
+  GH^2 = \frac{y^6 - py^5 + \left(\frac{1}{4}p^2 - \frac{t}{\sqrt{v}}\right)y^4 + \left(2\sqrt{v} + \frac{pt}{2\sqrt{v}}\right)y^3 + \left(\frac{t^2}{4v} - p\sqrt{v}\right)y^2 - ty + v}{n^2 y^2}\text{。}
+\]
+而且，无论把点 $C$ 设想在这条曲线的哪一处（比如在点 $N$ 或点 $Q$ 处），总会发现：点 $H$ 与从点 $C$ 向直线 $BH$ 所作垂线的垂足之间的线段平方，都可以用上面完全相同的各项和相同的 $+$、$-$ 符号表示出来。
+
+另一方面，既然 $IH = \frac{m}{n^2}$ 且 $LH = \frac{t}{2n\sqrt{v}}$，由直角 $\angle IHL$ 可知
+\[
+  IL = \sqrt{\frac{m^2}{n^4} + \frac{t^2}{4n^2 v}}\text{；}
+\]
+又因为 $LP = \sqrt{\frac{s}{n^2} + \frac{p\sqrt{v}}{n^2}}$，再由直角 $\angle IPL$ 可知圆的半径 $IP$（即 $IC$）为：
+\[
+  IC = \sqrt{\frac{m^2}{n^4} + \frac{t^2}{4n^2 v} - \frac{s}{n^2} - \frac{p\sqrt{v}}{n^2}}\text{。}
+\]
+接着，从点 $C$ 作 $CM$ 垂直于 $IH$，则 $IM$ 是 $IH$ 与 $HM$（即 $CG$）之差，也就是 $\frac{m}{n^2}$ 与 $y$ 之差，因此它的平方恒为
+\[
+  \frac{m^2}{n^4} - \frac{2my}{n^2} + y^2\text{；}
+\]
+把它从 $IC$ 的平方里减去，就剩下
+\[
+  \frac{t^2}{4n^2 v} - \frac{s}{n^2} - \frac{p\sqrt{v}}{n^2} + \frac{2my}{n^2} - y^2\text{，}
+\]
+这就是线段 $CM$ 的平方，它必然等于前面求出的 $GH$ 的平方。\atpage{483}{411}把这个式子也通分为以 $n^2 y^2$ 为分母的分式，得
+\[
+  \frac{-n^2 y^4 + 2my^3 - p\sqrt{v}\,y^2 - sy^2 + \frac{t^2}{4v}y^2}{n^2 y^2}\text{。}
+\]
+然后把 $\frac{t}{\sqrt{v}}y^4 + qy^4 - \frac{1}{4}p^2 y^4$ 代回 $n^2 y^4$，把 $ry^3 + 2\sqrt{v}\,y^3 + \frac{pt}{2\sqrt{v}}y^3$ 代回 $2my^3$，再将两式同乘以 $n^2 y^2$，便得到
+\[
+  y^6 - py^5 + \left(\frac{1}{4}p^2 - \frac{t}{\sqrt{v}}\right)y^4 + \left(2\sqrt{v} + \frac{pt}{2\sqrt{v}}\right)y^3 + \left(\frac{t^2}{4v} - p\sqrt{v}\right)y^2 - ty + v
+\]
+等于
+\[
+  \left(\frac{1}{4}p^2 - \frac{t}{\sqrt{v}} - q\right)y^4 + \left(r + 2\sqrt{v} + \frac{pt}{2\sqrt{v}}\right)y^3 + \left(\frac{t^2}{4v} - p\sqrt{v} - s\right)y^2\text{，}
+\]
+消去两边相同的项，即得
+\[
+  y^6 - py^5 + qy^4 - ry^3 + sy^2 - ty + v = 0\text{。}
+\]
+由此可见，线段 $CG, NR, QO$ 等确实是这个方程的根，证毕。
+
+\section{求四条比例中项及全书结语}
+\descid{G3.Deg6.FourMeans}
+
+因此\atnote{AT VI 第 483 页注 a：1637 年初版页 411 正文旁漏排了此处边注，但书末《几何目录》（AT VI 页 514）明列标题“求四条比例中项（\textit{L'inuention de quatre moyenes proportionelles}）”，AT 编者指出此处应补回该边注，今据以立节。}，如果要在两条给定线段 $a$ 和 $b$ 之间求四条比例中项，设第一条比例中项为 $x$，就导出方程
+\[
+  x^5 \;\ast\;\ast\;\ast\;\ast\; - a^4 b = 0\text{，}\qquad \text{或者改写为}\quad x^6 \;\ast\;\ast\;\ast\;\ast\; - a^4 b x \;\ast\; = 0\text{。}
+\]
+\atpage{484}{411}令 $y - a = x$，得到：
+\[
+  y^6 - 6ay^5 + 15a^2 y^4 - 20a^3 y^3 + 15a^4 y^2 - (6a^5 + a^4 b)y + a^6 + a^5 b = 0\text{。}
+\]
+因此，应当依次取：
+\begin{align*}
+  AB &= 3a\text{，}\\
+  BK &= n = \sqrt{\frac{6a^3 + a^2 b}{\sqrt{a^2 + ab}} + 6a^2}\quad\text{（抛物线的主通径），}\\
+  DE &= BL = \frac{a}{3n}\sqrt{a^2 + ab}\text{。}
+\end{align*}
+按这三条线段画出曲线 $ACN$ 后，再依次取：
+\begin{align*}
+  LH &= \frac{6a^3 + a^2 b}{2n\sqrt{a^2 + ab}}\text{，}\\
+  HI &= \frac{10a^3}{n^2} + \frac{a^2}{n^2}\sqrt{a^2 + ab} + \frac{18a^4 + 3a^3 b}{2n^2\sqrt{a^2 + ab}}\text{，}\\
+  LP &= \sqrt{\frac{15a^4 + 6a^3\sqrt{a^2 + ab}}{n^2}}\text{。}
+\end{align*}
+这样，以点 $I$ 为圆心、过这样定出的点 $P$ 所画的圆，就会与曲线 $ACN$ 相交于两点 $C$ 和 $N$；从这两点向直线 $BK$ 作垂线 $NR$ 和 $CG$，从较大的 $CG$ 中减去较小的 $NR$，所得的差就是 $x$，也就是所求四条比例中项中的第一条\transnote{方程 $x^6 - a^4 b x = 0$ 恰有两个实根 $x_1 = 0$ 和 $x_2 = \sqrt[5]{a^4 b}$，经平移 $y = x + a$ 后恰有两个正实根 $NR = a$ 和 $CG = a + \sqrt[5]{a^4 b}$，因此 $CG - NR = \sqrt[5]{a^4 b} = x$，其余三条比例中项依次为 $x^2/a,\, x^3/a^2,\, x^4/a^3$。}。
+
+用同样的方法，也很容易把任意一个角五等分、在圆内接作正十一边形或正十三边形\transnote{正十一边形与正十三边形作图归结为求 $2\cos\frac{2\pi}{11}$ 与 $2\cos\frac{2\pi}{13}$，它们的极小多项式次数分别为 $\varphi(11)/2 = 5$ 与 $\varphi(13)/2 = 6$，都落在本节五、六次方程作图规则的适用范围内（现代伽罗瓦理论进一步表明，正十三边形因为循环群 $C_6 \cong C_2 \times C_3$ 实可降为一次二次扩张加一次三次扩张，仅用圆锥曲线就能作图；而正十一边形具有 5 次素扩张，确实不是圆锥曲线所能作出的）。}，还可以找出无穷多个应用这条规则的例子。
+
+不过需要注意的是：在许多这类例子里，有时会出现圆和第二类抛物线（曲线 $ACN$）相交得过于斜浅的情况，以至于交点难以准确辨认，从而\atpage{485}{412}使这种作图法在实际操作中不够方便。对此并不难补救：只需仿照这条规则构造出其他类似的规则就行了——这类规则完全可以构造出成百上千种。
+
+\marglead{全书结语}
+不过，我的本意并不是要写一部大部头著作，而宁愿用寥寥数语囊括丰富的内容；如果读者想一想下面几点，或许就会觉得我已经达到了这个目的：第一，我在把同一类别的所有问题都归结为同一种作图法的同时，也一并给出了把它们归结为无穷多种其他不同作图法、从而以无穷多种方式求解其中每一道问题的门径；第二，除此之外，既然我已经通过圆和直线相交作出了所有平面问题，又同样通过圆和抛物线相交作出了所有立体问题，最后还以完全相同的方式通过圆和只比抛物线高一阶的曲线相交作出了所有高一阶的问题，那么只要顺着同一条路走下去，就能把所有更高阶的问题一直作图求解下去，以至无穷\erratanote{笛卡尔在卷末满怀信心地提出“沿着同一道路向更高次（七/八次、九/十次……）无限递推”的纲领。但 19 世纪伽罗瓦理论揭示，高次方程作图体系的代数层级远比简单的次数两两配对复杂；即便如此，笛卡尔以“代数方程次数＋曲线相交”统一几何作图与代数学的纲领，仍彻底重塑了整个近代数学。}。因为在数学的递进序列里，只要掌握了头两三项，找出其余各项并不困难。而且，我寄望于我们的后世子孙，他们不仅会因为我在这里阐明的内容而感谢我，也会因为我特意略去的内容而感谢我——因为我正是为了把亲自发现的乐趣留给他们\transnote{原文作 \textit{nos neueux}（17 世纪古典法语 \textit{neveux} 承拉丁文 \textit{nepotes}，泛指“后世子孙、后代”，而非仅指现代法语中的“侄子/外甥”）。这句收尾名言成为整个科学革命时代最具代表性的宣言之一。}。
+
+\begin{center}
+  \vspace{0.8\baselineskip}
+  {\kaishu\large 全书终}
+\end{center}

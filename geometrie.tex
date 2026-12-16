@@ -1,0 +1,45 @@
+% !TEX program = xelatex
+\documentclass[zihao=5, oneside, openany, a4paper, fontset=none]{ctexbook}
+
+\input{macros/bookstyle.tex}
+
+\begin{document}
+
+% ---- 书名扉页 ----
+\begin{titlepage}
+  \centering
+  \vspace*{3.0cm}
+  {\heiti\Huge\bfseries 几\quad 何\par}
+  \vspace{0.8cm}
+  {\Large\itshape La Géométrie\par}
+  \vspace{0.5cm}
+  {\kaishu\Large （1637 年莱顿初版全译校注本）\par}
+  \vspace{2.2cm}
+  {\Large [法]\,勒内·笛卡尔（René Descartes）\quad 著\par}
+  \vspace{0.5cm}
+  {\kaishu\normalsize 附：保罗·塔纳里《关于帕普斯问题的补注》、1637 原版勘误与目录对照及 17 世纪拉丁补证选编\par}
+  \vfill
+  {\kaishu\normalsize
+    主据亚当与塔纳里编《笛卡尔全集》（\textit{\OE uvres de Descartes}，第 VI 卷，1902 年）\\
+    及 1637 年莱顿初版（Ian Maire 印本）法文原著直译并重绘全部矢量几何图\\
+    参校弗朗斯·范·斯霍滕拉丁文译注本（1649/1659 年）\par}
+  \vspace{1.2cm}
+  {\normalsize \today\par}
+\end{titlepage}
+
+% ---- 卷首与目录 ----
+\frontmatter
+\tableofcontents
+\input{frontmatter/avertissement.tex}
+
+% ---- 正文 ----
+\mainmatter
+\input{book1/book1.tex}
+\input{book2/book2.tex}
+\input{book3/book3.tex}
+
+% ---- 附录 ----
+\enterappendixstyle
+\input{appendix/appendix.tex}
+
+\end{document}

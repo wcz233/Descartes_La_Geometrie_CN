@@ -1,0 +1,72 @@
+\chapter{1637 年初版《印刷勘误表》与重要版本异文校勘总表}
+\chaptermark{1637 初版勘误与异文校勘}
+\descid{App2.Errata1637}
+
+\section{1637 年莱顿初版卷末《印刷勘误表》涉及《几何》的全部条目}
+\sectionmark{1637 初版《印刷勘误表》}
+
+1637 年莱顿扬·迈尔（Ian Maire）初版《谈谈方法与试论》卷末未编页（Smithsonian 高清影印 PDF 页 529）附有《印刷勘误表》（\textit{Les fautes de l'impression}），分为《谈谈方法》（\textit{Dans le Discours de la Méthode}）和《全书其余部分》（\textit{Dans le reste du Liure}）两节。下表完整录出其中涉及《几何》（原版页 297--413）的全部 10 条勘误，并对应标出 AT 第 VI 卷页码与本译本的处理结果：
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.0cm}}
+  \toprule
+  \textbf{1637 初版位置} & \textbf{AT VI 对应} & \textbf{1637 原印误文} & \textbf{1637 勘误正字} & \textbf{内容与校注说明} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{1637 初版位置} & \textbf{AT VI 对应} & \textbf{1637 原印误文} & \textbf{1637 勘误正字} & \textbf{内容与校注说明} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  p.~305, l.~8 & AT~VI,~378 & \textit{dat\~{u}}（\textit{datum}） & \textit{dat\~{a}}（\textit{datam}） & 卷一引科曼迪诺拉丁译帕普斯文性数配合勘正。 \\
+  p.~326, l.~18 & AT~VI,~398 & $e^3$ & $ez^3$ & 卷二帕普斯四线问题一般方程漏排因子 $z^3$。 \\
+  p.~343 & AT~VI,~414 & \textit{lieu} $x +$ & \textit{lieu} $v +$ & 卷二一般法线法以圆方程代换消元 $y = v + \sqrt{s^2 - x^2}$ 时的字母误植。 \\
+  p.~345, l.~16 & AT~VI,~417 & $hdd$ & $bdd$ & 卷二第一类卵形线法线方程中系数 $bd^2$ 的字母 $b$ 误排作 $h$。 \\
+  p.~357, l.~23 & AT~VI,~429 & \textit{retouruent} & \textit{retournent} & 卷二光学卵形线折反射性质法文拼写误排。 \\
+  p.~377, l.~12 & AT~VI,~450 & $\frac{7}{4}$ & $\frac{1}{4}$ & 卷三消去四次方程第二项竖式末列 $-\frac{1}{4}a^2 c^2$。 \\
+  p.~378, l.~24 & AT~VI,~451 & $-\,6$ & $-\,b$ & 卷三 $x^5\,\ast\ast\ast\ast - b = 0$ 中手写字母 $b$ 误排作数字 $6$。 \\
+  p.~398, l.~10 & AT~VI,~472 & $+\,\sqrt{\mathrm{C.}+\frac{1}{2}q\cdots}$ & $-\,\sqrt{\mathrm{C.}-\frac{1}{2}q\cdots}$ & 卷三卡尔达诺公式解 $z^3 = -pz + q$ 第二项两处正负号勘正。 \\
+  p.~398, l.~15 & AT~VI,~472 & $+\,\frac{1}{4}q - \cdots$ & $+\,\frac{1}{2}q - \cdots$ & 卷三卡尔达诺公式解 $z^3 = +pz + q$ 第二立方根内分数勘正。 \\
+  p.~401, l.~17 & AT~VI,~475 & \textit{ne} & \textit{me} & 卷三“我所依据的理由（\textit{ie me fonde}）”字误。 \\
+\end{longtable}
+}
+
+1637 年初版《印刷勘误表》末尾还附有一段极具史料价值的作者暨书商附言，全译如下\transnote{1637 初版原词作 \textit{distinctions}（17 世纪法语指“标点断句、停顿符号”，并非现代之“定义”；维基文库早期转录本曾误识为 \textit{définitions}，这里据 1637 Smithsonian 高清扫图 PDF 页 529 校正）。扬·迈尔印刷所位于荷兰莱顿，雇用的荷兰排字工不懂法语，因此初版留下了不少标点与拼写失误。}：
+
+\begin{quote}
+  \kaishu
+  “此外，读者在不少地方还会看到标点断句颇为失当，以及大量无足轻重的其他错讹；不过，只要知道作者素来不以语法学家自居，而书商所雇用的排字工更是一个法语单词也不懂，对此就不难原谅了。”
+\end{quote}
+
+\section{1637 初版、AT 第 VI 卷与范·斯霍滕拉丁版重要校勘异文汇览}
+\sectionmark{重要版本异文校勘汇览}
+
+除了上面 1637 年卷末《印刷勘误表》已经自行纠正的条目外，本译本逐页核对了 1637 年初版、AT 第 VI 卷（1902）与范·斯霍滕 1649/1659 年拉丁译注本，并将若干影响数学严谨性的关键校勘异文汇总如下（供第三阶段 Lean 4 形式化机器终裁索引）：
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.4cm}}
+  \toprule
+  \textbf{位置（AT / 1637）} & \textbf{1637 / AT 原貌} & \textbf{校勘与范·斯霍滕异文} & \textbf{数学与文献评断} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{位置（AT / 1637）} & \textbf{1637 / AT 原貌} & \textbf{校勘与范·斯霍滕异文} & \textbf{数学与文献评断} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  AT~373 / 301 & 四次方程例 $z^4 = az^3 - c^3 z + d^4$（缺 $z^2$ 项） & 范·斯霍滕补齐为 $+b^2 z^2$ & 示意性通式，不改逻辑 \\
+  AT~378 / 306 & 科曼迪诺译帕普斯称古人构作“非第一条却最显明之一条” & 塔纳里据希腊原文校实为“甚至连第一条也没构作” & 著名历史误译（详附录一） \\
+  AT~391 / 318 & 联动直尺仪称作 $YZ$，点列漏印字母 $E$ & 范·斯霍滕改作 $XYZ$ 并补全点 $E$ & 正文保留 $YZ$ 并注出斯霍滕改作 $XYZ$，点列以 $\langle E\rangle$ 补全 \\
+  AT~440--441 / 368--369 & 宣称两正交投影曲线法线所竖平面之交线为空间曲线法线 & 塔纳里（AT~VI,~441）及克莱罗等指出空间曲线一点有整张法平面，且该交线一般并不与空间曲线正交 & 著名历史疏忽（卷二已注并附向量点积验算） \\
+  AT~448 / 375 & 正文误印 \textit{en diminuant}（“减小时”） & 边注与文意均作 \textit{en augmentant}（“增大时”） & 1637/AT 排印笔误，正文已正 \\
+  AT~452 / 379 & 数乘根规则称“真根（\textit{vrayes}）” & 范·斯霍滕删去“真”字 & 该规则对真根、假根、虚根均成立 \\
+  AT~453 / 379 & 化简后方程误印 $y^3 - 3y^2 + \frac{26}{9}x - \frac{8}{9} = 0$ & 变量 $x$ 应为 $y$ & 1637/AT 排印笔误，已正 \\
+  AT~455 / 381 & 竖式除法底行两除数印作 $16$ & AT 编者注应带负号 $-16$ & 排印漏负号，已正 \\
+  AT~460 / 386 & $x^4 - 4x^2 - 8x + 35 = 0$ 漏缺项星号 $\ast$ & 范·斯霍滕补齐星号 $\ast$ & 体例统一，AT 本已从补 \\
+  AT~463 / 388 & 列举易化未知量含 $BF$ 或 $CE$ 或 $BE$ & 范·斯霍滕删去此处 $CE$ 而移置前页 $FD$ 旁 & 设 $CE$ 与设 $DF$ 难度等同，斯霍滕校精 \\
+  AT~465 / 391 & 正文误作“点 $A$ 相对于点 $C$ 之同侧” & AT 编者校作“点 $C$ 相对于点 $A$ 之同侧” & 与 AT~467--469 证明完全吻合，已正 \\
+  AT~483 / 411 & 1637 正文页边漏排“求四条比例中项”提要 & 1637《目录》p.~411 实有此目，AT 编者建议补回 & 本译本据目录立节补齐 \\
+\end{longtable}
+}

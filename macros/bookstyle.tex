@@ -1,0 +1,268 @@
+% =============================================================================
+% macros/bookstyle.tex — 笛卡尔《几何》（La Géométrie, 1637）排版样式与语义宏定义
+% 参考 D:\NT\Math\algebra\macros\bookstyle.tex 规范，适配《几何》三卷本与边码/插图需求
+% =============================================================================
+
+% ---- 版面与字体配置（XeLaTeX + ctexbook, fontset=none，零 xeCJK 告警） ----
+\usepackage[
+  a4paper,
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.5cm,
+  right=2.8cm,
+  headheight=15pt,
+  marginparwidth=1.85cm,
+  marginparsep=0.25cm
+]{geometry}
+
+\setCJKmainfont{SimSun}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKsansfont{SimHei}[
+  AutoFakeBold=1.5,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKmonofont{FangSong}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei]
+\setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=1.5]
+\setCJKfamilyfont{zhkai}{KaiTi}[BoldFont=SimHei]
+\setCJKfamilyfont{zhfs}{FangSong}[BoldFont=SimHei]
+
+\newcommand{\songti}{\CJKfamily{zhsong}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kaishu}{\CJKfamily{zhkai}}
+\newcommand{\fangsong}{\CJKfamily{zhfs}}
+
+% 多调古希腊文字体（供帕普斯原典与塔纳里补注使用）
+\newfontfamily\greekfont{Times New Roman}
+\newcommand{\greek}[1]{{\greekfont #1}}
+
+% ---- 核心数学、表格、绘图与排版宏包 ----
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs, array, multirow, longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{calc, intersections, angles, quotes, arrows.meta, decorations.markings, patterns}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{chngcntr}
+\usepackage[
+  unicode,
+  hidelinks,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdfauthor={勒内·笛卡尔 (René Descartes)},
+  pdftitle={几何（La Géométrie, 1637）}
+]{hyperref}
+
+% 允许跨页公式自动断开，防止大块空白
+\allowdisplaybreaks[2]
+
+% 适度放宽断行容差，减少窄行/含公式行的 Overfull hbox
+\emergencystretch=1.8em
+
+% 禁止 book 类自动插空白页
+\let\cleardoublepage\clearpage
+
+% ---- 图表标题样式 ----
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=quad,
+  justification=centering
+}
+
+% ---- TikZ 几何图统一样式（致敬 1637/AT VI 线条明晰、古典雅致的制图风格） ----
+\tikzset{
+  geom/.style={line cap=round, line join=round, >=Stealth},
+  mainline/.style={line width=0.8pt, black},
+  curve/.style={line width=0.95pt, black},
+  auxline/.style={line width=0.55pt, dashed, black!65},
+  thinaux/.style={line width=0.5pt, black!75},
+  pt/.style={fill=black, circle, inner sep=1.15pt},
+  lbl/.style={font=\small}
+}
+
+% ---- 列表样式 ----
+\setlist[enumerate]{itemsep=0.25em, topsep=0.35em, parsep=0pt}
+\setlist[itemize]{itemsep=0.25em, topsep=0.35em, parsep=0pt}
+
+% ---- 章节层级与编号（完全还原 1637/AT VI 原著：第一/二/三卷 -> 边注节题） ----
+\renewcommand{\theHchapter}{\arabic{chapter}}
+\renewcommand{\theHsection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\theHsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+
+\ctexset{
+  chapter = {
+    name = {第, 卷},
+    number = \chinese{chapter},
+    format = \centering\heiti\LARGE\bfseries,
+    aftername = \quad,
+    beforeskip = 1.0\baselineskip,
+    afterskip = 0.8\baselineskip
+  },
+  section = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\large\bfseries,
+    aftername = {},
+    beforeskip = 1.0\baselineskip,
+    afterskip = 0.5\baselineskip
+  },
+  subsection = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\normalsize\bfseries,
+    aftername = {},
+    beforeskip = 0.7\baselineskip,
+    afterskip = 0.3\baselineskip
+  }
+}
+
+% 卷副标题（1637 原版各卷标题下的斜体副题）
+\newcommand{\booksubtitle}[1]{%
+  \vspace{-0.4\baselineskip}%
+  {\centering\kaishu\large #1\par}%
+  \vspace{0.9\baselineskip}%
+}
+
+% 切换至附录样式
+\newcommand{\enterappendixstyle}{%
+  \ctexset{
+    chapter = {
+      name = {附录, },
+      number = \chinese{chapter},
+      format = \centering\heiti\LARGE\bfseries,
+      aftername = \quad,
+      beforeskip = 1.0\baselineskip,
+      afterskip = 0.9\baselineskip
+    }
+  }%
+  \setcounter{chapter}{0}%
+  \renewcommand{\theHchapter}{A.\arabic{chapter}}%
+  \renewcommand{\theHsection}{A.\arabic{chapter}.\arabic{section}}%
+}
+
+% ---- 目录深度（卷、节） ----
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+
+% ---- 页眉页脚（fancyhdr） ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kaishu\leftmark}
+\fancyhead[R]{\small\kaishu\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---- AT VI 与 1637 双页码边注宏（使用标准 \marginpar，永不与正文重叠） ----
+\definecolor{atgray}{gray}{0.45}
+\newcommand{\atpage}[2]{%
+  \marginpar{\raggedright\scriptsize\color{atgray}\sffamily [AT\,#1\\[-2pt]\phantom{[}1637:\,#2]}%
+  \ignorespaces
+}
+% 仅含 AT 页码（如塔纳里补注）
+\newcommand{\atonly}[1]{%
+  \marginpar{\raggedright\scriptsize\color{atgray}\sffamily [AT\,#1]}%
+  \ignorespaces
+}
+
+% ---- 笛卡尔原版特殊记号（仅在介绍原版记号时使用） ----
+% 1637 原版笛卡尔等号 ∝（水平翻转的无穷大样式，常以 \propto 近似表示）
+\newcommand{\descequal}{\mathrel{\propto}}
+% 1637 原版立方根记号 √C.
+\newcommand{\desccbrt}[1]{\sqrt{\mathrm{C.}\, #1}}
+
+% ---- 语义化正文与三类学术注释宏 ----
+% 短边注段首引导（用于极短的连续边注，如“乘法”“除法”“开平方”）
+\newcommand{\marglead}[1]{%
+  \par\addvspace{0.45\baselineskip}%
+  \noindent\textbf{#1}\hspace{0.6em}\ignorespaces
+}
+
+% 三类学术脚注（参考 D:\NT\Math\algebra 的 \webernote / \transnote 体例）
+\newcommand{\atnote}[1]{\footnote{【AT 校勘注】#1}}
+\newcommand{\schootennote}[1]{\footnote{【范·斯霍滕注】#1}}
+\newcommand{\transnote}[1]{\footnote{【译者注】#1}}
+
+% ---- 面向第三阶段 Lean 4 形式化的结构化锚点、现代规格旁注与静默接口宏 ----
+\newif\ifshowformal
+\showformalfalse % 第一、二阶段保持静默；第三阶段改为 \showformaltrue 统一激活
+
+% 唯一规范命题/构造锚点（如 \descid{G3.Eq.SignRule}）
+\newcommand{\descid}[1]{%
+  \phantomsection\label{desc:#1}%
+  \ifshowformal
+    \marginpar{\raggedright\tiny\ttfamily\color{blue!60!black}[#1]}%
+  \fi
+  \ignorespaces
+}
+
+% 现代数学规格旁注环境（清晰呈现省略推导、等价定理与精确前提，供人读与 Lean 蓝本双用）
+\definecolor{modernbg}{gray}{0.965}
+\definecolor{modernbar}{gray}{0.55}
+\newenvironment{modernnote}[1][现代数学提要]{%
+  \par\addvspace{0.55\baselineskip}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.4em}%
+    \setlength{\rightmargin}{0.6em}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0.25\baselineskip}%
+  }\item\relax
+  {\small\heiti\color{black!80}【#1】}\hspace{0.3em}\small\kaishu
+}{%
+  \end{list}%
+  \par\addvspace{0.55\baselineskip}%
+}
+
+% 待核勘误与隐含前提钩子（第一阶段静默落盘，第三阶段 Lean 核验后统一激活审计）
+\newcommand{\erratanote}[1]{%
+  \ifshowformal
+    \footnote{【待核勘误/隐含前提】#1}%
+  \fi
+  \ignorespaces
+}
+
+% 第三阶段静默 Lean 定理双向引用接口与形式化核验评注
+\newcommand{\leanref}[1]{%
+  \ifshowformal
+    {\scriptsize\ttfamily\color{blue!60!black}[Lean:\,#1]}%
+  \fi
+  \ignorespaces
+}
+\newenvironment{formalcomment}{%
+  \ifshowformal
+    \par\addvspace{0.4\baselineskip}\noindent{\small\heiti\color{blue!60!black}【Lean 形式化核验注】}\small\kaishu
+  \else
+    \setbox0=\vbox\bgroup
+  \fi
+}{%
+  \ifshowformal
+    \par\addvspace{0.4\baselineskip}%
+  \else
+    \egroup
+  \fi
+}

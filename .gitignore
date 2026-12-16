@@ -1,0 +1,30 @@
+# 默认忽略全部文件，仅白名单跟踪 1637 初版人类公有全本源码、说明与成书 PDF
+*
+
+# 严格隔离参考底本、构建缓存、临时渲染页、工作日志与私人研读专册
+/sources/
+/tmp_build/
+/tmp_pages/
+/todo/
+/private_supplement/
+
+# 允许进入公有源码子目录
+!/frontmatter/
+!/macros/
+!/book1/
+!/book2/
+!/book3/
+!/appendix/
+
+# 白名单跟踪文件
+!.gitignore
+!README.md
+!ROADMAP.md
+!/geometrie.tex
+!/Descartes_La_Geometrie_1637_PublicDomain.pdf
+!/frontmatter/*.tex
+!/macros/*.tex
+!/book1/*.tex
+!/book2/*.tex
+!/book3/*.tex
+!/appendix/*.tex

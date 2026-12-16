@@ -1,0 +1,381 @@
+\section{续解第一卷提出的帕普斯问题}
+\descid{G2.Pappus.GeneralDeg}
+
+既然已经把所有曲线这样归入了确定的类别，我就可以顺理成章地继续完成前面我对帕普斯问题所作解答的证明。首先，既然前面已经表明，当只有三条或四条给定直线时，用来确定所求各点的方程至多只升到二次，那么这些点所在的曲线显然必然属于第一类——因为正是这类方程表达了第一类曲线上所有点与一条直线上各点的关系；同样，当给定直线不超过八条时，方程至多升到四次（平方之平方），因而所求曲线只能属于第二类或更低类别；当给定直线\atpage{397}{324}不超过十二条时，方程至多升到六次（立方之平方），因而所求曲线只能属于第三类或更低类别；其余依此类推。不仅如此，由于给定直线的位置可以千变万化，从而使方程里的已知量以及正负号 $+$ 和 $-$ 能够按一切可能的方式变化，因此显而易见：当问题对四条直线提出时，第一类曲线中每一条都能用于这个问题；当问题对八条直线提出时，第二类曲线中每一条都能用于这个问题；当问题对十二条直线提出时，第三类曲线中每一条都能用于这个问题；其余依此类推。以至于凡能落入计算之下并可纳入几何学的曲线，无一不适用于某个给定直线数的帕普斯问题\transnote{这一断言仅对 $n = 4$（全部二次曲线）和 $n = 8$（四次曲线）严格成立；对 $n \ge 12$ 的高次曲线，一般 $d$ 次曲线有 $\frac{d(d+3)}{2}$ 个自由参数，而 $2d$ 条直线与比例常数只提供 $4d + 1$ 个自由度，故高阶帕普斯轨迹无法穷尽全部第 $k$ 类代数曲线（详参附录一保罗·塔纳里评注第 3 条）。}。
+
+\section{只有三条或四条给定直线时此问题的完整解法}
+\descid{G2.Pappus.4Line}
+
+不过，我在这里还必须更具体地确定并给出当只有三条或四条给定直线时、在每一种情况下求出所求曲线的方法；由此也将顺带证明：第一类曲线中除了三种圆锥曲线和圆之外，不包含任何其他曲线。
+
+让我们重取前面给定的四条直线 $AB, AD, EF, GH$（图~\ref{fig:2-3}），现在要求另一条曲线，它上面有无穷多个像 $C$ 这样的点，从 $C$ 按给定角向四条给定直线所作的四条线段 $CB, CD, CF$ \atpage{398}{325}和 $CH$，满足 $CB$ 与 $CF$ 的乘积等于 $CD$ 与 $CH$ 的乘积。
+
+也就是说，既然已经求出
+\[
+  CB = y\text{，}\qquad
+  CD = \frac{czy + bcx}{z^2}\text{，}\qquad
+  CF = \frac{ezy + dek + dex}{z^2}\text{，}\qquad
+  CH = \frac{gzy + fgl - fgx}{z^2}\text{，}
+\]
+方程就是\atnote{1637 年初版第 326 页第 18 行中，分母首项误排作 $e^3$，笛卡尔本人在卷末《印刷勘误表》中明确订正为 $ez^3$（即 $ezzz$）。}
+\[
+  y^2 = \frac{(-dekz^2 + cfglz)\,y + (-dez^2 x - cfgzx + bcgzx)\,y + (bcfglx - bcfgx^2)}{ez^3 - cgz^2}\text{，}
+\]
+这至少在假定 $ez$ 大于 $cg$ 时成立；因为如果 $ez$ 小于 $cg$，就必须把所有正负号 $+$ 和 $-$ 全部反号\schootennote{AT VI 第 398 页注 B：若 $ez = cg$，则 $y^2$ 项消去，方程退化为关于 $y$ 的一次方程（参附录一塔纳里评注第 5 条，笛卡尔于 1639 年 2 月致德博纳信中承认此处遗漏了 $y^2$ 系数为零的情形）。}。而且，当假定点 $C$ 落在角 $DAG$ 内时，如果在这个方程里求出的量 $y$ 等于零或小于零，就还要分别假定点 $C$ 落在角 $DAE$、角 $EAR$ 或角 $RAG$ 内，\atpage{399}{326}并为此相应改变正负号 $+$ 和 $-$。如果在这四种位置里 $y$ 的值全为零\transnote{按笛卡尔上文“等于零或小于零”的语境，此处“值为零（\textit{nulle}）”指在这四个角域中均无正实根。}，那么这个问题在所给条件下无解。
+
+这里我们假定问题有解。为了简化各项，用 $2m$ 代替 $\frac{cfglz - dekz^2}{ez^3 - cgz^2}$，用 $\frac{2n}{z}$ 代替 $\frac{dez^2 + cfgz - bcgz}{ez^3 - cgz^2}$，于是得到
+\[
+  y^2 = 2my - \frac{2n}{z}xy + \frac{bcfglx - bcfgx^2}{ez^3 - cgz^2}\text{，}
+\]
+它的根为
+\[
+  y = m - \frac{n}{z}x + \sqrt{m^2 - \frac{2mnx}{z} + \frac{n^2 x^2}{z^2} + \frac{bcfglx - bcfgx^2}{ez^3 - cgz^2}}\text{。}
+\]
+为了进一步简化，再用 $o$ 代替 $-\frac{2mn}{z} + \frac{bcfgl}{ez^3 - cgz^2}$，用 $-\frac{p}{m}$ 代替 $\frac{n^2}{z^2} - \frac{bcfg}{ez^3 - cgz^2}$\atnote{AT VI 第 399 页注 a：1637 年初版与范·斯霍滕各拉丁版在此处均漏印了 $-\frac{p}{m}$ 前的负号，AT 批判本依紧接着的下式 $y = m - \frac{n}{z}x + \sqrt{m^2 + ox - \frac{p}{m}x^2}$ 与下文推导补入了负号。}——因为这些量全是已知的，我们可以随意给它们命名——于是得到
+\[
+  y = m - \frac{n}{z}x + \sqrt{m^2 + ox - \frac{p}{m}x^2}\text{，}
+\]
+这就是当 $AB$（即 $x$）保持不定时，线段 $BC$ 应有的长度。显然，只要问题只对三条或四条直线提出，总能得到包含这些项的表达式，至多其中某几项为零，而正负号 $+$ 和 $-$ 可以有各种不同的组合。
+
+\atpage{400}{327}接下来，我作线段 $KI$ 平行且等于 $BA$（图~\ref{fig:2-3}），使它从 $BC$ 上截下等于 $m$ 的一段 $BK$（因为这里是 $+m$；如果是 $-m$，就应把直线 $IK$ 画在另一侧使 $m$ 加到上面；如果 $m$ 为零，就根本不必画这条线段）。接着我又作直线 $IL$，使 $IK : KL = z : n$，即当 $IK = x$ 时，$KL = \frac{n}{z}x$。由此我也顺带得知 $KL$ 与 $IL$ 之比，设为 $n : a$，于是已知 $KL = \frac{n}{z}x$，就得 $IL = \frac{a}{z}x$。而且，我使点 $K$ 落在 $L$ 与 $C$ 之间，因为这里有 $-\frac{n}{z}x$；如果有 $+\frac{n}{z}x$，就使 $L$ 落在 $K$ 与 $C$ 之间；如果 $\frac{n}{z}x$ 为零，则根本不必作直线 $IL$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \coordinate (E) at (-1.85, 0);
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (0.65, 0);
+    \coordinate (G) at (2.75, 0);
+    \coordinate (C) at ($(B) + 1.55*(0.5, -0.866)$);
+    \coordinate (R) at ($(B) + 0.58*(-0.5, 0.866)$);
+    \coordinate (S) at ($(B) + 1.25*(-0.5, 0.866)$);
+    \coordinate (T) at ($(B) + 2.05*(-0.5, 0.866)$);
+    \coordinate (Ttop) at ($(B) + 2.30*(-0.5, 0.866)$);
+
+    \coordinate (K) at ($(B) + 0.72*(0.5, -0.866)$);
+    \coordinate (I) at ($(K) + (-0.65, 0)$);
+    \coordinate (L) at ($(K) + 0.325*(-0.5, 0.866)$);
+    \coordinate (M) at ($(I) + 1.05*(0.866, 0.5)$);
+    \pgfmathsetmacro{\rad}{sqrt(0.487*0.487 + 1.155*1.155)}
+    \coordinate (N) at ($(M) - \rad*(0.866, 0.5)$);
+
+    \draw[mainline] (-3.0, 0) -- (3.9, 0);
+    \coordinate (D) at ($(A)!-4.1!(R)$);
+    \coordinate (Dext) at ($(A)!-4.5!(R)$);
+    \draw[mainline] (R) -- (Dext);
+    \pgfmathsetmacro{\tF}{-1.342/1.083}
+    \coordinate (F) at ($(E)!\tF!(S)$);
+    \coordinate (Fext) at ($(E)!{\tF*1.18}!(S)$);
+    \draw[mainline] (S) -- (Fext);
+    \coordinate (H) at ($(G)!-0.42!(T)$);
+    \coordinate (Hext) at ($(G)!-0.60!(T)$);
+    \draw[mainline] (T) -- (Hext);
+
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (Ttop);
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (D);
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (F);
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (H);
+    \draw[thinaux, dotted] ($(I)+(-0.45,0)$) -- ($(K)+(0.55,0)$);
+    \draw[thinaux, dotted] ($(N)+(-0.25,-0.14)$) -- ($(M)+(0.55,0.32)$);
+    \draw[curve, dotted, line width=0.85pt] (M) circle[radius=\rad];
+
+    \node[lbl, above left] at (E) {$E$};
+    \node[lbl, above left] at (A) {$A$};
+    \node[lbl, above right=0.5pt] at (B) {$B$};
+    \node[lbl, above right] at (G) {$G$};
+    \node[lbl, right] at (R) {$R$};
+    \node[lbl, right] at (S) {$S$};
+    \node[lbl, left] at (T) {$T$};
+    \node[lbl, below right] at (C) {$C$};
+    \node[lbl, below left] at (D) {$D$};
+    \node[lbl, below] at (F) {$F$};
+    \node[lbl, below] at (H) {$H$};
+    \node[lbl, below] at (I) {$I$};
+    \node[lbl, below] at (K) {$K$};
+    \node[lbl, right=1pt] at (L) {$L$};
+    \node[lbl, above right=1pt] at (M) {$M$};
+    \node[lbl, below left=0.5pt] at (N) {$N$};
+  \end{tikzpicture}
+  \caption{帕普斯四线问题的圆或椭圆轨迹作图（AT\,VI,\,398、400、404、406）}
+  \label{fig:2-3}
+\end{figure}
+
+做完这些之后，线段 $LC$ 就只剩下如下各项：
+\[
+  LC = \sqrt{m^2 + ox - \frac{p}{m}x^2}\text{。}
+\]
+由此可以看出：如果根号内各项为零，\atpage{401}{328}点 $C$ 就落在直线 $IL$ 上；如果它们恰好能开尽平方根——即 $m^2$ 和 $\frac{p}{m}x^2$ 具有相同符号 $+$（或 $-$）\atnote{AT VI 第 401 页注：范·斯霍滕在 1659 年版中删去了“或 $-$（\textit{ou $-$}）”二字（因为两负项之和不可能在实数域内开平方）。}且 $o^2 = 4pm$，或者 $m^2$ 和 $ox$ 为零，或者 $ox$ 和 $\frac{p}{m}x^2$ 为零——那么点 $C$ 就落在另一条不比 $IL$ 更难求出的直线上。除此之外，点 $C$ 总落在三种圆锥曲线之一或一个圆上：其中，该曲线的某条直径就在直线 $IL$ 上，而线段 $LC$ 是有序附于该直径的纵线段（\textit{appliquée par ordre}）之一；或者相反，$LC$ 平行于直径，而落在直线 $IL$ 上的线段是有序附于该直径的纵线段\atnote{AT VI 第 401 页编者注：这第二种情形即直线 $IL$ 不与圆锥曲线相交（双曲线之虚轴/共轭轴方向），按古希腊与 17 世纪术语，此时不称 $IL$ 为直径，而以平行于 $LC$ 的直线 $MOP$ 为直径。}。具体来说：如果项 $\frac{p}{m}x^2$ 为零，这条圆锥曲线是一条\textbf{抛物线}；如果它带有正号 $+$，是一条\textbf{双曲线}；最后，如果它带有负号 $-$，是一条\textbf{椭圆}——只有当量 $a^2 m$ 等于 $pz^2$ 且角 $ILC$ 为直角时例外，这时得到的是一个\textbf{圆}而不是椭圆。
+
+如果这条截线是一条\textbf{抛物线}，那么它的\textbf{通径}（\textit{côté droit}，即正焦弦长）等于 $\frac{oz}{a}$，它的直径始终落在直线 $IL$ 上；为了求它的顶点 $N$，只需取 $IN = \frac{am^2}{oz}$：如果各项是 $+m^2 + ox$，使点 $I$ 落在 $L$ 与 $N$ 之间；如果是 $+m^2 - ox$，使点 $L$ 落在 $I$ 与 $N$ 之间；如果是 $-m^2 + ox$，则须使 $N$ 落在 $I$ 与 $L$ 之间——不过按照这里各项的设定方式，绝不会出现 $-m^2$。\atpage{402}{329}最后，如果量 $m^2$ 为零，点 $N$ 就与点 $I$ 重合。由此，根据阿波罗尼奥斯《圆锥曲线论》第一卷第一作图问题（命题 52），就能轻而易举地作出这条抛物线。
+
+如果所求曲线是一个\textbf{圆}、一条\textbf{椭圆}或一条\textbf{双曲线}，就必须先求它的中心 $M$；中心 $M$ 始终落在直线 $IL$ 上，取
+\[
+  IM = \frac{aom}{2pz}
+\]
+即可定出（所以当 $o$ 为零时，中心恰好就在点 $I$）。如果所求曲线是圆或椭圆，那么当有 $+ox$ 时，应把点 $M$ 取在相对于点 $I$ 与点 $L$ 同一侧；当有 $-ox$ 时，则应取在另一侧。而在双曲线中正好相反：有 $-ox$ 时，中心 $M$ 应在点 $L$ 这一侧；有 $+ox$ 时，应在另一侧。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \coordinate (E) at (-1.85, 0);
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (0.65, 0);
+    \coordinate (G) at (2.75, 0);
+    \coordinate (C) at ($(B) + 1.55*(0.5, -0.866)$);
+    \coordinate (R) at ($(B) + 0.58*(-0.5, 0.866)$);
+    \coordinate (S) at ($(B) + 1.25*(-0.5, 0.866)$);
+    \coordinate (T) at ($(B) + 2.05*(-0.5, 0.866)$);
+    \coordinate (Ttop) at ($(B) + 2.30*(-0.5, 0.866)$);
+
+    \coordinate (K) at ($(B) + 0.72*(0.5, -0.866)$);
+    \coordinate (I) at ($(K) + (-0.65, 0)$);
+    \coordinate (L) at ($(K) + 0.325*(-0.5, 0.866)$);
+    \coordinate (M) at ($(I) + 1.25*(0.866, 0.5)$);
+    \coordinate (P) at ($(M) + 1.155*(0.5, -0.866)$);
+    \coordinate (O) at ($(M) + 0.65*(0.5, -0.866)$);
+
+    \draw[mainline] (-3.0, 0) -- (3.9, 0);
+    \coordinate (D) at ($(A)!-4.1!(R)$);
+    \coordinate (Dext) at ($(A)!-4.5!(R)$);
+    \draw[mainline] (R) -- (Dext);
+    \pgfmathsetmacro{\tF}{-1.342/1.083}
+    \coordinate (F) at ($(E)!\tF!(S)$);
+    \coordinate (Fext) at ($(E)!{\tF*1.18}!(S)$);
+    \draw[mainline] (S) -- (Fext);
+    \coordinate (H) at ($(G)!-0.42!(T)$);
+    \coordinate (Hext) at ($(G)!-0.60!(T)$);
+    \draw[mainline] (T) -- (Hext);
+
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (Ttop);
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (D);
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (F);
+    \draw[mainline, dotted, line width=0.8pt] (C) -- (H);
+    \draw[thinaux, dotted] ($(I)+(-0.45,0)$) -- ($(K)+(0.45,0)$);
+    \draw[thinaux, dotted] (I) -- ($(M)+(0.65,0.375)$);
+    \draw[thinaux, dotted] (M) -- ($(P)+0.25*(0.5,-0.866)$);
+    \draw[thinaux, dotted] (C) -- (P);
+
+    \draw[curve, dotted, line width=0.9pt, domain=-1.75:1.65, samples=60]
+      plot ({1.442 + 0.65*cosh(\x)*0.5 + 0.468*sinh(\x)*0.866},
+            {0.001 + 0.65*cosh(\x)*(-0.866) + 0.468*sinh(\x)*0.5});
+
+    \node[lbl, above left] at (E) {$E$};
+    \node[lbl, above left] at (A) {$A$};
+    \node[lbl, above left=0.5pt] at (B) {$B$};
+    \node[lbl, above right] at (G) {$G$};
+    \node[lbl, right] at (R) {$R$};
+    \node[lbl, right] at (S) {$S$};
+    \node[lbl, left] at (T) {$T$};
+    \node[lbl, below right] at (C) {$C$};
+    \node[lbl, below left] at (D) {$D$};
+    \node[lbl, below] at (F) {$F$};
+    \node[lbl, below] at (H) {$H$};
+    \node[lbl, below] at (I) {$I$};
+    \node[lbl, below] at (K) {$K$};
+    \node[lbl, right=1pt] at (L) {$L$};
+    \node[lbl, above right=1pt] at (M) {$M$};
+    \node[lbl, above right] at (O) {$O$};
+    \node[lbl, right] at (P) {$P$};
+  \end{tikzpicture}
+  \caption{帕普斯四线问题的双曲线共轭轴作图（AT\,VI,\,402）}
+  \label{fig:2-4}
+\end{figure}
+
+接着，\atpage{403}{330}图形的\textbf{通径}（\textit{côté droit}）在下列情形下应为
+\[
+  \sqrt{\frac{o^2 z^2}{a^2} + \frac{4mpz^2}{a^2}}\text{：}
+\]
+即当有 $+m^2$ 且所求曲线是圆或椭圆时，或者当有 $-m^2$ 且所求曲线是双曲线时。而在下列情形下，通径应为
+\[
+  \sqrt{\frac{o^2 z^2}{a^2} - \frac{4mpz^2}{a^2}}\text{：}
+\]
+即当所求曲线是圆或椭圆且有 $-m^2$ 时，或者当所求曲线是双曲线、$o^2 > 4mp$ 且有 $+m^2$ 时。如果量 $m^2$ 为零，通径是 $\frac{oz}{a}$；如果 $ox$ 为零，通径是 $\sqrt{\frac{4mpz^2}{a^2}}$。
+
+其次，关于\textbf{横径}（\textit{côté traversant}，即对应直径长），须求一条线段，使它与通径之比等于 $a^2 m : pz^2$；也就是说，当通径为 $\sqrt{\frac{o^2 z^2}{a^2} + \frac{4mpz^2}{a^2}}$ 时，横径为
+\[
+  \sqrt{\frac{a^2 o^2 m^2}{p^2 z^2} + \frac{4a^2 m^3}{pz^2}}\text{；}
+\]
+在所有这些情形里，截线的直径都在直线 $IM$ 上，且 $LC$ 是有序附于这条直径的纵线段之一\atnote{AT VI 第 403 页注 a：1637 初版此句作单数 \textit{qui luy est appliquée}（“附于它的”）。}。因此只要取 $MN$ 等于横径的一半，并使它位于相对于点 $M$ 与点 $L$ 同侧\transnote{这里按正文所取情形使点 $N$ 与点 $L$ 居点 $M$ 同侧；其他符号情形下可依坐标方向相应定侧。}，就得到点 $N$ 作为该直径的顶点。随后，根据阿波罗尼奥斯《圆锥曲线论》第一卷第二与第三作图问题（命题 53--56），就能轻易作出这条圆锥曲线。
+
+不过，当截线是\textbf{双曲线}且有 $+m^2$，同时量 $o^2$ 为零或小于 $4pm$ 时（图~\ref{fig:2-4}），就应当从中心 $M$ 作直线 $MOP$ 平行于 $LC$，作 $CP$ 平行于 $LM$，并取
+\[
+  MO = \sqrt{m^2 - \frac{o^2 m}{4p}}
+\]
+（如果量 $ox$ 为零，则取 $MO = m$）；然后把点 $O$ 当作这条双曲线的顶点，以 $OP$ 为它的直径，以 $CP$ 为有序附于其上的\atpage{404}{332}纵线段，其通径为
+\[
+  \sqrt{\frac{4a^4 m^4}{p^2 z^4} - \frac{a^4 o^2 m^3}{p^3 z^4}}\text{，}
+\]
+横径为
+\[
+  \sqrt{4m^2 - \frac{o^2 m}{p}}\text{；}
+\]
+只有当 $ox$ 为零时例外，因为此时通径为 $\frac{2a^2 m^2}{pz^2}$，横径为 $2m$。由此根据阿波罗尼奥斯《圆锥曲线论》第一卷第三作图问题，同样可以轻易作出这条双曲线。
+
+\section{对上述全部结论的证明}
+\descid{G2.Pappus.4LineProof}
+
+上述一切结论的证明都显而易见：只要按照阿波罗尼奥斯《圆锥曲线论》第一卷第 11、第 12 及第 13 定理的内容\transnote{阿波罗尼奥斯《圆锥曲线论》卷 I 命题 11、12、13 分别给出了抛物线、双曲线与椭圆的基本面积症状方程（\textit{symptoma}）：设通径为 $r$、横径为 $d$、直径段为 $u$、纵线段为 $v$，则抛物线满足 $v^2 = ru$，双曲线满足 $v^2 = ru + \frac{r}{d}u^2$，椭圆满足 $v^2 = ru - \frac{r}{d}u^2$。}，用我所指定的通径、横径以及直径段 $NL$ 或 $OP$ 构成相应面积，就会发现所得结果与有序附于该直径的纵线段 $CP$ 或 $CL$ 的平方所含各项完全一致。
+
+例如，在当前图~\ref{fig:2-3} 的例子里，从 $NM = \frac{am}{2pz}\sqrt{o^2 + 4mp}$ 中减去 $IM = \frac{aom}{2pz}$，便得 $IN$；再加上 $IL = \frac{a}{z}x$，便得
+\[
+  NL = \frac{a}{z}x - \frac{aom}{2pz} + \frac{am}{2pz}\sqrt{o^2 + 4mp}\text{。}
+\]
+把这个式子乘以图形的通径 $\frac{z}{a}\sqrt{o^2 + 4mp}$，得到矩形面积
+\[
+  x\sqrt{o^2 + 4mp} - \frac{om}{2p}\sqrt{o^2 + 4mp} + \frac{mo^2}{2p} + 2m^2\text{；}
+\]
+\atpage{405}{333}从中要减去一个与 $NL^2$ 成“通径比横径”之比的面积。而 $NL$ 的平方是
+\[
+  \frac{a^2}{z^2}x^2 - \frac{a^2 om}{pz^2}x + \frac{a^2 m}{pz^2}x\sqrt{o^2 + 4mp}
+  + \frac{a^2 o^2 m^2}{2p^2 z^2} + \frac{a^2 m^3}{pz^2}
+  - \frac{a^2 om^2}{2p^2 z^2}\sqrt{o^2 + 4mp}\text{，}
+\]
+因为 $a^2 m : pz^2$ 正是横径与通径之比，所以把上式除以 $a^2 m$ 再乘以 $pz^2$，得
+\[
+  \frac{p}{m}x^2 - ox + x\sqrt{o^2 + 4mp} + \frac{o^2 m}{2p} - \frac{om}{2p}\sqrt{o^2 + 4mp} + m^2\text{。}
+\]
+把这个式子从前面的矩形面积里减去，正好得到
+\[
+  CL^2 = m^2 + ox - \frac{p}{m}x^2\text{；}
+\]
+由此可知，$CL$ 确实是椭圆或圆中有序附于直径段 $NL$ 的纵线段。
+
+如果希望把所有已知量用具体数值写出来，比如令
+\begin{gather*}
+  EA = 3\text{，}\quad AG = 5\text{，}\quad AB = BR\text{，}\quad BS = \frac{1}{2}BE\text{，}\\
+  GB = BT\text{，}\quad CD = \frac{3}{2}CR\text{，}\quad CF = 2CS\text{，}\quad CH = \frac{2}{3}CT\text{，}
+\end{gather*}
+并令角 $ABR = 60^\circ$，最后要求由 $CB$ 与 $CF$ 围成的矩形等于由 $CD$ 与 $CH$ 围成的矩形——必须具备所有这些数据，问题才完全确定。于是设 $AB = x$、$CB = y$，按前面讲过的方法立刻得到
+\[
+  y^2 = 2y - xy + 5x - x^2\text{，}\qquad
+  y = 1 - \frac{1}{2}x + \sqrt{1 + 4x - \frac{3}{4}x^2}\text{。}
+\]
+由此可知 $BK = 1$，而且 $KL$ 必然是 $KI$ 的一半；又因为角 $IKL$（即 $\angle ABR$）为\atpage{406}{334} $60^\circ$，而角 $KIL$ 等于 $\angle KIB$\transnote{1637 初版与 AT VI（页 406 行 1）此处均印作 $KIB$，实为 $\angle IKB$ 的字母次序笔误（点 $L$ 落在 $BK$ 上，故 $\angle IKB = \angle IKL = 60^\circ$）。用余弦定理也可以立刻验证：在 $\triangle IKL$ 中，$IK = x$，$KL = \frac{1}{2}x$，$\angle IKL = 60^\circ$，因此 $IL^2 = x^2 + \frac{1}{4}x^2 - 2\cdot x \cdot \frac{1}{2}x \cos 60^\circ = \frac{3}{4}x^2$，从而 $IL^2 + KL^2 = IK^2$，$\angle ILK = 90^\circ$。}（即 $\angle IKL$）的一半，为 $30^\circ$，所以 $\angle ILK$ 是直角。既然 $IK$（即 $AB$）记作 $x$，就有 $KL = \frac{1}{2}x$，$IL = x\sqrt{\frac{3}{4}}$；于是前面记作 $z$ 的量为 $1$，$a = \sqrt{\frac{3}{4}}$，$m = 1$，$o = 4$，$p = \frac{3}{4}$，算得
+\[
+  IM = \sqrt{\frac{16}{3}}\text{，}\qquad NM = \sqrt{\frac{19}{3}}\text{。}
+\]
+又因为这时 $a^2 m = \frac{3}{4}$ 恰好等于 $pz^2$，而且角 $ILC$ 是直角，所以可以断定曲线 $NC$ 是一个圆。其余所有情形都可以照此轻松检验。
+
+\section{什么是平面轨迹与立体轨迹，及其一般求法}
+\descid{G2.Loci.PlaneSolid}
+
+此外，因为最高次数不超过二次的所有方程都包含在我刚才的论述里，所以这里不仅彻底完成了古人的三线与四线问题，而且连同古人所谓\textbf{立体轨迹的综合}（\textit{composition des lieux solides}），以及由此自然涵盖的\textbf{平面轨迹的综合}（因为平面轨迹本就包含在立体轨迹之中），也全都一并得到了彻底解决。因为这些轨迹（\textit{lieux}）无非\atpage{407}{335}是说：当所求的点缺少一个条件而没有完全确定时（就像刚才的例子一样），某一条线上的所有点都可以作为所求的点。如果这条线是直线或圆周，就称为\textbf{平面轨迹}（\textit{lieu plan}）；如果它是抛物线、双曲线或椭圆，就称为\textbf{立体轨迹}（\textit{lieu solide}）——而凡属这种情况，总能导出一个含有两个未知量且与我刚才解出的诸方程同类的方程。如果决定所求点的曲线比圆锥曲线高出一阶，则可以仿此称为\textbf{超立体轨迹}（\textit{lieu sursolide}），其余依此类推。如果决定这个点还缺少两个条件，那么该点所在的轨迹就是一张曲面，它同样可以是平面、球面或更复杂的曲面。古代学者在这个课题上追求的最高目标，就是达到立体轨迹的综合；阿波罗尼奥斯关于圆锥曲线的全部著述，看来无非都是为了探求这个目标而写的。
+
+此外，由此也可以看出，我所划定的第一类曲线里绝不可能包含圆、抛物线、双曲线和椭圆之外的任何其他曲线——这正是我先前打算证明的全部内容。
+
+\section{古人问题涉及五条直线时第一条且最简单的曲线}
+\descid{G2.Pappus.5Line}
+
+如果古人的问题是对五条彼此全部平行的直线提出的，所求的点显然总落在一条直线上；\atpage{408}{336}但如果问题是对五条直线提出的，其中四条彼此平行、第五条与它们正交，且从所求的点向五条直线所作的线段也都与它们正交，并要求向三条平行线所作三条线段构成的长方体，等于向第四条平行线及向那条正交直线所作两条线段再配以另一条给定线段所构成的长方体——在我看来，这是紧接前一种情况之后所能想出的最简情形——那么，所求的点就落在前文所述由抛物线平移画出的那条曲线上。
+
+例如，设给定的\atnote{AT VI 第 408 页注 a：1637 年初版此处误印作 \textit{cherchées}（“所求的”），范·斯霍滕拉丁译本已订正为 \textit{datae}（“给定的”）。}直线为 $AB, IH, ED, GF$ 与 $GA$（图~\ref{fig:2-5}），现在求点 $C$，使从 $C$ 向各给定直线所作的垂线段 $CB, CF, CD, CH, CM$ 满足：由 $CF, CD, CH$ 三条线段构成的长方体，等于由另两条线段 $CB, CM$ 及第三条给定线段 $AI$ 所构成的长方体。我设
+\[
+  CB = y\text{，}\qquad CM = x\text{，}\qquad AI = AE = GE = a\text{，}
+\]
+于是当点 $C$ 落在直线 $AB$ 与 $DE$ 之间时，有
+\[
+  CF = 2a - y\text{，}\qquad CD = a - y\text{，}\qquad CH = y + a\text{。}
+\]
+把这三者相乘，得
+\[
+  y^3 - 2ay^2 - a^2 y + 2a^3 = axy\text{，}
+\]
+右边正是另三条线段的乘积。
+
+接着，我考察曲线 $CEG$，设想它是由\atpage{409}{337}抛物线 $CKN$ 与直尺 $GL$ 的交点画出来的：抛物线 $CKN$ 这样平移，使它的直径 $KL$ 始终落在直线 $AB$ 上，而直尺 $GL$ 同时绕点 $G$ 旋转，使它在抛物线平面内始终经过点 $L$。我取 $KL = a$，且取这条抛物线的主通径（对应于其对称轴的通径）同样等于 $a$，并取 $GA = 2a$，又 $CB = MA = y$，$CM = AB = x$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[geom, scale=1.08]
+    \def\aa{1.0}
+    \pgfmathsetmacro{\yC}{0.65}
+    \pgfmathsetmacro{\YC}{(2.0-\yC)*(1.0-\yC*\yC)/\yC}
+    \pgfmathsetmacro{\XC}{-\yC}
+    \pgfmathsetmacro{\YL}{\YC * 2.0 / (2.0 - \yC)}
+    \pgfmathsetmacro{\XN}{1.0/\yC}
+    \pgfmathsetmacro{\YN}{\YL - 1.0 + \XN*\XN}
+
+    \draw[mainline] (-2, -2.5) -- (-2, 3.3);
+    \draw[mainline] (-1, -2.5) -- (-1, 3.3);
+    \draw[mainline] (0, -2.5) -- (0, 3.3);
+    \draw[mainline] (1, -2.5) -- (1, 3.3);
+    \draw[mainline] (-2.85, 0) -- (2.1, 0);
+
+    \draw[curve, domain=0.38:2.55, samples=80]
+      plot ({-\x}, {(2.0-\x)*(1.0-\x*\x)/\x});
+    \draw[curve, domain=-1.58:-0.62, samples=60]
+      plot ({-\x}, {(2.0-\x)*(1.0-\x*\x)/\x});
+
+    \draw[thinaux, domain=0.38:2.55, samples=80]
+      plot ({-\x}, {-(2.0-\x)*(1.0-\x*\x)/\x});
+    \draw[thinaux, domain=-1.58:-0.62, samples=60]
+      plot ({-\x}, {-(2.0-\x)*(1.0-\x*\x)/\x});
+
+    \draw[mainline, dotted, line width=0.85pt, domain=-1.55:1.62, samples=60]
+      plot (\x, {\YL - 1.0 + \x*\x});
+
+    \draw[mainline] (-2.75, {-0.75*\YL/2}) -- ({\XN + 0.15}, {\YL/2*(\XN + 2.15)});
+
+    \draw[thinaux, dotted] (-2, \YC) -- (1, \YC);
+    \draw[thinaux, dotted] (\XC, \YC) -- (\XC, 0);
+
+    \coordinate (G) at (-2, 0);
+    \coordinate (E) at (-1, 0);
+    \coordinate (M) at (\XC, 0);
+    \coordinate (A) at (0, 0);
+    \coordinate (I) at (1, 0);
+    \coordinate (F) at (-2, \YC);
+    \coordinate (D) at (-1, \YC);
+    \coordinate (C) at (\XC, \YC);
+    \coordinate (B) at (0, \YC);
+    \coordinate (H) at (1, \YC);
+    \coordinate (K) at (0, {\YL - 1.0});
+    \coordinate (L) at (0, \YL);
+    \coordinate (N) at (\XN, \YN);
+
+    \node[lbl, below left] at (G) {$G$};
+    \node[lbl, below left] at (E) {$E$};
+    \node[lbl, below right=0.5pt] at (M) {$M$};
+    \node[lbl, below right] at (A) {$A$};
+    \node[lbl, below right] at (I) {$I$};
+    \node[lbl, above left] at (F) {$F$};
+    \node[lbl, above left] at (D) {$D$};
+    \node[lbl, below right=0.5pt] at (C) {$C$};
+    \node[lbl, above right] at (B) {$B$};
+    \node[lbl, right=1.5pt] at (H) {$H$};
+    \node[lbl, right] at (K) {$K$};
+    \node[lbl, above left] at (L) {$L$};
+    \node[lbl, right] at (N) {$N$};
+    \node[lbl, left] at (-2.55, -1.15) {$C$};
+    \node[lbl, right] at (-0.42, -1.65) {$c$};
+    \node[lbl, left] at (0.62, 2.55) {$O$};
+    \node[lbl, left] at (0.62, -2.05) {$o$};
+    \node[lbl, right] at (1.35, -2.05) {$n$};
+  \end{tikzpicture}
+  \caption{五线帕普斯问题与平移抛物线生成的三次曲线（AT\,VI,\,409）}
+  \label{fig:2-5}
+\end{figure}
+
+由相似三角形 $\triangle GMC \sim \triangle CBL$，有 $GM$（即 $2a - y$）与 $MC$（即 $x$）之比等于 $CB$（即 $y$）与 $BL$ 之比，因此 $BL = \frac{xy}{2a - y}$。又因为 $LK = a$，所以
+\[
+  BK = a - \frac{xy}{2a - y} = \frac{2a^2 - ay - xy}{2a - y}\text{。}
+\]
+最后，由于 $BK$ 是抛物线直径上的一段，它与有序附于其上的纵线段 $BC$ 之比等于 $BC$ 与通径 $a$ 之比（即 $y^2 = a \cdot BK$），经计算立得
+\[
+  y^3 - 2ay^2 - a^2 y + 2a^3 = axy\text{；}
+\]
+由此可见，点 $C$ 正是所求的点。而且，点 $C$ 既可以取在曲线 $CEG$ 上任意选定的位置，也可以取在\atpage{410}{338}它的伴随支 $cEGc$（画法完全相同，只是抛物线顶点朝向另一侧），或者取在它们的对应反支 $NIo, nIO$（由直尺 $GL$ 与抛物线 $KN$ 的另一侧相交画出）之上\transnote{按方程 $x = \frac{(2a-y)(a^2-y^2)}{ay}$，这条三次曲线（后世称“笛卡尔抛物线”或“三叉戟曲线”）有渐近线 $y = 0$（即直线 $AB$）并过点 $G, E, I$；把抛物线上下倒置即把 $x$ 变为 $-x$，对应图~\ref{fig:2-5} 中关于水平轴 $GA$ 对称的伴随支 $cEGc$ 和 $nIO$。}。
+
+即使给定的四条平行线 $AB, IH, ED, GF$ 不是等距的，即使 $GA$ 不与它们正交，且从点 $C$ 向它们所作的线段也不正交，点 $C$ 依然必定落在一条同类性质的曲线上；甚至在给定的五条直线无一平行的情况下，有时也是如此。不过，如果在四条平行线与第五条截线的情况下，题目要求的是由三条线段——一条作于第五条截线上，另两条作于其中两条平行线上——构成的长方体，等于由作于其余两条平行线上的两条线段与另一条给定线段构成的长方体，那么所求的点就落在另一类性质的曲线上：即这样一条曲线，使所有有序附于其直径的\atpage{411}{339}纵线段都等于某条圆锥曲线的纵线段，而其直径上介于顶点与这些纵线段之间的截段与某给定线段之比，等于该给定线段与该圆锥曲线直径上相应截段之比\transnote{参附录一塔纳里评注第 4 条对这一段压缩表述的详尽解析。}。老实说，我不能断定这条曲线就比前一条更不简单；不过我还是认为应当把前一条视作第一条，因为它的画法与计算在某种程度上更便捷。
+
+至于适用于其余各种情形的曲线，我不打算逐一按种属加以区分，因为我并没有包罗一切的打算；既然已经阐明了找出曲线所经过的无穷多个点的方法，我想就已经充分给出了画它们的方法。
+
+\section{哪些通过逐点作图画出的曲线可以纳入几何学}
+\descid{G2.Pointwise.Legitimacy}
+
+不过，这里值得指出：这种通过求取多个点来画曲线的方法，和用于螺线及同类曲线的方法之间存在着重大差异。采用后一种方法时，并不能无差别地求得所求曲线上的所有点，而只能求得那些能够借比构成该曲线所需度量更简单的度量来确定的特殊点；因此严格说来，连它真正专属的点——即只有通过该曲线本身才能求出的点——一个也没有找到。相反，在适用于这里所提问题的曲线上，没有哪一个点不能用前文阐明的\atpage{412}{340}方法求得。而且，既然这种无差别地求取多个点以画曲线的方法只适用于同样能由规则连续运动画出来的曲线，就不应当把它完全排斥在几何学之外\transnote{例如阿基米德螺线 $r = a\theta$ 虽能对 $\theta = 2\pi \cdot \frac{k}{2^n}$ 尺规作出稠密点列，却无法尺规求得与任意给定角或任意给定半径对应的点；而代数曲线对于任意取定的 $y$ 都可以通过代数方程求出对应的 $x$。笛卡尔由此明确区分了“逐点可构造的代数曲线”与“仅特殊点可作的超越曲线”。}。
+
+\section{哪些用细绳画出的曲线也可以纳入几何学}
+\descid{G2.Strings.Legitimacy}
+
+同样也不应当把下面这种方法排斥在几何学之外：借助折绕的细线或细绳来确定从所求曲线上每一点向若干定点或按给定角向若干定直线所作的两条或多条直线的相等关系或差\atnote{AT VI 第 412 页编者注：此处文意应作“和或差的相等关系（\textit{l'égalité de la somme ou de la différence}）”，即椭圆（两焦距之和为定值）与双曲线（两焦距之差为定值）的拉绳作图法。}，正如我们在《屈光学》中借以阐明椭圆与双曲线那样。诚然，几何学不能接纳任何如同绳索一般的线条——也就是时而拉直、时而弯曲的线条——因为直线与曲线之间的长度之比尚不为人所知，而且我认为人类根本无法知晓\transnote{这是笛卡尔著名的论断（认为一般代数曲线无法求长或不可化直）。然而仅仅二十余年后，1657--1659 年间尼尔（William Neile）、范·海拉特（Hendrik van Heuraet，其论文恰收录于范·斯霍滕 1659 年《几何》第一部）与费马便独立实现了半立方抛物线 $y^2 = ax^3$ 的精确代数求长，推翻了这一猜想。}，从而无法由此得出精确而确凿的结论；但尽管如此，由于在这些作图中细绳仅仅用来确定长度已经完全已知的直线段，所以绝不该因此就把这类作图排斥在外。

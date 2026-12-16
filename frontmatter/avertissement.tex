@@ -1,0 +1,52 @@
+\chapter*{告读者}
+\phantomsection
+\addcontentsline{toc}{chapter}{告读者}
+\markboth{告读者}{告读者}
+\descid{Front.Avertissement}
+
+\atpage{368}{296}到这里为止，我一直力求让所有读者都能读懂我写的内容\transnote{《几何》（\textit{La Géométrie}）在 1637 年莱顿初版中并非单独出版，而是作为《谈谈方法》（\textit{Discours de la méthode}）所附三篇《试论》（\textit{Essais}）的最后一篇，紧接在《屈光学》（\textit{La Dioptrique}）和《气象学》（\textit{Les Météores}）之后刊出，因此笛卡尔开篇说“到这里为止”。此外，Smith \& Latham 1925/1954 年英译本以及据此转译的部分中译本都遗漏了这篇《告读者》（\textit{Aduertissement}），本译本据 1637 年初版（正文前未编页，合第 296 页）和 AT 第 VI 卷第 368 页完整补译。}；但就这篇论著而言，我恐怕只有已经熟悉几何学著作内容的人，才能真正读懂它：因为那些著作里已经包含许多论证极为精当的真理，我认为再重复一遍纯属多余，但仍然照常加以运用。
+
+\vspace{1.2\baselineskip}
+
+\section*{译校凡例}
+\addcontentsline{toc}{section}{译校凡例}
+
+\begin{enumerate}
+  \item \textbf{底本与版权纯度}：本译本全部正文、附录与校勘注均直接且仅据公有领域权威原典独立起草——以查尔斯·亚当（Charles Adam）与保罗·塔纳里（Paul Tannery）合编《笛卡尔全集》（\textit{\OE uvres de Descartes}，第 VI 卷，巴黎 Léopold Cerf，1902 年，页 367--486、511--515、721--725）及 1637 年莱顿初版（Ian Maire 印本，页 296--413 及卷末《印刷勘误表》）为双主底本直接由法文直译；逐页核对 AT 第 VI 卷原刊图像并独立验算全部代数与几何推导；参校弗朗斯·范·斯霍滕（Frans van Schooten）1649 年莱顿初版与 1659 年阿姆斯特丹增订版拉丁文译注本（收录弗洛里蒙·德博纳《简注》、范·斯霍滕《评注》与约翰·胡德书信）。
+  \item \textbf{篇章结构与双页码边注}：本书完全忠实于 1637 年初版和 AT 第 VI 卷的三卷体例（第一卷、第二卷、第三卷），各节标题直接承袭笛卡尔原版《几何目录》（\textit{Table des Matières de la Géométrie}）及页边提要（\textit{manchettes}）。正文外侧页边以淡灰小字标出 \texttt{[AT\,页码 / 1637:\,页码]}，方便对照原著和国际学界通行的 AT 引文体系。书末附录完整译出保罗·塔纳里《关于帕普斯问题的补注》（AT VI, 721--725）、1637 年初版《印刷勘误表》涉及《几何》诸条的校勘对照、1637 原版《几何目录》与卷末《目录说明》（AT VI, 486），以及德博纳、范·斯霍滕与胡德 17 世纪拉丁补证选编。
+  \item \textbf{语言风格、数学记号与几何插图}：译文采用清晰、严谨、流畅的现代书面汉语，不生造“假古董”文言，也不混入当代网络流行语。除第一卷开篇笛卡尔专门介绍自创记号之处忠实保留原版式样（如以 $\descequal$ 表示等号、$aa$ 与 $a^2$ 并用、$\desccbrt{\cdots}$ 表示立方根、以星号 $\ast$ 标示方程缺项等）并加注说明外，其余推导一律规范为现代数学记号（如 $=$、$a^2$、$\sqrt[3]{\cdots}$），同时严格保留原著全部字母命名、几何点标以及“真根/假根/虚根”与纯代数重根法等 17 世纪数学概念框架。全书全部几何插图均严格对照 1637 初版木刻图与 AT 第 VI 卷原图，由译者以解析驱动的高精度矢量 TikZ 代码从零重新绘制。
+  \item \textbf{注释与现代提要体例}：全书脚注分为三类——\textbf{【AT 校勘注】}收录亚当与塔纳里批判本的文本校勘、1637 初版印刷错讹及与范·斯霍滕拉丁译本的异文；\textbf{【范·斯霍滕注】}择要引入范·斯霍滕与德博纳对笛卡尔“故意省略推导”处的关键补证；\textbf{【译者注】}用于解释 17 世纪法文数学术语、记号演变、古希腊典籍引文出处与现代数学对照。关键定理与省略推导处另附缩进楷体\textbf{【现代数学提要】}块，清晰列出等价的现代代数与几何规格，既便阅读，也为后续 Lean 4 形式化验证提供直接蓝本。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+
+\section*{17 世纪法语核心数学术语与记号速查表}
+\addcontentsline{toc}{section}{17 世纪法语核心数学术语与记号速查表}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{7.2cm}}
+  \toprule
+  \textbf{1637 法文原词 / 记号} & \textbf{本书规范译名} & \textbf{历史语义与现代数学对应说明} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{1637 法文原词 / 记号} & \textbf{本书规范译名} & \textbf{历史语义与现代数学对应说明} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  $\descequal$ & 等号（下文作 $=$） & 拉丁文 \textit{aequalis} 首字母 \textit{ae} 的连写变形，笛卡尔全书用来表示相等。 \\
+  $\desccbrt{\cdots}$ & 立方根（下文作 $\sqrt[3]{\cdots}$） & $\mathrm{C.}$ 为法语 \textit{cubique}（立方的）缩写。 \\
+  $\ast$ & 缺项占位星号 & 卷三起用于标示降幂多项式方程中系数为零的缺项位置。 \\
+  \textit{chiffre} & 算术记号 / 符号 & 17 世纪法语兼指数字、代数符号与记号，不限于阿拉伯数字。 \\
+  \textit{produit}（除法语境） & 商 / 运算结果 & 17 世纪法语常泛指算术运算结果，卷一中用于除法结果，今译作“商”。 \\
+  \textit{baze}（直角三角形） & 斜边 & 卷一、卷三中指直角三角形的斜边（现代法语为 \textit{hypoténuse}）。 \\
+  \textit{quarré de quarré} & 四次方（平方之平方） & $x^4$；相应地 \textit{sursolide} 为五次方（超立体，$x^5$），\textit{quarré de cube} 为六次方（立方之平方，$x^6$）。 \\
+  \textit{genre}（曲线分类） & 类 / 阶类 & 笛卡尔将代数曲线按次数两两归类：第一类（1--2 次）、第二类（3--4 次）、第三类（5--6 次）等。 \\
+  \textit{lignes géométriques / mécaniques} & 几何曲线 / 机械曲线 & 分别对应现代数学中的\textbf{代数曲线}与\textbf{超越曲线}。 \\
+  \textit{costé droit} & 通径（亦称正焦弦） & 拉丁文 \textit{latus rectum}，源自阿波罗尼奥斯《圆锥曲线论》的直边参数 $p$；对应对称轴者称“主通径”。 \\
+  \textit{contingente} / \textit{essieu} & 切线 / 对称轴 & 17 世纪几何术语，分别对应现代法语 \textit{tangente} 与 \textit{axe}。 \\
+  \textit{racines vraies / fausses / imaginaires} & 真根 / 假根 / 虚根 & 真根指正实根，假根指负实根（笛卡尔常以绝对值报数），虚根指非实复根。 \\
+  \textit{nombres rompus / sourds} & 分数 / 无理根数 & 字面分别指“破碎的数”和“哑数”（拉丁文 \textit{surdus}）。 \\
+\end{longtable}
+}

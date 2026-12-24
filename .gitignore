@@ -29,3 +29,7 @@
 !/book2/*.tex
 !/book3/*.tex
 !/appendix/*.tex
+
+# 独立的英文字母点标版
+!/latin_labels.py
+!/Descartes_La_Geometrie_1637_PublicDomain_LatinLabels.pdf

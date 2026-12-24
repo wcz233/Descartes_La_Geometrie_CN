@@ -1,5 +1,7 @@
 # 笛卡尔《几何》（*La Géométrie*, 1637）中文全译校注本
 
+> **[翻译路线](ROADMAP.md)**　只据原著逐句直译为现代书面汉语，按原有数学概念转写现代符号。起草、定词和校对都不得查阅或沿用已有中译本及其衍生资料。下文记载现有成书与文件结构。
+
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > **La Géométrie** — René Descartes（1637 年莱顿初版），人类公有领域原典直译本
@@ -8,7 +10,7 @@
 
 本项目直接依据 1637 年莱顿法文初版与 Adam & Tannery 标准批判版第六卷（AT VI, 1902）完成笛卡尔《几何》全三卷、卷首《告读者》、全部 32 幅自主解析驱动 TikZ 矢量几何图及四篇核心公有历史附录的直译校注与 Pass 0–4 全卷终审。
 
-- **成书 PDF**：[`Descartes_La_Geometrie_1637_PublicDomain.pdf`](./Descartes_La_Geometrie_1637_PublicDomain.pdf)（共 **68 页**，XeLaTeX 零报错、零溢出编译）
+- **成书 PDF**：[`Descartes_La_Geometrie_1637_PublicDomain.pdf`](./Descartes_La_Geometrie_1637_PublicDomain.pdf)（共 **67 页**，XeLaTeX 零报错、零溢出编译）
 - **法理底本（100% 公有领域）**：
   - 双主底本：1637 年莱顿初版（附于《谈谈方法》之后）与 *Œuvres de Descartes*, Tome VI (Charles Adam & Paul Tannery, 1902)；
   - 公有参校与附录底本：1886 年 Hermann 法文版、1649/1659 年范·斯霍滕（Frans van Schooten）拉丁增订版（含德博纳《简注》与胡德《极大极小论》书信）。

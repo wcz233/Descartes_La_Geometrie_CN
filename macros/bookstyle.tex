@@ -207,20 +207,13 @@
 \newcommand{\schootennote}[1]{\footnote{【范·斯霍滕注】#1}}
 \newcommand{\transnote}[1]{\footnote{【译者注】#1}}
 
-% ---- 面向第三阶段 Lean 4 形式化的结构化锚点、现代规格旁注与静默接口宏 ----
-\newif\ifshowformal
-\showformalfalse % 第一、二阶段保持静默；第三阶段改为 \showformaltrue 统一激活
-
 % 唯一规范命题/构造锚点（如 \descid{G3.Eq.SignRule}）
 \newcommand{\descid}[1]{%
   \phantomsection\label{desc:#1}%
-  \ifshowformal
-    \marginpar{\raggedright\tiny\ttfamily\color{blue!60!black}[#1]}%
-  \fi
   \ignorespaces
 }
 
-% 现代数学规格旁注环境（清晰呈现省略推导、等价定理与精确前提，供人读与 Lean 蓝本双用）
+% 数学旁注与原文分排
 \definecolor{modernbg}{gray}{0.965}
 \definecolor{modernbar}{gray}{0.55}
 \newenvironment{modernnote}[1][现代数学提要]{%
@@ -236,33 +229,4 @@
 }{%
   \end{list}%
   \par\addvspace{0.55\baselineskip}%
-}
-
-% 待核勘误与隐含前提钩子（第一阶段静默落盘，第三阶段 Lean 核验后统一激活审计）
-\newcommand{\erratanote}[1]{%
-  \ifshowformal
-    \footnote{【待核勘误/隐含前提】#1}%
-  \fi
-  \ignorespaces
-}
-
-% 第三阶段静默 Lean 定理双向引用接口与形式化核验评注
-\newcommand{\leanref}[1]{%
-  \ifshowformal
-    {\scriptsize\ttfamily\color{blue!60!black}[Lean:\,#1]}%
-  \fi
-  \ignorespaces
-}
-\newenvironment{formalcomment}{%
-  \ifshowformal
-    \par\addvspace{0.4\baselineskip}\noindent{\small\heiti\color{blue!60!black}【Lean 形式化核验注】}\small\kaishu
-  \else
-    \setbox0=\vbox\bgroup
-  \fi
-}{%
-  \ifshowformal
-    \par\addvspace{0.4\baselineskip}%
-  \else
-    \egroup
-  \fi
 }

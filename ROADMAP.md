@@ -37,7 +37,7 @@
 
 正文依次在 `frontmatter/`、`book1/`、`book2/`、`book3/`，附录在 `appendix/`。保留 `\atpage`、`\atonly` 双版本定位和已有 `\descid` 引用。分清 `\atnote`、`\schootennote` 与 `\transnote` 的归属。私用资料不入公开稿。
 
-[本地底本目录](sources/SOURCES.md) · [排版入口](geometrie.tex)
+重排现有译稿可直接使用[排版入口](geometrie.tex)。校译用的底本目录 `sources/SOURCES.md` 由编者在本地保存，未收入公开仓库。
 
 ## 卷篇与底本索引
 
